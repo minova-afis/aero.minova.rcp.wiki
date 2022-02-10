@@ -2,7 +2,7 @@ Beschreibung dieses Plugins
 
 == Parts
 
-* link:src/aero/minova/rcp/rcp/parts/WFCSearchPart.adoc[Search Part]
+* link:https://github.com/minova-afis/aero.minova.rcp/wiki/Search-Part[Search Part]
 
 == Felder
 
