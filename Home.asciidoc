@@ -46,3 +46,5 @@ https://github.com/minova-afis/aero.minova.rcp/wiki/Anwendungs-Preferences[Anwen
 https://github.com/minova-afis/aero.minova.rcp/wiki/Workspace-Preferences[Workspace Preferences]
 
 https://github.com/minova-afis/aero.minova.rcp/wiki/Tastatur-Navigation[Tastatur Navigation]
+
+https://github.com/minova-afis/aero.minova.rcp/wiki/CAS-nicht-erreichbar[Verhalten wenn CAS nicht erreichbar ist]
