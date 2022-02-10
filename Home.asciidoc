@@ -38,3 +38,5 @@ link:https://github.com/minova-afis/aero.minova.rcp/wiki/Release-Prozess[Aktuell
 link:https://github.com/minova-afis/aero.minova.rcp/wiki/Plugin[Plugin erstellen]
 
 link:https://github.com/minova-afis/aero.minova.rcp/wiki/Setting-Properties[Setting Properties]
+
+link: https://github.com/minova-afis/aero.minova.rcp/wiki/Updatesite[Updatesite]
