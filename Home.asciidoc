@@ -41,4 +41,6 @@ https://github.com/minova-afis/aero.minova.rcp/wiki/Setting-Properties[Setting P
 
 https://github.com/minova-afis/aero.minova.rcp/wiki/Updatesite[Updatesite]
 
-https://github.com/minova-afis/aero.minova.rcp/wiki/Einstellungen-Anwendung[Einstellungen Anwendungen]
+https://github.com/minova-afis/aero.minova.rcp/wiki/Einstellungen-Anwendung[Application Preferences]
+
+https://github.com/minova-afis/aero.minova.rcp/wiki/Workspace-Preferences[Workspace Preferences]
