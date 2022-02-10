@@ -40,3 +40,5 @@ https://github.com/minova-afis/aero.minova.rcp/wiki/Plugin[Plugin erstellen]
 https://github.com/minova-afis/aero.minova.rcp/wiki/Setting-Properties[Setting Properties]
 
 https://github.com/minova-afis/aero.minova.rcp/wiki/Updatesite[Updatesite]
+
+https://github.com/minova-afis/aero.minova.rcp/wiki/Einstellungen-Anwendung[Einstellungen Anwendungen]
