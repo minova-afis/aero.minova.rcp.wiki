@@ -2,8 +2,6 @@
 
 Der Standard RCP Fatclient von MINOVA
 
-link:https://github.com/minova-afis/aero.minova.rcp/wiki/Planung[Planung und Ziele]
-
 ## Funktionsumfang
 
 Ich möchte diese Anwendung entsprechend erweitern.
@@ -11,6 +9,8 @@ Aktuell ist es das nackte RCP-Projekt mit einem Bespiel Part und einem weiteren 
 
 Als nächstes möchte ich die NatTable und JSON integrieren.
 Dazu habe ich eine interessante Seite gefunden (https://www.vogella.com/tutorials/NatTableDataSources/article.html)
+
+link:https://github.com/minova-afis/aero.minova.rcp/wiki/Planung[Planung und Ziele]
 
 ## Workspace
 
