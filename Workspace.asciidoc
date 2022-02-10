@@ -2,7 +2,7 @@
 
 Dieses Plug-in sorgt für die Auswahl des Workspaces.
 
-* xref:https://github.com/minova-afis/aero.minova.rcp/wiki/Ordnerstruktur[Ordnerstruktur]
+* link:https://github.com/minova-afis/aero.minova.rcp/wiki/Ordnerstruktur[Ordnerstruktur]
 
 === Workspace
 
