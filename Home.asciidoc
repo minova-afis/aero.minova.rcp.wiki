@@ -15,7 +15,7 @@ link:https://github.com/minova-afis/aero.minova.rcp/wiki/Planung[Planung und Zie
 ## Workspace
 
 Diese Anwendung soll eine Anwendung sein, die dann mehrfach geöffnet werden kann. 
-Dabei hat jede Instanz seinen eigenen link:bundles/aero.minova.rcp.workspace/README.adoc[Workspace]
+Dabei hat jede Instanz seinen eigenen link:https://github.com/minova-afis/aero.minova.rcp/wiki/Workspace[Workspace]
 In den Workspaces werden auch zusätzliche Plug-ins gespeichert, die die Anwendung bereichern.
 
 ## Masken
