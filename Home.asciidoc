@@ -1,4 +1,4 @@
-# aero.minova.rcp
+# WFC
 
 Der Standard RCP Fatclient von MINOVA
 
