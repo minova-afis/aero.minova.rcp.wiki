@@ -34,5 +34,7 @@ Für link:https://github.com/minova-afis/aero.minova.rcp/wiki/Datums-Zeitfelder[
 ## Weitere Dokumentationen
 
 link:https://github.com/minova-afis/aero.minova.rcp/wiki/Release-Prozess[Aktueller Releaseprozess]
-link:
+
+link:https://github.com/minova-afis/aero.minova.rcp/wiki/Plugin[Plugin erstellen]
+
 link:https://github.com/minova-afis/aero.minova.rcp/wiki/Setting-Properties[Setting Properties]
