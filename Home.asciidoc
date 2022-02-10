@@ -44,3 +44,5 @@ https://github.com/minova-afis/aero.minova.rcp/wiki/Updatesite[Updatesite]
 https://github.com/minova-afis/aero.minova.rcp/wiki/Anwendungs-Preferences[Anwendungs Preferences]
 
 https://github.com/minova-afis/aero.minova.rcp/wiki/Workspace-Preferences[Workspace Preferences]
+
+https://github.com/minova-afis/aero.minova.rcp/wiki/Tastatur-Navigation[Tastatur Navigation]
