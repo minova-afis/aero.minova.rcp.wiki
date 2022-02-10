@@ -2,7 +2,7 @@
 
 Der Standard RCP Fatclient von MINOVA
 
-link:/REMARKS.adoc[Notizen]
+link:https://github.com/minova-afis/aero.minova.rcp/wiki/Planung
 
 ## Funktionsumfang
 
