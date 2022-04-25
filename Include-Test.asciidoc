@@ -1,1 +1,1 @@
-include::PluginErstellen.adoc[]
+include::https://github.com/minova-afis/aero.minova.rcp/blob/master/PluginErstellen.adoc[]
