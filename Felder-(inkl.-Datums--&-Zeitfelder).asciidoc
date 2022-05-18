@@ -1,9 +1,3 @@
-Beschreibung dieses Plugins
-
-== Parts
-
-* link:https://github.com/minova-afis/aero.minova.rcp/wiki/Search-Part[Search Part]
-
 == Felder
 
 Die verschiedenen Feldinhalte werden entsprechend interprtiert.
