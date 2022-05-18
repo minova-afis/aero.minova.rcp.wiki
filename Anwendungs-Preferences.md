@@ -12,8 +12,9 @@ zurückzusetzen
 
 Das Workspace "test" wurde als standard Workspace eingestellt:
 
-![Das ist die
-Bildbeschreibung](https://github.com/minova-afis/aero.minova.rcp/tree/master/doc/images/workspace_default_set.png)
+![Das ist die Bildbeschreibung](https://github.com/minova-afis/aero.minova.rcp/tree/master/doc/images/workspace_default_set.png)
+
+![test](https://github.com/minova-afis/aero.minova.rcp/tree/master/doc/images/workspace_default_set.png)
 
 Fall True (Default): Der eingetragene oder ausgewählte Wert wird
 festgesetzt und der Benutzer springt ins erste Pflichtfeld der Maske.
