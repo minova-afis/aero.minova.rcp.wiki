@@ -1,3 +1,5 @@
+**!!Diese Seite dient als Archiv, die Informationen sind veraltet!!**
+
 Wir wollen die Version 12 unseres Frameworks erstellen.
 Sie soll folgende neuen Features aufweisen.
 
