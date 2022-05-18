@@ -1,8 +1,5 @@
 = Release Prozess
 
-Um die Anwedung in der Version 12.0.X intern in den Umlauf zu bringen wurde der Release Prozess intern umgeändert. 
-Ausgegangen wird von einem Stand des Repositories, von dem die WFC - Anwendung fehlerfrei gebaut werden kann und alle Tests durchlaufen. 
-
 Mit dem automatisierten Workflow von Github kann die Anwendung gebaut, getagged, und released werden.
 
 Hierfür einfach unter ``Actions -> Tag and Release Workingtime - PlugIn`` den Workflow mit der neuen Versionsnummer anstoßen.
@@ -20,14 +17,13 @@ Inzwischen wird die JRE-Version automatisch beim Bauen hinzugefügt und muss nic
 
 
 === Hochladen auf ACode
-Wir haben uns vorerst darauf geeinigt, die 3 verschiedenen Anwendngen auf den ACode zu stellen.
-(Verzeichnis: _/aero.minova.rcp/releng/aero.minova.rcp.product/target/products/_)
 
+Für MacOS darf die Anwendung aktuell nicht aus dem Internet geladen werden. 
+Deshalb stellen wir sie über ACode bereit.
 
 image::doc/images/product-zipfiles.png[]
 
-Diese 3 Dateien werden auf den ACode in das Verzeichnis _Stundenerfassung/WFC App/_ gelegt.
+Die zip für MacOS (Verzeichnis: _/aero.minova.rcp/releng/aero.minova.rcp.product/target/products/_) wird auf dem ACode in das Verzeichnis _Stundenerfassung/WFC App/_ gelegt.
 
 image::doc/images/acode-zipfiles.png[]
 
-Von hier können sich nun alle die neue Anwendung runterladen und anfangen die Stunden zu erfassen.
