@@ -6,17 +6,13 @@ Dokumentation der standard Preferences für die Anwendung, die nicht spezifisch 
 
 ==== Anwendungs Tab
 
-===== Lizenz Warnung
-
-Bestimmt den Zeitraum vor einer Linzenz Warnung in Wochen.
-
-[%hardbreaks]
 
 ===== Standard Workspace
 
 Zeigt das eingestellte Standard Workspace an und ermöglicht dieses zurückzusetzen
 	
 Das Workspace "test" wurde als standard Workspace eingestellt:
+
 image::https://github.com/minova-afis/aero.minova.rcp/tree/master/doc/images/workspace_default_set.png[Das ist die Bildbeschreibung,550,300]
 
 [%hardbreaks]
