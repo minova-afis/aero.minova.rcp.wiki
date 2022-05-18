@@ -12,9 +12,7 @@ zurückzusetzen
 
 Das Workspace "test" wurde als standard Workspace eingestellt:
 
-![Das ist die Bildbeschreibung](https://github.com/minova-afis/aero.minova.rcp/tree/master/doc/images/workspace_default_set.png)
-
-![test](https://github.com/minova-afis/aero.minova.rcp/tree/master/doc/images/workspace_default_set.png)
+![Das ist die Bildbeschreibung](https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/workspace_default_set.png)
 
 Fall True (Default): Der eingetragene oder ausgewählte Wert wird
 festgesetzt und der Benutzer springt ins erste Pflichtfeld der Maske.
@@ -22,13 +20,13 @@ festgesetzt und der Benutzer springt ins erste Pflichtfeld der Maske.
 Position vor dem Betätigen von ENTER:
 
 ![Position vor drücken von
-ENTER](https://github.com/minova-afis/aero.minova.rcp/tree/master/doc/images/enter_selects_first_required_start.png)
+ENTER](https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/enter_selects_first_required_start.png)
 
 Position nach dem Betätigen von ENTER mit EnterSelectsFirstRequired =
 true:
 
 ![Position nach drücken von ENTER bei der Option
-true](https://github.com/minova-afis/aero.minova.rcp/tree/master/doc/images/enter_selects_first_required_true.png)
+true](https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/enter_selects_first_required_true.png)
 
 Fall False: Der eingetragene oder ausgewählte Wert wird festgesetzt und
 der Benutzer springt ins nächste Pflichtfeld.
@@ -36,59 +34,59 @@ der Benutzer springt ins nächste Pflichtfeld.
 Position vor dem Betätigen von ENTER:
 
 ![Position vor drücken von
-ENTER](https://github.com/minova-afis/aero.minova.rcp/tree/master/doc/images/enter_selects_first_required_start.png)
+ENTER](https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/enter_selects_first_required_start.png)
 
 Position nach dem Betätigen von ENTER mit EnterSelectsFirstRequired =
 false:
 
 ![Position nach drücken von ENTER mit der Option
-false](https://github.com/minova-afis/aero.minova.rcp/tree/master/doc/images/enter_selects_first_required_false.png)
+false](https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/enter_selects_first_required_false.png)
 
 Fall True (Default): Der in der LookupComboBox ausgewählte Wert wird
 festgesetzt und der Benutzer springt ins nächste Pflichtfeld.
 
 Position vor dem Betätigen von ENTER im LookupControl:
 
-![Start](https://github.com/minova-afis/aero.minova.rcp/tree/master/doc/images/lookup_enter_selects_next_required_start.png)
+![Start](https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/lookup_enter_selects_next_required_start.png)
 
 Position nach dem Betätigen von ENTER im LookupControl mit
 LookupEnterSelectsNextRequired = true:
 
-![True](https://github.com/minova-afis/aero.minova.rcp/tree/master/doc/images/lookup_enter_selects_next_required_true.png)
+![True](https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/lookup_enter_selects_next_required_true.png)
 
 Fall False: Der in der LookupComboBox ausgewählte Wert wird festgesetzt
 und der Benutzer bleibt im Feld.
 
 Position vor dem Betätigen von ENTER im LookupControl:
 
-![Start](https://github.com/minova-afis/aero.minova.rcp/tree/master/doc/images/lookup_enter_selects_next_required_start.png)
+![Start](https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/lookup_enter_selects_next_required_start.png)
 
 Position nach dem Betätigen von ENTER im LookupControl mit
 LookupEnterSelectsNextRequired = false:
 
-![False](https://github.com/minova-afis/aero.minova.rcp/tree/master/doc/images/lookup_enter_selects_next_required_false.png)
+![False](https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/lookup_enter_selects_next_required_false.png)
 
 Fall True (Default): Der Benutzer kann mit TAB in die
 Controls(Speichern, Neu, …) navigieren.
 
 Position vor dem Betätigen von TAB:
 
-![Start](https://github.com/minova-afis/aero.minova.rcp/tree/master/doc/images/select_all_controls_start.png)
+![Start](https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/select_all_controls_start.png)
 
 Position nach dem Betätigen von TAB mit SelectAllControls = true:
 
-![True](https://github.com/minova-afis/aero.minova.rcp/tree/master/doc/images/select_all_controls_true.png)
+![True](https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/select_all_controls_true.png)
 
 Fall False: Der Benutzer kann mit TAB nicht in die Controls(Speichern,
 Neu, …) navigieren.
 
 Position vor dem Betätigen von TAB:
 
-![Start](https://github.com/minova-afis/aero.minova.rcp/tree/master/doc/images/select_all_controls_start.png)
+![Start](https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/select_all_controls_start.png)
 
 Position nach dem Betätigen von TAB mit SelectAllControls = false:
 
-![False](https://github.com/minova-afis/aero.minova.rcp/tree/master/doc/images/select_all_controls_false.png)
+![False](https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/select_all_controls_false.png)
 
 # Landessprache
 
@@ -103,11 +101,11 @@ Bestimmt die Schriftgröße der Anwendung.
 
 Schriftgröße ist auf M gesetzt:
 
-![M](https://github.com/minova-afis/aero.minova.rcp/tree/master/doc/images/fontsize_M.png)
+![M](https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/fontsize_M.png)
 
 Schriftgröße ist auf L gesetzt:
 
-![L](https://github.com/minova-afis/aero.minova.rcp/tree/master/doc/images/fontsize_L.png)
+![L](https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/fontsize_L.png)
 
 # Date Pattern
 
@@ -225,11 +223,11 @@ Blendet den Text von Schaltflächen in den Toolbars ein.
 
 Schaltflächen in den Toolbars mit ShowButtonText = false:
 
-![false](https://github.com/minova-afis/aero.minova.rcp/tree/master/doc/images/show_button_text_false.png)
+![false](https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/show_button_text_false.png)
 
 Schaltflächen in den Toolbars mit ShowButtonText = true:
 
-![true](https://github.com/minova-afis/aero.minova.rcp/tree/master/doc/images/show_button_text_true.png)
+![true](https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/show_button_text_true.png)
 
 ## TODO: Masken Puffer benutzen
 
@@ -277,41 +275,41 @@ Optimiert die Breiten der Spalten beim Drucken.
 
 Druckvorschau im Index mit OptimizeWidth = true:
 
-![True](https://github.com/minova-afis/aero.minova.rcp/tree/master/doc/images/optimize_width_true.png)
+![True](https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/optimize_width_true.png)
 
 Druckvorschau im Index mit OptimizeWidth = false:
 
-![False](https://github.com/minova-afis/aero.minova.rcp/tree/master/doc/images/optimize_width_false.png)
+![False](https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/optimize_width_false.png)
 
 Verbirgt beim Drucken die leeren Spalten.
 
 Druckvorschau im Index mit HideEmptyCols = true:
 
-![True](https://github.com/minova-afis/aero.minova.rcp/tree/master/doc/images/hide_empty_cols_true.png)
+![True](https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/hide_empty_cols_true.png)
 
 Druckvorschau im Index mit HideEmptyCols = false:
 
-![False](https://github.com/minova-afis/aero.minova.rcp/tree/master/doc/images/hide_empty_cols_false.png)
+![False](https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/hide_empty_cols_false.png)
 
 Verbirgt beim Drucken die Spalten, die die Gruppen bilden.
 
 Druckvorschau im Index mit HideGroupCols = true:
 
-![True](https://github.com/minova-afis/aero.minova.rcp/tree/master/doc/images/hide_group_cols_true.png)
+![True](https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/hide_group_cols_true.png)
 
 Druckvorschau im Index mit HideGroupCols = false:
 
-![False](https://github.com/minova-afis/aero.minova.rcp/tree/master/doc/images/hide_group_cols_false.png)
+![False](https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/hide_group_cols_false.png)
 
 Verbirgt beim Drucken die Suchkriterien.
 
 Druckvorschau im Index mit HideSearchCriterias = true:
 
-![True](https://github.com/minova-afis/aero.minova.rcp/tree/master/doc/images/hide_search_criterias_true.png)
+![True](https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/hide_search_criterias_true.png)
 
 Druckvorschau im Index mit HideSearchCriterias = false:
 
-![False](https://github.com/minova-afis/aero.minova.rcp/tree/master/doc/images/hide_search_criterias_false.png)
+![False](https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/hide_search_criterias_false.png)
 
 Deaktiviert die interne Druckvorschau.
 
