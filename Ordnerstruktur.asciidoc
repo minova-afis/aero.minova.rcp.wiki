@@ -33,3 +33,7 @@ Ein optionaler Ordner, in dem files für z.B. den Detaildruck enthalten sind. Vo
 ==== outputReports
 
 Hier werden die von der Anwendung generierten PDFs abgelegt (z.B. vom Index- und Detaildruck oder Rechnungsdruck im SIS)
+
+==== Weitere Dateien
+
+Masken, Optionpages, sowie die application.xbs und .mdi (Für Menü und Konfiguration) werden direkt in dem Ordner abgelegt. 
