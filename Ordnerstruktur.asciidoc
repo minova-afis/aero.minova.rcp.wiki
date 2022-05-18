@@ -1,7 +1,8 @@
 === Ordnerstruktur
 
-Der Workspace einer Serververbindung wird immer unter dem Ordner `%user.home/.minwfc/` angelegt.
-Unter Linux und macOS sind diese Ordner nit sichtbar. 
+Der Workspace einer Serververbindung wird immer unter dem Ordner `%user.home/.minwfc/<Hash des Profilnamens>` angelegt.
+Unter Linux und macOS sind diese Ordner nicht sichtbar. 
+Er wird in den Einstelllungen unter "Aktueller Workspace-Ordner" angezeigt und kann über den "Öffnen" Knopf sofort geöffnet werden.
 
 Die Ordnerstruktur im Workspace des WFC ist wie folgt gegliedert.
 
@@ -14,21 +15,21 @@ Zu den Einstellungen gehören vor allen Dingen die Propertionen der Masken, die 
 
 ==== plugins
 
-Im diesem Ordner werden alle Plug-ins gespeichert, die vom Server geliefert werden.
+Im diesem Ordner werden alle Plug-ins/Helper gespeichert, die vom Server geliefert werden.
 Dieses Plug-in lädt und startet die Plug-ins, sobald es dazu programmatisch aufgefordert wird.
 
 ==== i18n
 
 In diesem Ordner werden die Dateien gespeichert, die für die Internationalisierung von Server geladen werden.
 
-==== config
+==== images
 
-In diesem Ordner wird aktuell die XBS und die MDI gespeichert. 
+In diesem Ordner werden die Bilder gespeichert. Jedes Icon hat einen eigenen Ordner, der wiederum das Icon in verschiedenen Auflösungen enthält. Vom Server geladen.
 
-In diesem Ordner werden auch die Masken gespeichert.
-Sie entsprechen dem Aufbau nach den heute von MINOVA erstellen Masken und OptionPages.
+==== reports
 
-==== data
+Ein optionaler Ordner, in dem files für z.B. den Detaildruck enthalten sind. Vom Server geladen.
 
-Dieser Ordner ist als Speicherort für Daten vorgesehen.
-Es soll die Möglichkeit existieren, dass gewisse Daten offline gespeichert werden.
+==== outputReports
+
+Hier werden die von der Anwendung generierten PDFs abgelegt (z.B. vom Index- und Detaildruck oder Rechnungsdruck im SIS)
