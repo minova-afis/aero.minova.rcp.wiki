@@ -8,6 +8,8 @@ In diesem Wiki findet sich die Dokumentation der WFC Anwendung. Über die Spalte
 
 Hier ein paar interessante Seiten:
 
+https://github.com/minova-afis/aero.minova.rcp/wiki/Hilfestellung-bei-Support[Hilfestellung bei Support]
+
 https://github.com/minova-afis/aero.minova.rcp/wiki/Release-Prozess[Aktueller Releaseprozess]
 
 https://github.com/minova-afis/aero.minova.rcp/wiki/Plugin-(Helper)-erstellen[Plugin erstellen]
