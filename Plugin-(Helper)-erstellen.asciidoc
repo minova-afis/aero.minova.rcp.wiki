@@ -11,8 +11,7 @@ Grob müssen folgende Schritte befolgt werden:
 2. <<Plugin_erstellen,Erstellen des Plugins>>
 3. <<Klasse_erstellen,Erstellen der Klasse>>
 4. <<Funktionalitäten,Umsetzen der Funktionalitäten>>
-5. <<Bauen,Bauen des Plugins>>
-6. <<Ausliefern,Ausliefern/Hochladen aufs CAS>>
+5. <<Bauen_und_Release,Bauen (und Release) des Plugins>>
 
 Diese Schritte sind im Folgenden genauer beschrieben.
 
@@ -66,7 +65,7 @@ In der `pom.xml` müssen alle Module vermerkt sein, die gebaut werden sollen. Ko
 
 Beispiel für ein baubares Plugin-Repository:
 
-image:images/projectExample.png[]
+image:https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/projectExample.png[]
 
 Prinzipiell soll es ein eigenes Repositorie für jede Erweiterungen geben (siehe auch link:https://github.com/minova-afis/aero.minova.rcp/issues/749[#749]).
 In diesem sind dann neben den Plugins für die WFC-Anwendung auch die Masken, OPs, Übersetzungen, Prozeduren, ... enthalten. Als Beispiel kann man link:https://github.com/minova-afis/aero.minova.workingtime[aero.minova.workingtime] anschauen.
@@ -105,18 +104,18 @@ Wenn das gesamte Repository in Eclipse geladen werden soll muss auch der Rootord
 
 In dem client-Ordner des Repositories wird ein neues Plug-In Project erstellt.
 
-image::images/pluginErstellen.png[,300,]
+image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/pluginErstellen.png[,300,]
 
 Das Namesschema ist `aero.minova.<Klassenname>.helper`.
 
-image:images/pluginDialog1.png[,300,]
-image:images/pluginDialog2.png[,300,]
+image:https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/pluginDialog1.png[,300,]
+image:https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/pluginDialog2.png[,300,]
 
 === MANIFEST.MF anpassen
 
 Das Manifest des Plugins muss angepasst werden und sollte dann etwa so aussehen:
 
-image::images/pluginManifest.png[,500,]
+image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/pluginManifest.png[,500,]
 
 * Die Version wird zu Beginn auf 12.0.0 gesetzt. Bei neuen Releases wir die Versionsnummer dann nach üblichem Schema erhöht.
 * Der Name wird sinnvoll gefüllt
@@ -194,7 +193,7 @@ Dies wird benötigt, damit der Helper zur Laufzeit geladen werden kann.
 Sobald mit diesem `@Component` gespeichert wird sollte automatisch ein Ordner `OSGI-INF` erstellt werden, der eine XML Datei enthält. 
 Sollte dies nicht geschehen kann es über die Einstellungen aktiviert werden:
 
-image::images/pluginAnnotations.png[,300,]
+image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/pluginAnnotations.png[,300,]
 
 Das Manifest sollte automatisch um einen `Service-Component`-Eintrag erweitert worden sein (zu finden in der Sourcecode-Darstellung, MANIFEST.MF).
 Der Ordner `OSGI-INF` sollte jetzt noch zu dem Build hinzugefügt werden (`Manifest -> Tab "Build"`).
@@ -684,28 +683,13 @@ Atomatisch wird ein ``plugin.xml`` file erstellt, das folgenden Inhalt haben sol
 ----
 
 
-[[Bauen]]
-== Bauen des Plugins
+[[Bauen_und_Release]]
+== Bauen (und Release) des Plugins
 
 Das Plugin kann gebaut werden, indem der `mvn clean verify` Befehl in dem `client` Ordner des entsprechenden Repositories ausgeführt wird. Das gebaute .jar File liegt dann im `target`-Ordner des jeweiligen Plugins.
 
-image:images/jarExample.png[]
+image:https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/jarExample.png[]
 
-Alternativ kann auch ein Github-Workflow angelegt werden, der zusätzlich zum Bauen einen Tag und Release erstellt. Beispiel für Workingtime link:https://github.com/minova-afis/aero.minova.workingtime/blob/main/.github/workflows/tagAndRelease.yml[hier].
+Alternativ kann auch ein Github-Workflow angelegt werden, der zusätzlich zum App Teil auch den Helper baut. Beispiel für Workingtime link:https://github.com/minova-afis/aero.minova.workingtime/blob/main/.github/workflows/releaseAppAndHelper.yml[hier].
 
-Dieser kann dann über ``Actions -> Tag and Release Workingtime - PlugIn`` automatisch ausgeführt werden.
-
-image::images/automaticRelease.png[]
-
-Das .jar File ist dann im Release als Asset verfügbar.
-
-[[Ausliefern]]
-== Ausliefern/Hochladen aufs CAS
-
-Das gebaute .jar muss vom CAS zur Verfügung gestellt werden.
-
-Zuerst verbindet man sich mit dem System, auf welchem der CAS läuft.
-Dort sucht man das Verzeichnis Minova bzw. Minova Systems und wählt in diesem das gewünschte Projekt aus.
-Von dort aus navigiert man zu Shared Data\Program Files\SIS\plugins.
-Im Plugins Ordner legt man dann einfach die .jar ab.
-Zum Schluss muss nur noch das CAS neu gestartet werden, damit ein neues ZIP erzeugt wird, in welchem das neue Plugin vorhanden ist.
+Dieser kann über `Actions -> Release App and Helper` genutzt werden. Der Helper wird dann mit gebaut und in den `src/main/app/plugins` Ordner abgelegt, von wo er automatatisch vom CAS ausgeliefert werden kann (Wenn das Projekt als Abhängigkeit eingetragen ist).
