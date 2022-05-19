@@ -8,7 +8,7 @@ image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/sea
 
 Ein Interpreter wird für jede Zelle des Suchbereichs registriert. Er ersetzt visuell den eingetragenen Wert. Bei der Darstellung werden die Felder, welche nicht gerade editiert werden, mit den Werten dargestellt. Das Feld welches gerade editiert wird, trägt noch den Inhalt der Eingabe.
 
-image::../../../../../../images/searchpart-02.png[650,650]  
+image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/searchpart-02.png[650,650]  
 
 In diesem Beispiel wird sichtbar, dass kein Datum als eingabe erfolgte sondern entsprechende Kürzel order Formeln.
 
