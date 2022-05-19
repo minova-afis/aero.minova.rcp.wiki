@@ -825,7 +825,6 @@ public class AutoInvoicePage1 extends MinovaWizardPage {
 		init();
 	}
 
-	// Überprüfen, ob Von-Wert vor Bis-Wert liegt
 	@Override
 	public void valueChange(ValueChangeEvent evt) {
 		// TODO Weitere Validierung der Felder
