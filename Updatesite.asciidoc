@@ -11,7 +11,7 @@ Unter `Settings -> Pages` kann der `main`-Branch zum Veröffentlichen ausgewähl
 Der Inhalt des Repositories wird nun veröffentlicht, sobald auf `main` gepushed wird.
 Weitere Info in der link:https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site[Doku von Github].
 
-image::images/updatesitePages.png[] 
+image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/updatesitePages.png[] 
 
 == (Automatisches) Veröffentlichen des Repositories
 
@@ -57,8 +57,8 @@ Der erstellte Wert muss gespeichert werden, da er über Github nach Verlassen de
 Dieses Token wird jetzt im RCP-Repository eingetragen.
 Dafür im Repository unter `Settings -> Secrets` (man benötigt Admin-Rechte im Repository um die Einstellungen zu sehen) den Knopf `New repository secret` klicken, dem Secret einen Namen geben (dieser wird dann im Workflow genutzt) und den geheimen Wert als Value speichern.
 
-image:images/updatesitePAT.png[,450,]
-image:images/updatesiteSecret.png[,450,]
+image:https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/updatesitePAT.png[,450,]
+image:https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/updatesiteSecret.png[,450,]
 
 
 == Konfiguration des Core-Projekts
@@ -84,6 +84,6 @@ Damit unsere Anwendung Veröffentlicht werden kann haben wir eine Datei `releng/
 Die Updatesite kann über die URL link:https://minova-afis.github.io/aero.minova.rcp.updatesite/[https://minova-afis.github.io/aero.minova.rcp.updatesite/] 
 in eine beliebige Targetplatform eingebunden werden.
 
-image:images/updatesiteTarget.png[]
+image:https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/updatesiteTarget.png[]
 
 Tipp: Eclipse cached den Inhalt von Softwareseiten. Sollte eine Änderung an der Updatesite nicht in der Targetplatform auftauchen kann ein Neustart von Eclipse helfen.
