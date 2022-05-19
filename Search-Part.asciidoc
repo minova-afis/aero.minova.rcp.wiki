@@ -2,7 +2,7 @@
 
 Der SearchPart dient der Filterung und der Suche von Datensätzen. Dieser Bereich zeigt die gleichen Felder an wie der Indexbereich. Verschiedenen Kriterien können miteinander kombiniert werden. Dafür ist das erste Feld vorgesehen. Nach dem Laden der Suchkriterien wird das Ergebnis im Indexbereich dargestellt.
 
-image::../../../../../../images/searchpart-01.png[650,650]  
+image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/searchpart-01.png[650,650]  
 
 == Konzept
 
