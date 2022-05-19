@@ -38,5 +38,18 @@ Auch hierfür gibt es in den Einstellungen unter "Aktueller Workspace-Ordner" (e
 **Achtung:** Das löscht auch alle Einstellungen!
 
 
+## Wie finde ich die Version meiner Anwendung?
+
+Die Version der Anwendung ist im About-Menü zu finden (letzte Zeile). 
+
+* Mac: WFC -> About WFC
+* Windows: Help -> About
+
+## Wo bekomme ich eine neue Version der Anwendung?
+
+Die aktuelle Version der Anwendung (inkl. Patchnotes) lässt sich im https://github.com/minova-afis/aero.minova.rcp/releases/latest[RCP-Repository unter Releases] finden.
+Die Anwendung für Linux und Windows kann direkt aus den Assets geladen werden.
+**Achtung** unter Mac, die Anwendung darf (noch) nicht aus dem Internet geladen werden, und muss stattdessen von acode kommen (`acode/Stundenerfassung/WFC App`)
+
 
 
