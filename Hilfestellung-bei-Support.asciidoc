@@ -1,0 +1,42 @@
+# Hilfestellung bei Support
+==============================
+:toc:
+:toc-placement: preamble
+:toclevels: 2
+:showtitle:
+:Some attr: Some value
+
+
+Hier werden Tips und Tricks für den Support der WFC-Anwendung gesammelt.
+
+Es ist nicht immer ersichtlich, ob das Problem an WFC oder CAS liegt, https://github.com/minova-afis/aero.minova.cas/blob/master/doc/adoc/support.adoc[hier findet sich Unterstützung bei CAS Problemen].
+
+Sollte man trotzdem nicht weiterkommen:
+
+* Ansprechpartner WFC: Lea, David, Christopher
+* Ansprechpartner CAS: Kerstin, Martins
+
+
+
+
+## Wo findet man Logs?
+
+Die Logs der Anwendung liegen in `<Nutzer Ornder>/.minwfc/<Workspace-Ordner>/.metadata/`. 
+Ordner mit `.` am Anfang sind unter Mac unsichtbar und müssen erst mit `SHIFT + CMD + .` sichtbar gemacht werden.
+Der Workspace-Ordner kann schnell geöffnet werden, indem man in den Einstellungen der WFC-Anwendung unter "Aktueller Workspace-Ordner" (erster Tab) auf "Öffnen" klickt.
+
+Tritt ein Fehler schon im Login-Screen auf, liegen die Logs hierfür direkt in der Anwendung. Die Logs haben eine Zahlenfolge als Namen. 
+
+* Unter Windows: `<Ordner der exe>/configuration/`
+* Unter Mac: `Rechtsklick auf das Programm -> Paketinhalt zeigen -> Contents/Eclipse/configuration/` 
+
+
+## Fehler in der UI
+
+Wenn Fehler in der UI auftauchen (z.B. keine Suche oder Index vorhanden ist, oder die Perspektiven-Bar unten nicht mehr funktioniert) kann es sinnvoll sein, den Workspace-Ordner komplett zu löschen. 
+Auch hierfür gibt es in den Einstellungen unter "Aktueller Workspace-Ordner" (erster Tab) einen Knopf.
+**Achtung:** Das löscht auch alle Einstellungen!
+
+
+
+
