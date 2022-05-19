@@ -11,7 +11,8 @@ Grob müssen folgende Schritte befolgt werden:
 2. <<Plugin_erstellen,Erstellen des Plugins>>
 3. <<Klasse_erstellen,Erstellen der Klasse>>
 4. <<Funktionalitäten,Umsetzen der Funktionalitäten>>
-5. <<Bauen_und_Release,Bauen (und Release) des Plugins>>
+5. <<Wizard,Erstellen eines Wizards>>
+6. <<Bauen_und_Release,Bauen (und Release) des Plugins>>
 
 Diese Schritte sind im Folgenden genauer beschrieben.
 
@@ -681,6 +682,244 @@ Atomatisch wird ein ``plugin.xml`` file erstellt, das folgenden Inhalt haben sol
    </extension>
 </plugin>
 ----
+
+[[Wizard]]
+== Erstellen eines Wizards
+
+Masken können um einen Knopf erweitert werden, der einen Wizard öffnet. 
+Dafür muss prinzipiell kein Helper erstellt werden.
+Das Erstellen des Plugins funktioniert äquivalent.
+
+=== Eintrag in der Maske
+
+Um den Wizard zu öffnen muss er in der Maske vermerkt sein
+
+[source,xml]
+----
+<detail ...>      		
+  <head>     	
+    <!-------Button der den Wizard öffnen soll----->	
+    <button icon="AutoInvoice.Command" text="@AutoInvoiceWizard.Button" id="AutoInvoice"/>
+    ....
+  </head> 
+  ....	
+</detail>
+<events>		
+  <onclick refid="AutoInvoice">	
+    <!-------Name des Wizards----->
+    <wizard wizardname="aero.minova.invoice.wizard.AutoInvoiceWizard"/>	 
+  </onclick>	
+</events>
+----
+
+=== Klassen des Wizards
+
+Jeder Wizard besteht aus mindestens drei Klassen. 
+
+1. Der Wizard selbst
+2. Mindestens einer Page
+3. Der FinishAction
+
+==== Der Wizard
+
+[source,java]
+----
+@Component
+public class AutoInvoiceWizard extends MinovaWizard implements IMinovaWizard {
+
+        private AutoInvoicePage1 page1;
+	private AutoInvoicePage2 page2;
+
+	public AutoInvoiceWizard() {
+		super("@AutoInvoice.WizardName");
+		this.setFinishAction(new AutoInvoiceFinishAction());
+	}
+
+	@Override
+	public void addPages() {
+
+		// Die Pages sollen nur hinzugefügt werden, wenn noch keine Pages erstellt wurden
+		if (this.getPages().length != 0) {
+			return;
+		}
+
+		//Titel übersetzen 
+		this.setWindowTitle(translationService.translate("@AutoInvoice.WizardName", null));
+
+		// Pages erstellen
+                page1 = new AutoInvoicePage1(translationService.translate("@AutoInvoice.Page1Name", null),
+				translationService.translate("@AutoInvoice.Page1Description", null));
+		addPage(page1);
+		page2 = new AutoInvoicePage2(translationService.translate("@AutoInvoice.Page2Name", null),
+				translationService.translate("@AutoInvoice.Page2Description", null));
+		addPage(page2);
+
+		super.addPages();
+	}
+}
+----
+
+Wie auch bei Helpern **muss** `@Component` an die Klasse geschrieben werden.
+Außerdem wird `implements IMinovaWizard` benötigt, damit der Wizard zur Laufzeit geladen werden kann. 
+Wie bei dem Helper sollte automatisch im Ordner `OSGI-INF` eine neue .xml Datei für den Wizard angelegt worden sein.
+
+Der `MinovaWizard` wird extended, um die Konfiguration zu erleichter. 
+Etwa wird die `FinishAction` automatisch aufgerufen und die Pages liegen im Kontext.
+Außerdem sind hier schon einige oft benutzte Klassen wie der `translationService` oder der `dataService` injected, auf diese kann direkt zugegriffen werden.
+
+Im Konstruktor wird der Name gesetzt (dieser wird allerdings noch nicht übersetzt).
+Außerdem wird die passende `FinishAction` hinzugefügt.
+
+`addPages` Methode:
+
+* Die if-Abfrage verhindert, dass die Pages mehrmals hinzugefügt werden
+* Der Titel wird übersetzt (inzwischen ist der TranslationService verfügbar)
+* Die Pages werden erstellt
+* `super.addPages()` ist wichtig, damit die Pages automatisch im Kontext liegen (und Injection verfügbar ist). Außerdem werden einige Listener für bessere Bedienbarkeit registriert
+
+
+==== Die Pages
+
+Jeder Wizard benötigt mindestens eine Page.
+Es gibt prinzipiell zwei verschiedene Arten von Pages, mit Feldern oder mit Tabellen.
+Beide Arten von Pages extenden die `MinovaWizardPage`! 
+In dieser wird dafür gesorgt, dass die Knöpfe entsprechend de-/aktiviert werden, wenn alle Pflichtfelder gefüllt sind.
+Außerdem steuert sie das Enterverhalten und bietet Methoden für das Erstellen von Feldern.
+
+===== Pages mit Feldern
+
+[source,java]
+----
+public class AutoInvoicePage1 extends MinovaWizardPage {
+	protected AutoInvoicePage1(String pageName, String pageDescription) {
+		super(pageName, pageName, pageDescription);
+	}
+
+	@Override
+	public void createControl(Composite parent) {
+
+                // Composite mit Layout erstellen
+		Composite composite = getComposite(parent);
+    
+                // "Normales" Feld
+		MField bookingDate = createMField(DataType.INSTANT, DateTimeType.DATE, "@AutoInvoice.InvoiceDate", true);
+		createUIField(bookingDate, DateTimeType.DATE, composite, 0, 0);
+
+                // Feld mit weiteren Konfiguration
+                MField  descriptionField = createMField(DataType.STRING, null, "@WorkingTime.Description", true);
+		descriptionField.setNumberColumnsSpanned(4);
+		descriptionField.setNumberRowsSpanned(3);
+		descriptionField.setFillHorizontal(true);
+		createUIField(descriptionField, null, composite, 4, 0);
+
+                // Lookup Feld
+                Lookup employeeLookup = new Lookup();
+		employeeLookup.setTable("tEmployee");
+		MField employeeField = createMLookupField(employeeLookup, "@WorkingTime.EmployeeText", true);
+		createUILookupField(employeeField, composite, 0, 0);
+		employeeField.setValue(originalMDetail.getField("EmployeeKey").getValue(), false);
+
+                // Konfiguration abschließen
+		TranslateUtil.translate(composite, translationService, locale);
+		valueChange(null); // Update der Knöpfe
+		init();
+	}
+
+	// Überprüfen, ob Von-Wert vor Bis-Wert liegt
+	@Override
+	public void valueChange(ValueChangeEvent evt) {
+		// TODO Weitere Validierung der Felder
+
+		super.valueChange(evt); // Update der Knöpfe!
+	}
+}
+----
+
+`createControl()` Methode:
+
+* Erstellen eines Composites. Hierfür wird die Methode aus der `MinovaWizardPage` verwendet, die sich um das Layout kümmert.
+* Erstellen der Felder (auf dem Composite). Dies geschieht in zwei Schritten, zuerst das MField, dann das UI. Damit kann etwa die Breite der Felder noch angepasst werden. Lookup-Felder benötigen zudem ein `aero.minova.rcp.form.model.xsd.Lookup`, in dem die gewünschte Tabelle/Prozedur angegeben ist
+* Übersetzen der Felder mit `TranslateUtil.translate(composite, translationService, locale)`
+* Aktualisieren der Knöpfe mit `valueChange(null)`
+* Zuletzt `init()` aufrufen, damit die `onSelect()` Methode zur verfügung steht
+
+Weitere Validierungen können (wie bei Helpern) über die `valueChange()` Methode vorgenommen werden. 
+Da schon die `MinovaWizardPage` den `ValueChangeListener` implementiert ist dies nicht nochmal nötig.
+Wichtig ist, dass am Ende der Methode `super.valueChange(evt)` aufgerufen wird, damit die Knöpfe richtig geupdatet werden!
+
+===== Pages mit Tabellen
+
+[source,java]
+----
+public class AutoInvoicePage2 extends MinovaWizardPage {
+
+	protected AutoInvoicePage2(String pageName, String pageDescription) {
+		super(pageName, pageName, pageDescription);
+	}
+
+	@Override
+	public void createControl(Composite parent) {
+		Composite composite = getCompositeNattable(parent);
+
+		MinovaWizardIndexUtil indexUtil = new MinovaWizardIndexUtil("AutoInvoiceContracts.xml");
+		ContextInjectionFactory.inject(indexUtil, context);
+		NatTable natTable = indexUtil.createNattable(composite);
+
+		setPageComplete(false);
+		init();
+	}
+
+	@Override
+	protected void onSelect() {
+		// TODO: Prozedur aufrufen um Tabelle zu füllen
+
+                setPageComplete(true);
+	}
+}
+----
+
+`createControl()` Methode:
+
+* Erstellen eines Composites für die Nattable
+* Erstellen der Nattable über Klasse `MinovaWizardIndexUtil`. Diese lädt automatisch (wenn nötig) das angegebene Formular vom CAS und baut die Nattable auf. Dafür muss die Klasse im Kontext liegen. Die Tabelle wird automatisch übersetzt
+* `setPageComplete(false)` aufrufen, damit der Wizard nicht von vornherein abschließbar ist.
+* Zuletzt `init()` aufrufen, damit die `onSelect()` Methode zur verfügung steht
+
+Die `onSelect()` Methode wird aufgerufen, sobald die Nutzer:in diese Page öffnet. 
+Hier kann dann z.B. die Tabelle über eine Prozedur gefüllt werden. 
+Entsprechend sollte auch `setPageComplete(true)` aufgerufen werden, damit der Wizard dann abgeschlossen werden kann.
+
+==== Die FinishAction
+
+[source,java]
+----
+public class AutoInvoiceFinishAction implements IMinovaWizardFinishAction {
+
+	private AutoInvoiceWizard minovaWizard;
+
+        @Override
+	public void setWizard(MinovaWizard minovaWizard) {
+		this.minovaWizard = (AutoInvoiceWizard) minovaWizard;
+	}
+
+	@Override
+	public boolean execute() {
+                //TODO: Wizard abschließen
+		return true;
+	}
+}
+----
+
+Jede FinishAction implementiert die `IMinovaFinishAction`. 
+
+In der Methode `setWizard()` wird der Wizard übergeben.
+
+Die Methode `execute()` wird aufgerufen, sobald die Nutzer:in auf "Abschließen" klickt.
+Hier sollte dann also entsprechend eine Prozedur aufgerufen der Wizard anderweitig abgeschlossen werden.
+Wichtig ist die Rückgabe.
+
+* Bei `true` wird der Wizard automatisch geschlossen
+* Bei `false` bleibt der Wizard geöffnet
 
 
 [[Bauen_und_Release]]
