@@ -2,49 +2,16 @@
 
 Der Standard RCP Fatclient von MINOVA
 
-## Funktionsumfang
+## Wiki
 
-Ich möchte diese Anwendung entsprechend erweitern.
-Aktuell ist es das nackte RCP-Projekt mit einem Bespiel Part und einem weiteren Beispiel Plugin.
+In diesem Wiki findet sich die Dokumentation der WFC Anwendung. Über die Spalte rechts können einzelne Seiten ausgewählt werden.
 
-Als nächstes möchte ich die NatTable und JSON integrieren.
-Dazu habe ich eine interessante Seite gefunden (https://www.vogella.com/tutorials/NatTableDataSources/article.html)
-
-link:https://github.com/minova-afis/aero.minova.rcp/wiki/Planung[Planung und Ziele]
-
-## Workspace
-
-Diese Anwendung soll eine Anwendung sein, die dann mehrfach geöffnet werden kann. 
-Dabei hat jede Instanz seinen eigenen link:https://github.com/minova-afis/aero.minova.rcp/wiki/Workspace[Workspace]
-In den Workspaces werden auch zusätzliche Plug-ins gespeichert, die die Anwendung bereichern.
-
-## Masken
-
-Wir wollen in dieser Anwendung auch Masken verwenden, ähnlich den heutigen Masken in TTA.
-Dazu müssen wir wieder ein Schema definieren, dass es erlaubt entsprechende Masken zu definieren.
-Das Schema ist link:https://github.com/minova-afis/aero.minova.rcp/wiki/Masken[hier] beschrieben.
-
-## Felder
-
-Auf den Masken gibt es die unterschiedlichen Felder.
-Die Datentypen sollen entsprechend behandelt werden.
-
-Für link:https://github.com/minova-afis/aero.minova.rcp/wiki/Datums-Zeitfelder[Datum-/Zeit-Felder] gibt es eine eigene Dokumentation.
-
-## Weitere Dokumentationen
+Hier ein paar interessante Seiten:
 
 https://github.com/minova-afis/aero.minova.rcp/wiki/Release-Prozess[Aktueller Releaseprozess]
 
-https://github.com/minova-afis/aero.minova.rcp/wiki/Plugin[Plugin erstellen]
-
-https://github.com/minova-afis/aero.minova.rcp/wiki/Setting-Properties[Setting Properties]
-
-https://github.com/minova-afis/aero.minova.rcp/wiki/Updatesite[Updatesite]
+https://github.com/minova-afis/aero.minova.rcp/wiki/Plugin-(Helper)-erstellen[Plugin erstellen]
 
 https://github.com/minova-afis/aero.minova.rcp/wiki/Anwendungs-Preferences[Anwendungs Preferences]
 
-https://github.com/minova-afis/aero.minova.rcp/wiki/Workspace-Preferences[Workspace Preferences]
-
 https://github.com/minova-afis/aero.minova.rcp/wiki/Tastatur-Navigation[Tastatur Navigation]
-
-https://github.com/minova-afis/aero.minova.rcp/wiki/CAS-nicht-erreichbar[Verhalten wenn CAS nicht erreichbar ist]
