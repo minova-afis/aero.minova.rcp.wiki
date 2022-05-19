@@ -4,7 +4,7 @@ Mit dem automatisierten Workflow von Github kann die Anwendung gebaut, getagged,
 
 Hierfür einfach unter ``Actions -> Tag and Release Workingtime - PlugIn`` den Workflow mit der neuen Versionsnummer anstoßen.
 
-image::doc/images/automaticRelease.png[]
+image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/automaticRelease.png[]
 
 In dem Release sind die gezippten Anwendungen für Windows, Mac und Linux enthalten.
 Anschließend muss der neue Release nur noch mit entsprechenden Updatenotes versehen werden.
@@ -21,9 +21,9 @@ Inzwischen wird die JRE-Version automatisch beim Bauen hinzugefügt und muss nic
 Für MacOS darf die Anwendung aktuell nicht aus dem Internet geladen werden. 
 Deshalb stellen wir sie über ACode bereit.
 
-image::doc/images/product-zipfiles.png[]
+image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/product-zipfiles.png[]
 
 Die zip für MacOS (Verzeichnis: _/aero.minova.rcp/releng/aero.minova.rcp.product/target/products/_) wird auf dem ACode in das Verzeichnis _Stundenerfassung/WFC App/_ gelegt.
 
-image::doc/images/acode-zipfiles.png[]
+image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/acode-zipfiles.png[]
 
