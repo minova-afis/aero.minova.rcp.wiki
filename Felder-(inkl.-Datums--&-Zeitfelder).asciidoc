@@ -174,3 +174,17 @@ In die Liste kann mittels den Pfeiltasten (⬇︎ & ⬆︎) navigiert werden. En
 - Die Anzahl der maximal angezeigten Werte sollte Einstellbar sein, allerdings wird ein Wert von 10 Elementen im Standard-Fall eingetragen
 - Ein LookUp wird mit Hilfe eines Text-Zeichen am Ende des Labels erkannt. Zum Beispiel: "Mandant ▼" [____________] Description.
 - Das Textzeichen hinter dem Label des Lookups sollte ebenfalls in den Einstellungen geändert werden können.  
+
+=== Label-Text
+Das neue Feld kann dazu verwendet werden, Beschreibende texte auf die Maske zu Schreiben. 
+
+<img width="564" alt="Bildschirmfoto 2022-05-27 um 10 39 51" src="https://user-images.githubusercontent.com/20420898/170663875-c48d7168-51e5-4864-a1c4-a03a6c0af802.png">
+
+Damit dieses Feld nicht als SQL-Parameter an die Prozedur übergeben wird, ist es sinnvoll folgende Eigenschaften zu Setzen: 
+* sql-index, value = -1
+* offline, value= true
+
+Wie auch bei anderen Feldern, dann dieses Feld die Eigenschaften: 
+* number-columns-spanned
+* number-rows-spanned
+bekommen und somit entweder über den halben oder den ganzen Bereich der Maske oder OptionPage angezeigt werden. 
