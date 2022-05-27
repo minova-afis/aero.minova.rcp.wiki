@@ -188,4 +188,4 @@ Wie auch bei anderen Feldern, kann dieses Feld die Eigenschaften
 * number-columns-spanned
 * number-rows-spanned
 
-bekommen und somit entweder über die halbe oder den ganzen Bereich der Maske/OptionPage angezeigt werden. 
+bekommen und somit entweder über die halbe oder den ganzen Bereich der Maske/OptionPage angezeigt werden. Der Angezeigte Text ist dabei immer linksbündig! Er stammt aus der Eigenschaft Text und ist ebenfalls übersetzbar.
