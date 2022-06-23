@@ -466,7 +466,7 @@ insertTemplates.addSelectionListener(new SimpleSelectionAdapter() {
 
 === Ein-/Ausblenden von Sections
 
-In Version 11 konnten einzelne Sections über die Maske ein- oder ausgeplendet werden.
+In Version 11 konnten einzelne Sections über die Maske ein- oder ausgeblendet werden.
 
 [source,xml]
 ----
