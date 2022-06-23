@@ -595,6 +595,7 @@ Auch in Version 12 gibt es eine Tabelle ``tSiteParameter``.
 Deren Werte können über den ``IDataService`` (der injected werden kann) angefragt werden. 
 Als Parameter wird der Key sowie der Defaultwert (falls der Key nicht existiert) benötigt.
 Es wird immer ein String zurückgegeben.
+Siehe auch https://trac.minova.com/trac/minova/wiki/SiteParameter[Trac Doku für alle möglichen SiteParameter] und ihre Defaults.
 
 [source,java]
 ----
