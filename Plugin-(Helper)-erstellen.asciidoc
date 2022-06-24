@@ -526,6 +526,21 @@ mDetail.setAllGridsAndFieldsReadOnly(true);
 mDetail.resetAllGridsAndFieldsReadOnlyAndRequired();
 ----
 
+=== Sichtbarkeit von Feldern
+
+Die Sichtbarkeit von Feldern kann über einen Helper geändert werden. 
+Achtung beim unsichtbar-setzten von required Feldern!
+Das Feld muss trotzdem gefüllt sein, damit gespeichert werden kann, über die UI ist das aber nicht mehr möglich.
+Es gibt auch die Möglichkeit, die Sichtbarkeit auf den Originalzustand (wie in der Maske definiert) zurückzusetzen.  
+Da bei jeder Änderung der Sichtbarkeit eines Feldes der gesamte Abschnitt neu gezeichnet werden muss sollten diese Methoden sparsam eingesetzt werden. 
+
+[source,java]
+----
+mDetail.getField("Description").setVisible(false); // Feld unsichtbar setzten
+mDetail.getField("Description").resetVisibility(); // Sichtbarkeit zurücksetzten
+mDetail.resetAllFieldsVisibility(); // Sichtbarkeit aller Felder zurücksetzten
+----
+
 === Param-String Felder
 
 In der alten Version wurden die Felder, die in Param-String Feldern dargestellt werden über JavaScript in der Maske gesetzt:
