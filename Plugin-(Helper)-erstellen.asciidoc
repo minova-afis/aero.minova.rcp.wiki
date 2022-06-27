@@ -464,6 +464,39 @@ insertTemplates.addSelectionListener(new SimpleSelectionAdapter() {
 });
 ----
 
+=== Einstellungen der Anwendung auslesen
+
+Es gibt zwei Möglichkeiten, die Einstellungen der Anwendung auszulesen.
+Mit Möglichkeit eins wird der Wert einer bestimmten Einstellung direkt injected.
+Dieser Wert wird auch automatisch aktualisiert, wenn sich die Einstellung ändert.
+
+[source,java]
+----
+@Inject
+@Preference(nodePath = ApplicationPreferences.PREFERENCES_NODE, value = ApplicationPreferences.AUTO_RELOAD_INDEX)
+boolean autoReloadIndex;
+----
+
+Mit Möglichkeit zwei werden die gesamten Einstellungen ausgelesen.
+Das bietet die Möglichkeit, bei Änderungen einer Einstellung direkt zu reagieren.
+
+
+[source,java]
+----
+// Preferences laden (Kann auch am Anfang der Klasse geschehen)
+IEclipsePreferences preferences = InstanceScope.INSTANCE.getNode(ApplicationPreferences.PREFERENCES_NODE);
+
+// Wert auslesen
+boolean autoReloadIndex = preferences.getBoolean(ApplicationPreferences.AUTO_RELOAD_INDEX, false);
+
+// Bei einer Änderung der Einstellung reagieren
+preferences.addPreferenceChangeListener(event -> {
+	if (event.getKey().equals(ApplicationPreferences.AUTO_RELOAD_INDEX)) {
+		// TODO
+	}
+});
+----
+
 === Ein-/Ausblenden von Sections
 
 In Version 11 konnten einzelne Sections über die Maske ein- oder ausgeblendet werden.
@@ -499,6 +532,8 @@ preferences.addPreferenceChangeListener(event -> {
 	}
 });
 ----
+
+
 
 === Felder und Grids auf read-only oder required
 
@@ -645,6 +680,19 @@ Der Nachrichtstring wird automatisch übersetzt, ob mit oder ohne "@" am Anfang.
 ----
 broker.send(Constants.BROKER_SHOWNOTIFICATION, "msg.notification"); // Popup
 broker.send(Constants.BROKER_SHOWERRORMESSAGE, "msg.errormessage"); // Fehlermeldung
+----
+
+
+=== XBS Auslesen
+
+Um Werte aus der .xbs auszulesen bietet die Klasse ``XBSUtil`` einige Methoden an. 
+Die ``Preferences`` (also die gesamte .xbs) sind über die ``MApplication`` (kann injected werden) erreichbar.
+
+[source,java]
+----
+Preferences preferences = (Preferences) mApplication.getTransientData().get(Constants.XBS_FILE_NAME); // Gesamte .xbs
+Node node = XBSUtil.getNodeWithName(preferences, "NodeName"); // ERSTE Node mit gegebenem Namen
+Map<String, String> mapOfNode = XBSUtil.getMapOfNode(node); // Map der Node
 ----
 
 
