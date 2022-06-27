@@ -232,6 +232,20 @@ ACHTUNG bei den Aktionen VOR Löschen/Speichern/Lesen/..., die Aufrufe sind asyn
 
 Wenn für die Aktion eine Prozedur aufgerufen wird erfolgt das AFTER-Event nur nach erfolgreichem Durchführen dieser.
 
+=== Logging
+
+Für das Logging wird die Klasse ``org.eclipse.e4.core.services.log.Logger`` verwendet. 
+Der Logger kann injected werden.
+
+[source,java]
+----
+@Inject
+Logger logger;
+
+logger.info("Logging Info");
+logger.error("Logging Error");
+----
+
 === Belegen von Werten in Feldern
 
 Einzelne Felder können aus dem ``MDetail`` geholt und über die ``setValue`` Methode mit Werten belegt werden. Dabei ist darauf zu achten, dass als Wert ein ``Value``-Objekt zu verwenden ist, und der Datentyp zu dem Feld passen muss. Das ist besonders wichtig für ``Lookup``-Values. Als Nutzer wird ``false`` angegeben.
