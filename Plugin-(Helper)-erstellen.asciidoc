@@ -413,7 +413,9 @@ Jedes GridChangeEvent hat einen GridChangeType und entsprechend sind die Attribu
 
 === Buttons
 
-In Version 11 konnten Buttons über die Maske de-/aktiviert werden, je nachdem ob ein gewisses Feld einen Wert hat:
+Alle Knöpfe funktionieren aus Sicht der Helper gleich, egal ob sie in der Maske in der Kopf-Section, einer nicht-Kopf-Section oder in Grids definiert wurden (Einziger kleiner Unterschied bei gruppierten Knöpfen, siehe weiter unten).
+
+In Version 11 konnten Buttons/Knöpfe über die Maske de-/aktiviert werden, je nachdem ob ein gewisses Feld einen Wert hat:
 
 [source,xml]
 ----
@@ -430,7 +432,10 @@ Damit der Button immer aktuell bleibt sollte das De-/Aktivieren mit einem ValueC
 ----
 MField keyLong = mDetail.getField("KeyLong");
 MButton printInvoice = mDetail.getButton("PrintInvoice");
-printInvoice.setEnabled(keyLong.getValue() != null);
+printInvoice.setEnabled(keyLong.getValue() != null); // Button initial richtig de/aktivieren
+keyLong.addValueChangeListener(evt -> { // Auf Änderung des KeyLongs reagieren
+  printInvoice.setEnabled(keyLong.getValue() != null);
+});
 ----
 
 Außerdem muss ein Helper auf das Drücken eines Buttons reagieren können. 
@@ -1008,4 +1013,4 @@ image:https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/jarE
 
 Alternativ kann auch ein Github-Workflow angelegt werden, der zusätzlich zum App Teil auch den Helper baut. Beispiel für Workingtime link:https://github.com/minova-afis/aero.minova.workingtime/blob/main/.github/workflows/releaseAppAndHelper.yml[hier].
 
-Dieser kann über `Actions -> Release App and Helper` genutzt werden. Der Helper wird dann mit gebaut und in den `src/main/app/plugins` Ordner abgelegt, von wo er automatatisch vom CAS ausgeliefert werden kann (Wenn das Projekt als Abhängigkeit eingetragen ist).
+Dieser kann über `Actions -> Release App and Helper` genutzt werden. Der Helper wird dann mit gebaut und in den `src/main/app/plugins` Ordner abgelegt, von wo er automatisch vom CAS ausgeliefert werden kann (Wenn das Projekt als Abhängigkeit eingetragen ist).
