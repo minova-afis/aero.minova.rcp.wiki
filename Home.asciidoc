@@ -12,7 +12,7 @@ https://github.com/minova-afis/aero.minova.rcp/wiki/Hilfestellung-bei-Support[Hi
 
 https://github.com/minova-afis/aero.minova.rcp/wiki/Release-Prozess[Aktueller Releaseprozess]
 
-https://github.com/minova-afis/aero.minova.rcp/wiki/Plugin-(Helper)-erstellen[Plugin erstellen]
+https://github.com/minova-afis/aero.minova.rcp/wiki/Plugin-(Helper)-erstellen[Plugin (Helper) erstellen]
 
 https://github.com/minova-afis/aero.minova.rcp/wiki/Anwendungs-Preferences[Anwendungs Preferences]
 
