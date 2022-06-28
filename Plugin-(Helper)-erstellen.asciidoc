@@ -415,6 +415,8 @@ Jedes GridChangeEvent hat einen GridChangeType und entsprechend sind die Attribu
 
 Alle Knöpfe funktionieren aus Sicht der Helper gleich, egal ob sie in der Maske in der Kopf-Section, einer nicht-Kopf-Section oder in Grids definiert wurden (Einziger kleiner Unterschied bei gruppierten Knöpfen, siehe weiter unten).
 
+==== Buttons de-/aktivieren
+
 In Version 11 konnten Buttons/Knöpfe über die Maske de-/aktiviert werden, je nachdem ob ein gewisses Feld einen Wert hat:
 
 [source,xml]
@@ -438,7 +440,23 @@ keyLong.addValueChangeListener(evt -> { // Auf Änderung des KeyLongs reagieren
 });
 ----
 
-Außerdem muss ein Helper auf das Drücken eines Buttons reagieren können. 
+Manchmal ist es nötig, dass ein Button nur aktiv ist, wenn mindestens eine Zeile in einem Grid ausgewählt ist.
+Das lässt sich wie folgt umsetzten:
+
+[source,java]
+----
+MButton button = mDetail.getButton("ButtonName");
+MGrid grid = mDetail.getGrid("GridName");
+grid.addSelectionListener(event -> {
+	if (event instanceof ISelectionEvent) {
+		button.setEnabled(!grid.getSelectedRows().getRows().isEmpty());
+	}
+});
+----
+
+==== Reagieren auf Button-Klick
+
+Außerdem muss sich ein Helper auf das Drücken eines Buttons reagieren können. 
 Dafür kann ein `SimpleSelectionAdapter` auf den Button registriert werden:
 
 [source,java]
