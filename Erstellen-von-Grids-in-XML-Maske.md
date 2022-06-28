@@ -1,6 +1,6 @@
 Hier wird kurz zusammengefasst, wie ein Grid in der xml-Maske definiert wird.
 
-Für die Steuerung des Grids über einen Helper, Reagieren auf Klick der Buttons, Validierung in den Grids, usw. siehe [Plugin (Helper) erstellen](https://github.com/minova-afis/aero.minova.rcp/wiki/Plugin-(Helper)-erstellen)
+Für die Steuerung des Grids über einen Helper, Reagieren auf Klick der Buttons, Validierung in den Grids, usw. siehe [Plugin (Helper) erstellen](https://github.com/minova-afis/aero.minova.rcp/wiki/Plugin-(Helper)-erstellen).
 
 Das Grid kann entweder eigenständig (also direkt im `detail` Tag) erstellt werden, oder in einer Section/`page`.
 
@@ -12,6 +12,7 @@ Folgende Attribute sind möglich/nötig:
 - `icon`: Das Icon des Grids (Wenn eigenstehend in der Maske definiert, ansonsten wird das Icon der Parent-Section genutzt)
 - `button-delete-visible`: false, wenn der Zeile-Löschen Button nicht angezeigt werden soll (true per Default)
 - `button-insert-visible`: false, wenn der Zeile-Hinzufügen Button nicht angezeigt werden soll (true per Default)
+
 Für weitere Attribute siehe [Grid.xsd](https://github.com/minova-afis/aero.minova.xsd/blob/main/optionpage-grid.xsd), wobei noch nicht alles umgesetzt ist.
 
 
