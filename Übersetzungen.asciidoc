@@ -11,6 +11,16 @@
 * `messages_description.properties` -> Beschreibungen der Werte
 
 
+Beispielhafter Ausschnitt aus einer `messages.properties` Datei:
+
+```
+Abort=Cancel
+Action.Close=Close
+Action.DeleteLine=Delete Row
+Action.Discard=Discard
+Action.ManageColumns=@ManageColumns.Title
+```
+
 
 == In welches Projekt gehören die Übersetzungen?
 
