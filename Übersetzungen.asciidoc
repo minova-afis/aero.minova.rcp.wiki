@@ -11,16 +11,28 @@
 * `messages_description.properties` -> Beschreibungen der Werte
 
 
-Beispielhafter Ausschnitt aus einer `messages.properties` Datei:
-
-```
+.Beispielhafter Ausschnitt aus einer `messages.properties` Datei:
+[source,properties]
+----
 Abort=Cancel
 Action.Close=Close
 Action.DeleteLine=Delete Row
 Action.Discard=Discard
 Action.ManageColumns=@ManageColumns.Title
-```
+----
 
+== Wie wird auf andere Übersetzungen verwiesen?
+
+Wenn ein Key die genau gleiche Übersetzungen haben soll wie ein bereits bestehender kann ein Verweis verwendet werden.
+Der Verweis auf eine bereits vorhandene Übersetzung wird durch ein `@` gefolgt mit dem referenzierten Schlüssel angelegt.
+Verweise sollten nur in den `messages.properties` erfolgen.
+Damit muss nicht jeder Key in allen `.properties` Dateien eingetragen werden.
+
+.Beispiel
+[source,properties]
+----
+tItem.KeyLong=@KeyLong
+----
 
 == In welches Projekt gehören die Übersetzungen?
 
