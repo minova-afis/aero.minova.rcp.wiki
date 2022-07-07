@@ -24,7 +24,7 @@ Besondere Projekte:
   ** Übersetzungen, die von der WFC-Anwendung oder vom CAS genutzt werden (z.B. `Form.Search`, `Action.Print`, `msg.PrivilegeError`, …)
   ** Allgemeine Werte, die von verschiedenen Projekten benötigt werden (z.B. `Period`, `Until`, `Day`, `Amount`, `KeyText`, …)
 * https://github.com/minova-afis/aero.minova.data.schema.app[data.schema-Projekt]
-  ** Übersetzungen aller Tabellen- und Spaltennamen, die im data.schema definiert sind. Also prinzipiell alles, was mit `t` anfängt (z.B. `tCompany`, `tInvoice.Payment`, `tUnit.KeyText.5`, …)
+  ** Übersetzungen aller Tabellen- und Spaltennamen, die im `data.schema` definiert sind. Also prinzipiell alles, was mit `t` anfängt (z.B. `tCompany`, `tInvoice.Payment`, `tUnit.KeyText.5`, …)
 
 Alle weiteren Übersetzungen kommen in die Masken-Projekte, in denen sie benötigt werden. Als Beispiel `msg.InvoiceCloseSuccess` in Invoice,
 `WorkingTime.KeyLong` in Workingtime
