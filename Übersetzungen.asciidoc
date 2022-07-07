@@ -32,7 +32,7 @@ Alle weiteren Übersetzungen kommen in die Masken-Projekte, in denen sie benöti
 
 == Wo werden die Übersetzungen in den Projekten abgelegt?
 
-Die messages.properties Dateien werden in (app)/src/main/app/i18n abgelegt. Siehe auch https://github.com/minova-afis/aero.minova.app.parent/blob/main/doc/adoc/project-structure.adoc[App-Projekt Struktur].
+Die messages.properties Dateien werden in `(app)/src/main/app/i18n` abgelegt. Siehe auch https://github.com/minova-afis/aero.minova.app.parent/blob/main/doc/adoc/project-structure.adoc[App-Projekt Struktur].
 
 Die einzelnen `.properties` Dateien aller in der POM angegebenen Abhängigkeiten werden dann beim Bauen automatisch gemerged. 
 Es wird also aus allen `message.properties` eine einzelne `message.properties` Datei erstellt. Das gleiche auch für `messages_de.properties`, `messages_fr.properties`, usw.
