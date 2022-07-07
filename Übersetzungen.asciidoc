@@ -1,5 +1,5 @@
 
-== Wie werden Übersetzungen gespeichert?
+== In welchem Format werden Übersetzungen gespeichert?
 Übersetzungen werden als key-value Paare in `.properties` Dateien eingetragen (also z.B. `Action.New=Neu`)
 
 * `messages.properties` -> Grundübersetzungen, in aller Regel auf Englisch
