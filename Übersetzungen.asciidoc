@@ -7,7 +7,7 @@
   ** Nur hier sollten Werte mit `@` am Anfang benutzt werden (um auf bestehende Übersetzungen zu verweisen)
 * Für andere Sprachen wird der Name erweitert
   ** `messages_de.properties` -> Deutsche Übersetzungen
-  ** `messages_fr_CH` -> Französische Übersetzungen speziell für die Schweiz
+  ** `messages_fr_CH.properties` -> Französische Übersetzungen speziell für die Schweiz
 * `messages_description.properties` -> Beschreibungen der Werte
 
 
