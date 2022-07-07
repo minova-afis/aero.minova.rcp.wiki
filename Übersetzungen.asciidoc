@@ -1,23 +1,41 @@
-== aero.minova.rcp.translate
 
-Der Übersetzungsdienst von WFC übernimmt den Übersetzungsdienst von Eclipse und erweitert Ihn für Werte, die mit `@` beginnen.
+== Wie werden Übersetzungen gespeichert?
+Übersetzungen werden als key-value Paare in .properties Dateien eingetragen (also z.B. `Action.New=Neu`)
 
-Die Sprachen werden wir beim ResourceBundleLoader aufgelöst.
+* `messages.properties` -> Grundübersetzungen, in aller Regel auf Englisch
+  ** Hier sollte jeder Key enthalten sein
+  ** Nur hier sollten Werte mit `@` am Anfang benutzt werden (um auf bestehende Übersetzungen zu verweisen)
+* Für andere Sprachen wird der Name erweitert
+  ** `messages_de.properties` -> Deutsche Übersetzungen
+  ** `messages_fr_CH` -> Französische Übersetzungen speziell für die Schweiz
+* `messages_description.properties` kann für Beschreibungen der Werte genutzt werden
 
-. baseName + _ + language + _ + script + _ + country + _ + variant
-. baseName + _ + language + _ + script + _ + country
-. baseName + _ + language + _ + script
-. baseName + _ + language + _ + country + _ + variant
-. baseName + _ + language + _ + country
-. baseName + _ + language
-. baseName
 
-Wir speichern die Übersetzungen im Workspace im Ordner `i18n`.
-Als baseName wird immer `messages` verwendet.
-Daraus folgt für das Locale `DE_de` folgende 3 Dateien.
 
-. messages.properties
-. messages_de.properties
-. messages_de_DE.properties
+== In welches Projekt gehören die Übersetzungen?
 
-Diese Dateien müssen dann vom CAS geladen werden können.
+Die Übersetzungen kommen allgemein jeweils in das Projekt, in dem sie benötigt werden. 
+
+Es muss darauf geachtet werden, dass die Schlüssel nur in jeweils einem Projekt vorkommen (wenn die Projekte zusammen genutzt werden sollen). Ansonsten schlägt das Bauen fehl.
+
+Besondere Projekte:
+
+* https://github.com/minova-afis/aero.minova.app.i18n[i18n-Projekt]
+  ** Übersetzungen, die von der WFC-Anwendung oder vom CAS genutzt werden (z.B. `Form.Search`, `Action.Print`, `msg.PrivilegeError`, …)
+  ** Allgemeine Werte, die von verschiedenen Projekten benötigt werden (z.B. `Period`, `Until`, `Day`, `Amount`, `KeyText`, …)
+* https://github.com/minova-afis/aero.minova.data.schema.app[data.schema-Projekt]
+  ** Übersetzungen aller Tabellen- und Spaltennamen, die im data.schema definiert sind. Also prinzipiell alles, was mit „t“ anfängt (z.B. `tCompany`, `tInvoice.Payment`, `tUnit.KeyText.5`, …)
+
+Alle weiteren Übersetzungen kommen in die Masken-Projekte, in denen sie benötigt werden. Als Beispiel `msg.InvoiceCloseSuccess` in Invoice,
+`WorkingTime.KeyLong` in Workingtime
+
+
+== Wo werden die Übersetzungen in den Projekten abgelegt?
+
+Die messages.properties Dateien werden in (app)/src/main/app/i18n abgelegt. Siehe auch https://github.com/minova-afis/aero.minova.app.parent/blob/main/doc/adoc/project-structure.adoc[App-Projekt Struktur].
+
+Die einzelnen `.properties` Dateien aller in der POM angegebenen Abhängigkeiten werden dann beim Bauen automatisch gemerged. 
+Es wird also aus allen `message.properties` eine einzelne `message.properties` Datei erstellt. Das gleiche auch für `messages_de.properties`, `messages_fr.properties`, usw.
+Diese werden dann vom CAS der Anwendung zur Verfügung gestellt.
+
+
