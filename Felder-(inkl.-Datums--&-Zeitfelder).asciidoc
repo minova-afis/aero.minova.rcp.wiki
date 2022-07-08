@@ -1,6 +1,6 @@
 == Felder
 
-Die verschiedenen Feldinhalte werden entsprechend interprtiert.
+Die verschiedenen Feldinhalte werden entsprechend interpretiert.
 
 === Datumsfelder
 
@@ -17,18 +17,18 @@ Wir haben für das Datum bestimmte Shortcuts definiert.
 
 |===
 | Eingabe | Wert
-| `0` | heute 
+| `0` | heute
 | `1` | der 1. des Monats im Dezember 2020 -> 01.12.2020
 | `11` | der 1. Januar des Jahres im Dezember 2020 -> 01.01.2020
-| `111` | der 1. des Monats November im aktuellen Jahr -> 01.11.2020 
+| `111` | der 1. des Monats November im aktuellen Jahr -> 01.11.2020
 | `102` | der 1. Februar des aktuellen Jahres -> 01.02.2020
-| `1205` | der 12. Mai des aktuellen Jahres -> 12.05.2020 
+| `1205` | der 12. Mai des aktuellen Jahres -> 12.05.2020
 | `80921` | der 8. September 2021 -> 0**8**.**09**.20**21**
 | `180921` | der 18. September 2021 -> **18**.**09**.20**21**
-| `8091967` | der 8 September 1967 -> 0**8**.**09**.**1967**
-| `18091967` | der 18 September 1967 -> **18**.**09**.**1967**
+| `8091967` | der 8. September 1967 -> 0**8**.**09**.**1967**
+| `18091967` | der 18. September 1967 -> **18**.**09**.**1967**
 | `+` | morgen
-| `++` | übermorgen 
+| `++` | übermorgen
 | `+++` | ...
 | `-` | gestern
 | `--` | vorgestern
@@ -51,14 +51,14 @@ Die Kürzel können global für die Benutzersprache gesetzt werden.
 | `W` `w` | Wochen (7 Tage)
 |===
 
-Wenn man Selektionskriterien speichert, müssen die Formeln gespeichert werden. 
+Wenn man Selektionskriterien speichert, müssen die Formeln gespeichert werden.
 Wenn man Datumsinformationen an den CAS übergibt, muss der Zeitpunkt ausgerechnet sein.
 
-Bei der Anzeige könnte man sich überlegen, den Wert bei Verlassen auszurechnen. 
-Sobald der Anwender das Feld wieder anspringt (OnFocus) wird die Formel eingeblendet.
+Bei der Anzeige könnte man sich überlegen, den Wert bei Verlassen auszurechnen.
+Sobald der Anwender das Feld wieder anspringt (OnFocus), wird die Formel eingeblendet.
 
-Das Pattern zur Formatierung des Datums kann in den Preferences eingestellt werden. Dabei bestimmt dieses nur die Darstellung des Datums, 
-aber nicht die Reihenfolge von Tag, Monat und Jahr. 
+Das Pattern zur Formatierung des Datums kann in den Preferences eingestellt werden. Dabei bestimmt dieses nur die Darstellung des Datums,
+aber nicht die Reihenfolge von Tag, Monat und Jahr.
 
 **Beispiel:**
 |===
@@ -85,20 +85,20 @@ Wir haben für die Zeit bestimmte Shortcuts definiert.
 |===
 | Eingabe | Wert
 | `0` | jetzt -> 12:34 Uhr bei Eingabe um 12:34 Uhr lokale Zeit
-| `00` | 00:00 Uhr 
+| `00` | 00:00 Uhr
 | `1` | die Stunde am Tag und 0 Minuten -> 0**1**:00 Uhr
-| `12` | dies liefert die Stunde am Tag. 
+| `12` | dies liefert die Stunde am Tag.
 Werte > 23 liefern ein ungültiges Datum. -> **12**:00 Uhr
-| `123` | Die 1. Stelle liefert die Stunde; die Stellen 2 und 3 die Minuten. -> 0**1**:**23** Uhr  
-| `1234` | Die 1. und 2. Stelle liefern die Stunde; die Stellen 3 und 4 die Minuten. -> **12**:**34** Uhr 
+| `123` | Die 1. Stelle liefert die Stunde; die Stellen 2 und 3 die Minuten. -> 0**1**:**23** Uhr
+| `1234` | Die 1. und 2. Stelle liefern die Stunde; die Stellen 3 und 4 die Minuten. -> **12**:**34** Uhr
 | `+` | jetzt plus eine Stunde
-| `++` | jetzt plus 2 Stunden 
+| `++` | jetzt plus 2 Stunden
 | `+++` | ...
-| `-` | jetzt minus einer Stunde (vor einer Stunde)
+| `-` | jetzt minus eine Stunde (vor einer Stunde)
 | `--` | jetzt minus 2 Stunden
 | `---` | ...
 | `0+3h` | jetzt + 3 Stunden
-| `1+2h-3m` | 01:00 Uhr + 2 Stunden - 3 Minuten -> 02:57 Uhr 
+| `1+2h-3m` | 01:00 Uhr + 2 Stunden - 3 Minuten -> 02:57 Uhr
 |===
 
 Es gibt 2 Kürzel, die sowohl klein- als auch großgeschrieben werden können.
@@ -138,14 +138,14 @@ Für die Eingabe im 12-Stunden-Format muss folgendes beachtet werden:
 
 === "Datum / Zeit" Felder
 
-In einem "Datum / Zeit" Feld werden das Datum und die Zeit gleichzeitig eingegeben. Diese werden entweder durch ein Leerzeichen oder einen Stern getrennt. Im Gesamten gelten für "Datum / Zeit" Felder die selben Kriterien und Abkürzungen, wie für die Datums- und Zeitfelder im einzelnen. 
+In einem "Datum / Zeit" Feld werden das Datum und die Zeit gleichzeitig eingegeben. Diese werden entweder durch ein Leerzeichen oder einen Stern getrennt. Im Gesamten gelten für "Datum / Zeit" Felder die selben Kriterien und Abkürzungen, wie für die Datums- und Zeitfelder im einzelnen.
 
-Für die Trennung durch das Leerzeichen oder einen Stern haben wir uns entschieden, da es eine einfachere Bediengung durch die Zehnertastatur ermöglicht. 
+Für die Trennung durch das Leerzeichen oder einen Stern haben wir uns entschieden, da es eine einfachere Bedienung durch die Zehnertastatur ermöglicht.
 
 Sonderregelungen für die "Datum / Zeit" Felder sind:
 
 - Wenn für das Datum kein Wert eingegeben wird, dann rechnet man mit dem Wert 0.
-- Für die Zeit muss immer eine Wert angegeben werden, sonst wird ein Fehler geworfen.
+- Für die Zeit muss immer ein Wert angegeben werden, sonst wird ein Fehler geworfen.
 
 |===
 | Eingabe | Wert
@@ -157,28 +157,28 @@ Sonderregelungen für die "Datum / Zeit" Felder sind:
 
 Wir haben für die Formatierung von Zahlen folgende Regeln definiert:
 
-- Die Zahlen werden nach dem in den Preferences festgelegten Locale formatiert. Regeln für dezimal Trennzeichen und Gruppierung.
-- Die Eingabe im dezimalen Bereich wird auf die vorher festgelegte Länge begrenzt und jede Eingabe, die die Länge überschreitet wird ignoriert.
-- Wenn man ein dezimales Trennzeichen oder ein Gruppen Trennzeichen versucht zu Löschen(Backspace) oder zu entfernen(DEL/ ENTF), springt die Caret Position auf die gegenüberliegende Seite des Trennzeichens.
-- Wenn eine Zahl im dezimalen Bereich gelöscht wird und sie nicht an der letzten Stelle stand, rückt die nachfolgende Zahl auf.
-- Alles außer Zahlen wird bei der Eingabe ignoriert und rausgefiltert.
+- Die Zahlen werden nach dem in den Preferences festgelegten Locale formatiert. Regeln für Dezimal-Trennzeichen und -Gruppierung.
+- Die Eingabe im dezimalen Bereich wird auf die vorher festgelegte Länge begrenzt und jede Eingabe, die die Länge überschreitet, wird ignoriert.
+- Wenn man versucht, ein dezimales Trennzeichen oder ein Gruppen-Trennzeichen zu Löschen(Backspace) oder zu entfernen(DEL/ ENTF), springt die Caret Position auf die gegenüberliegende Seite des Trennzeichens.
+- Wenn eine Ziffer im dezimalen Bereich gelöscht wird, und sie nicht an der letzten Stelle stand, rückt die nachfolgende Ziffer auf.
+- Alles außer Ziffern wird bei der Eingabe ignoriert und rausgefiltert.
 - Wenn man ein dezimales Trennzeichen eingibt, wird man sofort an die Caret Position hinter dem dezimalen Trennzeichen gesetzt.
-- Die Eingabe eines Gruppen Trennzeichens wird ignoriert.
-- Wenn die Ausgangszahl 0 ist, wird die 0 durch die erste eingegebene Zahl ersetzt.
-- Wenn die letzte Zahl vor dem dezimalen Trennzeichen gelöscht/ entfernt wird springt die Caret Position auf die 1.
+- Die Eingabe eines Gruppen-Trennzeichens wird ignoriert.
+- Wenn die Ausgangszahl 0 ist, wird die 0 durch die erste eingegebene Ziffer ersetzt.
+- Wenn die letzte Ziffer vor dem dezimalen Trennzeichen gelöscht/entfernt wird, springt die Caret Position auf die 1.
 
 === Lookups
-Die Lookup Felder werden mit Hilfe der TextAssist - Klasse dargestellt. Diese Klasse bietet sowohl die Möglichkeit einer anzeige von möglichgen Treffern (Liste) als auch die Eigenschaften eines Textfeldes. Bei der Eingabe eines Zeichens werden die Ergibnisse gefiltert, so dass eine Liste mit möglichen Treffern aufpopped.
-In die Liste kann mittels den Pfeiltasten (⬇︎ & ⬆︎) navigiert werden. Enter oder Tab kann das ausgewähltge Element bestätigen und schließt automatisch die Liste der vorgeschlagenen Werte. Zusätzlich springt man in das nächste Feld / Pflichtfeld.
+Die Lookup Felder werden mithilfe der TextAssist - Klasse dargestellt. Diese Klasse bietet sowohl die Möglichkeit einer anzeige von möglichgen Treffern (Liste) als auch die Eigenschaften eines Textfeldes. Bei der Eingabe eines Zeichens werden die Ergibnisse gefiltert, so dass eine Liste mit möglichen Treffern aufpopped.
+In die Liste kann mittels der Pfeiltasten (⬇︎ & ⬆︎) navigiert werden. Enter oder Tab kann das ausgewähltge Element bestätigen und schließt automatisch die Liste der vorgeschlagenen Werte. Zusätzlich springt man in das nächste Feld / Pflichtfeld.
 
 - Die Anzahl der maximal angezeigten Werte sollte Einstellbar sein, allerdings wird ein Wert von 10 Elementen im Standard-Fall eingetragen
-- Ein LookUp wird mit Hilfe eines Text-Zeichen am Ende des Labels erkannt. Zum Beispiel: "Mandant ▼" [____________] Description.
-- Das Textzeichen hinter dem Label des Lookups sollte ebenfalls in den Einstellungen geändert werden können.  
+- Ein LookUp wird anhand eines Text-Zeichen am Ende des Labels erkannt. Zum Beispiel: "Mandant ▼" [____________] Description.
+- Das Textzeichen hinter dem Label des Lookups sollte ebenfalls in den Einstellungen geändert werden können.
 
 === Label-Text
-Das neue Feld kann dazu verwendet werden, Beschreibende texte auf die Maske zu Schreiben. 
+Das neue Feld kann dazu verwendet werden, beschreibende Texte auf die Maske zu Schreiben.
 
-Damit dieses Feld nicht als SQL-Parameter an die Prozedur übergeben wird, ist es sinnvoll folgende Eigenschaften zu Setzen: 
+Damit dieses Feld nicht als SQL-Parameter an die Prozedur übergeben wird, ist es sinnvoll folgende Eigenschaften zu Setzen:
 
 * sql-index, value = -1
 * offline, value= true
@@ -188,4 +188,4 @@ Wie auch bei anderen Feldern, kann dieses Feld die Eigenschaften
 * number-columns-spanned
 * number-rows-spanned
 
-bekommen und somit entweder über die halbe oder den ganzen Bereich der Maske/OptionPage angezeigt werden. Der Angezeigte Text ist dabei immer linksbündig! Er stammt aus der Eigenschaft Text und ist ebenfalls übersetzbar.
+bekommen und somit entweder über die halbe oder den ganzen Bereich der Maske/OptionPage angezeigt werden. Der angezeigte Text ist dabei immer linksbündig! Er stammt aus der Eigenschaft Text und ist ebenfalls übersetzbar.

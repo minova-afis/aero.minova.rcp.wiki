@@ -11,5 +11,5 @@ Im Folgenden werden die möglichen Einträge beschrieben.
 
 === defaultConnectionString
 
-Der Wert dieser Propertie wird in das Feld ``Connection String`` der Login Maske eingetragen, solange noch kein Profil angelegt wurde. 
+Der Wert dieser Property wird in das Feld ``Connection String`` der Login Maske eingetragen, solange noch kein Profil angelegt wurde.
 Damit können Kunden den Standard-Server leicht vorkonfigurieren.

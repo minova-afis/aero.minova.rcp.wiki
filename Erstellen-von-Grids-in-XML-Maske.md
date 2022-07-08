@@ -6,13 +6,13 @@ Das Grid kann entweder eigenständig (also direkt im `detail` Tag) erstellt werd
 
 Folgende Attribute sind möglich/nötig:
 - `id`: ID des Grids (darüber kann z.B. ein Helper das Grid ansteuern)
-- `procedure-suffix`: Prozedur-Suffix der zu Nutzenden Prozedur
-- `procedure-prefix`: Prozedur-Prefix der zu Nutzenden Prozedur
+- `procedure-suffix`: Prozedur-Suffix der zu nutzenden Prozedur
+- `procedure-prefix`: Prozedur-Prefix der zu nutzenden Prozedur
 - `title`: Der Titel (wird übersetzt) des Grids (Wenn eigenstehend in der Maske definiert, ansonsten wird der Title der Parent-Section genutzt)
 - `icon`: Das Icon des Grids (Wenn eigenstehend in der Maske definiert, ansonsten wird das Icon der Parent-Section genutzt)
 - `button-delete-visible`: false, wenn der Zeile-Löschen Button nicht angezeigt werden soll (true per Default)
 - `button-insert-visible`: false, wenn der Zeile-Hinzufügen Button nicht angezeigt werden soll (true per Default)
-- `helper-class`: Klasse des Helpers **ACHTUNG:** aktuell kann nur ein Helper pro Maske gesetzt werden, wenn auch in der Hauptmaske ein Helper angegeben ist wird dieser überschrieben (siehe auch [#1271](https://github.com/minova-afis/aero.minova.rcp/issues/1271))
+- `helper-class`: Klasse des Helpers **ACHTUNG:** aktuell kann nur ein Helper pro Maske gesetzt werden, wenn auch in der Hauptmaske ein Helper angegeben ist, wird dieser überschrieben (siehe auch [#1271](https://github.com/minova-afis/aero.minova.rcp/issues/1271))
 
 Für weitere Attribute siehe [Grid.xsd](https://github.com/minova-afis/aero.minova.xsd/blob/main/optionpage-grid.xsd), wobei noch nicht alles umgesetzt ist.
 

@@ -10,15 +10,15 @@ Im Workspace werden die Einstellungen der Anwendung gespeichert.
 Jeder Workspace ist mit einer Server-Anwendung verknüpft.
 So ist es möglich, die gleiche Anwendung für mehrere Serververbindungen zu verwenden.
 
-Durch die geplante Synchronisation soll auch die Möglichkeit geschaffen werden, dass gewissen Informationen offline gespeichert werden.
+Durch die geplante Synchronisation soll auch die Möglichkeit geschaffen werden, dass gewisse Informationen offline gespeichert werden.
 Dazu gehören unter anderem die folgenden Blöcke.
 
 ==== Plug-ins
 
 Es soll möglich sein, dass der Server weitere anwendungsspezifische Plug-ins liefert.
-Die Synchronisation und das Starten der Plug-Ins soll Teil dieses Plgug-ins sein.
+Die Synchronisation und das Starten der Plug-Ins soll Teil dieses Plug-Ins sein.
 
-Über entsprechende Plug-ins können dann später auch die Icons und die Übersetzungen geliefert werden.
+Über entsprechende Plug-Ins können dann später auch die Icons und die Übersetzungen geliefert werden.
 
 ==== Menu
 

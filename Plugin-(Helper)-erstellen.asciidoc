@@ -1,6 +1,6 @@
 = Erstellen von neuen Plugins/Helpern
 
-Hier wird das Erstellen von neuen Plugins für Masken der WFC Anwendung dokumentiert. Alle Funktionen, die nicht zu der Core-Anwendung gehören, werden in Plugins ausgelagert. 
+Hier wird das Erstellen von neuen Plugins für Masken der WFC Anwendung dokumentiert. Alle Funktionen, die nicht zu der Core-Anwendung gehören, werden in Plugins ausgelagert.
 Mit der Version 12 wird in Masken kein JavaScript mehr ausgewertet. Die entsprechenden Funktionen müssen ebenfalls in einen Helper ausgelagert werden.
 
 Prinzipiell wird für jede Maske ein eigenes Repository und Plugin erstellt.
@@ -17,7 +17,7 @@ Grob müssen folgende Schritte befolgt werden:
 Diese Schritte sind im Folgenden genauer beschrieben.
 
 [[Projekt_erstellen]]
-== Erstellen des Projekts 
+== Erstellen des Projekts
 
 In dem Repository für die Erweiterung muss es einen Ordner `client` geben. In diesem werden die Resourcen für die WFC-Anwendung abgelegt.
 Neben den eigentlichen Plugins müssen noch folgende Dateien erstellt werden:
@@ -68,7 +68,7 @@ Beispiel für ein baubares Plugin-Repository:
 
 image:https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/projectExample.png[]
 
-Prinzipiell soll es ein eigenes Repositorie für jede Erweiterungen geben (siehe auch link:https://github.com/minova-afis/aero.minova.rcp/issues/749[#749]).
+Prinzipiell soll es ein eigenes Repository für jede Erweiterungen geben (siehe auch link:https://github.com/minova-afis/aero.minova.rcp/issues/749[#749]).
 In diesem sind dann neben den Plugins für die WFC-Anwendung auch die Masken, OPs, Übersetzungen, Prozeduren, ... enthalten. Als Beispiel kann man link:https://github.com/minova-afis/aero.minova.workingtime[aero.minova.workingtime] anschauen.
 
 Wenn das gesamte Repository in Eclipse geladen werden soll muss auch der Rootordner selbst eine `.project` Datei enthalten. Diese kann etwa so aussehen:
@@ -126,7 +126,7 @@ image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/plu
 
 === Plugin für Tests
 
-Auch für die Plugins können Tests erstellt werden. 
+Auch für die Plugins können Tests erstellt werden.
 Dafür wird ein neues Plugin benötigt, das Namensschema ist `aero.minova.<maskenname>.helper.tests`.
 Dieses wird dann als Modul in die `pom.xml` eingetragen, damit die Tests beim Bauen automatisch ausgeführt werden.
 
@@ -137,14 +137,14 @@ Da die Tests aber nicht zur Laufzeit wichtig sind muss die Checkbox "Activate th
 [[Klasse_erstellen]]
 == Erstellen der Klasse
 
-Damit eine Helperklasse geladen werden kann, muss dies in der zugehörigen Maske vermerkt sein, entweder in der Form am Anfang oder in einem Grid. 
+Damit eine Helperklasse geladen werden kann, muss dies in der zugehörigen Maske vermerkt sein, entweder in der Form am Anfang oder in einem Grid.
 ACHTUNG: Aktuell kann nur ein Helper geladen werden, wenn in der Form und in einem Grid ein Helper vermerkt ist wird der des Grids genutzt.
 
 [source,xml]
 ----
 <!-- Vermerk in form-Tag, am Anfang der Maske -->
-<form icon="JobDefinition" title="@tJobDefinition.Administration" 
-  helper-class="aero.minova.jobdefinition.helper.JobDefinitionHelper" 
+<form icon="JobDefinition" title="@tJobDefinition.Administration"
+  helper-class="aero.minova.jobdefinition.helper.JobDefinitionHelper"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:noNamespaceSchemaLocation="../../../../../../ch.minova.install/src/ch/minova/install/xsd/XMLForm.xsd">
   ....
@@ -189,10 +189,10 @@ Die ``handleDetailAction`` Methode wird aufgerufen, wenn von dem/der Nutzer:in e
 
 === Laden zur Laufzeit
 
-Außerdem wird an die Klassen `@Component` geschrieben. 
+Außerdem wird an die Klassen `@Component` geschrieben.
 Dies wird benötigt, damit der Helper zur Laufzeit geladen werden kann.
-Sobald mit diesem `@Component` gespeichert wird sollte automatisch ein Ordner `OSGI-INF` erstellt werden, der eine XML Datei enthält. 
-Sollte dies nicht geschehen kann es über die Einstellungen aktiviert werden:
+Sobald mit diesem `@Component` gespeichert wird, sollte automatisch ein Ordner `OSGI-INF` erstellt werden, der eine XML Datei enthält.
+Sollte dies nicht geschehen, kann es über die Einstellungen aktiviert werden:
 
 image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/pluginAnnotations.png[,300,]
 
@@ -201,7 +201,7 @@ Der Ordner `OSGI-INF` sollte jetzt noch zu dem Build hinzugefügt werden (`Manif
 
 === Programmieren des neuen Helpers
 
-Damit der neue Helper entwickelt werden kann, ohne dass dieser erst gebaut und auf dem CAS ausgeliefert werden muss sind folgende Schritte nötig:
+Damit der neue Helper entwickelt werden kann, ohne dass dieser erst gebaut und auf dem CAS ausgeliefert werden muss, sind folgende Schritte nötig:
 
 * In der Debug Configuration -> Tracing -> aero.minova.rcp.dataservice -> debug/uselocalhelper aktivieren
 * Das neue Plugin in die Debug-Configuration von Eclipse aufnehmen, damit die lokale Version genutzt wird (kleiner Pfeil neben Debug-Icon -> Plug-ins -> entsprechendes Plug-in auswählen)
@@ -228,13 +228,13 @@ Beim Betätigen einer Aktion im Detail wird automatisch die Methode ``handleDeta
 * BEFORE-/ AFTERREVERT: Vor/Nach dem Zurücksetzten des Eintrages. Auch hier wird keine Prozedur aufgerufen
 * BEFORE-/ AFTERREAD: Vor/Nach dem Lesen eines Datensatzes, Achtung: AFTERREAD wird verschickt, sobald die HAUPT-Maske komplett geladen ist. Option Pages und Grids sind eventuell noch nicht geladen
 
-ACHTUNG bei den Aktionen VOR Löschen/Speichern/Lesen/..., die Aufrufe sind asynchron, es wird also nicht auf eine Antwort des Helpers gewartet bevor die eigentlichen Prozeduren ausgeführt werden. 
+ACHTUNG bei den Aktionen VOR Löschen/Speichern/Lesen/..., die Aufrufe sind asynchron, es wird also nicht auf eine Antwort des Helpers gewartet bevor die eigentlichen Prozeduren ausgeführt werden.
 
 Wenn für die Aktion eine Prozedur aufgerufen wird erfolgt das AFTER-Event nur nach erfolgreichem Durchführen dieser.
 
 === Logging
 
-Für das Logging wird die Klasse ``org.eclipse.e4.core.services.log.Logger`` verwendet. 
+Für das Logging wird die Klasse ``org.eclipse.e4.core.services.log.Logger`` verwendet.
 Der Logger kann injected werden.
 
 [source,java]
@@ -270,7 +270,7 @@ valueFromAsync.thenAccept(l -> Display.getDefault().asyncExec(() -> {
 
 ==== Dirty-Flag
 
-Damit das Dirty-Flag richtig funktioniert müssen die vorbelegten Werte ans WFCDetailCASRequestsUtil geliefert werden. Dies funktioniert in Form einer Tabelle:
+Damit das Dirty-Flag richtig funktioniert, müssen die vorbelegten Werte ans WFCDetailCASRequestsUtil geliefert werden. Dies funktioniert in Form einer Tabelle:
 
 [source,java]
 ----
@@ -305,9 +305,9 @@ Die Klasse ``aero.minova.rcp.model.Table`` enthält einige Methoden die das Setz
 mDetail.getGrid("InvoicePosition").setValue(4, 5, new Value("neuer Wert"))
 ----
 
-Um ganze Zeilen hinzuzufügen wird eine Tabelle verwendet. 
+Um ganze Zeilen hinzuzufügen wird eine Tabelle verwendet.
 Die Spaltennamen in der übergebenen Tabelle müssen mit denen des Grids übereinstimmen, da diese genutzt werden um die Werte an die richtige Stelle zu schreiben.
-Die Reihenfolge der Spalten muss also NICHT übereinstimmen und es muss auch nicht die gleiche Anzahl sein. 
+Die Reihenfolge der Spalten muss also NICHT übereinstimmen und es muss auch nicht die gleiche Anzahl sein.
 Wenn eine Spalte des Grids in der übergebenen Tabelle nicht gefunden wurde bleibt die entsprechende Zelle im Grid leer.
 
 [source,java]
@@ -315,7 +315,7 @@ Wenn eine Spalte des Grids in der übergebenen Tabelle nicht gefunden wurde blei
 mDetail.getGrid("InvoicePosition").addRows(tableWithNewRows);
 ----
 
-Wenn die Daten eines Grids komplett ersetzt werden sollen und auch das Dirtyflag nicht anspringen soll muss das Setzen über die Klasse ``WFCDetailCASRequestsUtil`` geschehen. 
+Wenn die Daten eines Grids komplett ersetzt werden sollen und auch das Dirtyflag nicht anspringen soll muss das Setzen über die Klasse ``WFCDetailCASRequestsUtil`` geschehen.
 Wie für die Zeilen müssen die Spaltennamen übereinstimmen, Reihenfolge ist aber egal.
 
 [source,java]
@@ -326,15 +326,15 @@ casUtil.setGridContent(mDetail.getGrid("InvoicePosition"), newDataTable);
 
 === Grids Validieren
 
-Es ist möglich, Eingaben in Grids direkt zu validieren. 
+Es ist möglich, Eingaben in Grids direkt zu validieren.
 Dafür muss eine Klasse das Interface ``IGridValidator`` implementieren.
 Über die Methode ``MGrid#addValidation(IGridValidator validator, List<Integer> columnsToValidate)`` wird die Validierung hinzugefügt.
 
 Die Methode ``checkValid()`` wird genutzt, um ungültige Zellen rot zu färben und das Speichern zu verhindern.
 
-Mit ``validateThrowingException()`` wird die Eingabe überprüft, bevor sie ins Grid eingetragen wird. 
+Mit ``validateThrowingException()`` wird die Eingabe überprüft, bevor sie ins Grid eingetragen wird.
 Bei dem Aufruf steht der neue Wert also noch nicht in der Tabelle!
-Wenn der neue Wert nicht gültig ist, muss eine ``ValidationFailedException`` geworfen werden. 
+Wenn der neue Wert nicht gültig ist, muss eine ``ValidationFailedException`` geworfen werden.
 Deren Text wird übersetzt und als Notification-Popup unten links angezeigt.
 
 Die Spalten- und Zeilenindices entsprechen den Positionen in der Tabelle, die dem Grid zugrunde liegt.
@@ -356,7 +356,7 @@ public class GraduationStepHelper implements IHelper, IGridValidator {
 	public void setControls(MDetail mDetail) {
 		graduationSteps = mDetail.getGrid("GraduationStep");
 		List<Integer> columnsToValidate = List.of(2); // Es soll nur Spalte 2 überprüft werden
-		graduationSteps.addValidation(this, columnsToValidate); 
+		graduationSteps.addValidation(this, columnsToValidate);
 	}
 
 	@Override
@@ -378,9 +378,9 @@ public class GraduationStepHelper implements IHelper, IGridValidator {
 }
 ----
 
-=== Reagieren auf Wert-Änderungen 
+=== Reagieren auf Wert-Änderungen
 
-Um auf Wertänderungen reagieren zu können muss eine Klasse den ``ValueChangeListener`` bzw. den ``GridChangeListener`` implementieren.
+Um auf Wertänderungen reagieren zu können, muss eine Klasse den ``ValueChangeListener`` bzw. den ``GridChangeListener`` implementieren.
 Diese Klasse kann dann als Listener zu einem Feld oder Grid hinzugefügt werden um auf Wertänderungen zu reagieren.
 
 [source,java]
@@ -402,13 +402,13 @@ public class TicketHelper implements ValueChangeListener {
 
 ==== GridChangeEvent
 
-Es gibt vier verschiedene Typen von GridChangeEvents. 
+Es gibt vier verschiedene Typen von GridChangeEvents.
 Jedes GridChangeEvent hat einen GridChangeType und entsprechend sind die Attribute (nicht) gesetzt.
 
 * RESET: Die Tabelle wurde komplett geändert (z.B. nach dem Laden eines neuen Datensatzes)
 * INSERT: Eine neue Zeile wurde ins Grid eingefügt. Der Index der neuen Zeile wird mitgegeben
-* DELETE: Eine Zeile des Grids wurde gelöscht. Der Index den die alte Zeile hatte wird mitgegeben
-* UPDATE: Ein einzelner Wert im Grid wurde geändert. Zeilen- und Spaltenindex sowie der alte und neue Wert wird mitgegeben
+* DELETE: Eine Zeile des Grids wurde gelöscht. Der Index der gelöschten Zeile wird mitgegeben
+* UPDATE: Ein einzelner Wert im Grid wurde geändert. Zeilen- und Spaltenindex sowie der alte und neue Wert werden mitgegeben
 
 
 === Buttons
@@ -427,8 +427,8 @@ In Version 11 konnten Buttons/Knöpfe über die Maske de-/aktiviert werden, je n
 </button>
 ----
 
-Da wir kein JavaScript mehr in der Maske wollen kann der entsprechende Code etwa wie folgt aussehen. 
-Damit der Button immer aktuell bleibt sollte das De-/Aktivieren mit einem ValueChangeListener auf das entsprechende Feld verbunden werden.
+Da wir kein JavaScript mehr in der Maske wollen, kann der entsprechende Code etwa wie folgt aussehen.
+Damit der Button immer aktuell bleibt, sollte das De-/Aktivieren mit einem ValueChangeListener auf das entsprechende Feld verbunden werden.
 
 [source,java]
 ----
@@ -456,7 +456,7 @@ grid.addSelectionListener(event -> {
 
 ==== Reagieren auf Button-Klick
 
-Außerdem muss sich ein Helper auf das Drücken eines Buttons reagieren können. 
+Außerdem muss ein Helper auf das Drücken eines Buttons reagieren können.
 Dafür kann ein `SimpleSelectionAdapter` auf den Button registriert werden:
 
 [source,java]
@@ -472,8 +472,8 @@ printInvoice.addSelectionListener(new SimpleSelectionAdapter() {
 
 **ACHTUNG bei Buttons mit Dropdown in Abschnitten**
 
-In Version 12 können mehrere Knöpfe zu einer Gruppe zusammengefasst werden (`group`-Tag in der xml). 
-Diese werden dann als Dropdown dargestellt. 
+In Version 12 können mehrere Knöpfe zu einer Gruppe zusammengefasst werden (`group`-Tag in der xml).
+Diese werden dann als Dropdown dargestellt.
 Befinden sich diese Knöpfe NICHT in den Kopfdaten muss im Helper eine if-Bedingung eingefügt werden, um zu verhindern, dass die Methoden ausgeführt werden, wenn auf den Pfeil geklickt wird oder der Button disabled ist.
 Sind die Knöpfe in den Kopfdaten muss nichts weiter beachtet werden.
 
@@ -481,7 +481,7 @@ Sind die Knöpfe in den Kopfdaten muss nichts weiter beachtet werden.
 ----
 <!-- Beispiel für gruppierte Knöpfe -->
 <page icon="Calendar.ico" id="Administration" text="@tJournaltemplate.Group.Administration">
-	<button id="insertTemplates" group="insert" icon="CompleteRecords.Command" text="@tJournaltemplate.action.insertTemplates"/>          			
+	<button id="insertTemplates" group="insert" icon="CompleteRecords.Command" text="@tJournaltemplate.action.insertTemplates"/>
 	<button id="insertSingleTemplate" group="insert" icon="CompleteRecord.Command" text="@tJournaltemplate.action.insertSingleTemplate"/>
 	...
 </page>
@@ -600,11 +600,11 @@ mDetail.resetAllGridsAndFieldsReadOnlyAndRequired();
 
 === Sichtbarkeit von Feldern
 
-Die Sichtbarkeit von Feldern kann über einen Helper geändert werden. 
-Achtung beim unsichtbar-setzten von required Feldern!
+Die Sichtbarkeit von Feldern kann über einen Helper geändert werden.
+Achtung beim unsichtbar-setzen von required Feldern!
 Das Feld muss trotzdem gefüllt sein, damit gespeichert werden kann, über die UI ist das aber nicht mehr möglich.
-Es gibt auch die Möglichkeit, die Sichtbarkeit auf den Originalzustand (wie in der Maske definiert) zurückzusetzen.  
-Da bei jeder Änderung der Sichtbarkeit eines Feldes der gesamte Abschnitt neu gezeichnet werden muss sollten diese Methoden sparsam eingesetzt werden. 
+Es gibt auch die Möglichkeit, die Sichtbarkeit auf den Originalzustand (wie in der Maske definiert) zurückzusetzen.
+Da bei jeder Änderung der Sichtbarkeit eines Feldes der gesamte Abschnitt neu gezeichnet werden muss, sollten diese Methoden sparsam eingesetzt werden.
 
 [source,java]
 ----
@@ -626,16 +626,16 @@ In der alten Version wurden die Felder, die in Param-String Feldern dargestellt 
 ----
 
 In Version 12 muss dies über einen Helper geschehen, indem die entsprechende Methode der Klasse ``WFCDetailCASRequestsUtil`` aufgerufen wird.
-Wenn noch nicht geschehen wird die Maske automatisch runtergeladen und ausgelesen, die entsprechenden Felder werden im Detail erstellt.
+Wenn noch nicht geschehen, wird die Maske automatisch runtergeladen und ausgelesen, die entsprechenden Felder werden im Detail erstellt.
 Der äquivalente Code kann so aussehen:
 
 [source,java]
 ----
-WFCDetailCASRequestsUtil casUtil = mPerspective.getContext().get(WFCDetailCASRequestsUtil.class); 
+WFCDetailCASRequestsUtil casUtil = mPerspective.getContext().get(WFCDetailCASRequestsUtil.class);
 casUtil.updateParamStringField((MParamStringField) mDetail.getField("ExecutionParameter"), "SQL2FileParameter.op.xml");
 ----
 
-=== tools.getSQLValue() Methode 
+=== tools.getSQLValue() Methode
 
 In der alten Version wurden über JavaScript Werte aus der Datenbank geholt:
 
@@ -679,7 +679,7 @@ invoiceTypeKey.setFilterForContentProvider(value -> !value.getKeyText().equals("
 === SiteParameter anfragen
 
 Auch in Version 12 gibt es eine Tabelle ``tSiteParameter``.
-Deren Werte können über den ``IDataService`` (der injected werden kann) angefragt werden. 
+Deren Werte können über den ``IDataService`` (der injected werden kann) angefragt werden.
 Als Parameter wird der Key sowie der Defaultwert (falls der Key nicht existiert) benötigt.
 Es wird immer ein String zurückgegeben.
 Siehe auch https://trac.minova.com/trac/minova/wiki/SiteParameter[Trac Doku für alle möglichen SiteParameter] und ihre Defaults.
@@ -692,7 +692,7 @@ String defaultCurrency = dataService.getSiteParameter("InvoiceDefaultCurrency", 
 
 === Ausführen von Handlern (z.B. zum Speichern)
 
-Alle Handler können auch aus dem Code aufgerufen werden. 
+Alle Handler können auch aus dem Code aufgerufen werden.
 Dafür müssen der ``ECommandService`` und der ``EHandlerService`` injected werden.
 Wenn die ``canExecute()`` Methode des jeweiligen Handlers false zurückgibt wir der Handler auch nicht ausgeführt.
 
@@ -706,8 +706,8 @@ handlerService.executeHandler(cmd);
 
 === Benachrichtigungen an Nutzer:in
 
-Es gibt prinzipiell zwei Möglichkeiten, Nachrichten anzeigen zu lassen. 
-Zum einen kann ein kleines Popup erstellt werden, das auch ohne Interaktion wieder verschwindet. 
+Es gibt prinzipiell zwei Möglichkeiten, Nachrichten anzeigen zu lassen.
+Zum einen kann ein kleines Popup erstellt werden, das auch ohne Interaktion wieder verschwindet.
 Die andere Möglichkeit ist als Fehlermeldung, die aktiv weggeklickt werden muss.
 
 Beide Methoden werden über den ``IEventBroker`` aufgerufen.
@@ -722,7 +722,7 @@ broker.send(Constants.BROKER_SHOWERRORMESSAGE, "msg.errormessage"); // Fehlermel
 
 === XBS Auslesen
 
-Um Werte aus der .xbs auszulesen bietet die Klasse ``XBSUtil`` einige Methoden an. 
+Um Werte aus der .xbs auszulesen bietet die Klasse ``XBSUtil`` einige Methoden an.
 Die ``Preferences`` (also die gesamte .xbs) sind über die ``MApplication`` (kann injected werden) erreichbar.
 
 [source,java]
@@ -735,7 +735,7 @@ Map<String, String> mapOfNode = XBSUtil.getMapOfNode(node); // Map der Node
 
 === Maskenspezifische Einstellungen
 
-Es ist möglich, für eine Masken ein zusätzliches Tab in den Einstellungen hinzuzufügen (z.B. um den/die Mitarbeiter:in in der Stundenerfassung vorzubelegen). 
+Es ist möglich, für eine Masken ein zusätzliches Tab in den Einstellungen hinzuzufügen (z.B. um den/die Mitarbeiter:in in der Stundenerfassung vorzubelegen).
 Dafür muss eine neue Klasse definiert werden, die die Klasse ``PreferenceTabDescriptor``erweitert.
 Das verwendete Icon muss (wie die andern Bilder der Maske) im ``src/main/app/images/`` Ordner abgelegt werden.
 Die Einstellungen werden dann wie auch die Haupteinstellungen aufgebaut, siehe auch Klasse ``PreferenceWindowModel``.
@@ -747,9 +747,9 @@ public class WorkingTimePreferencePage extends PreferenceTabDescriptor {
 
 	public WorkingTimePreferencePage() {
 		super("aero.minova.rcp.preferencewindow", "icons/SIS.png", "sisTab", getTranslationService().translate("@Preferences.WorkingTime", null), 0.6);
-		
+
 		TranslationService translationService = getTranslationService();
-		
+
 		PreferenceSectionDescriptor psd;
 		psd = new PreferenceSectionDescriptor("user", translationService.translate("@Preferences.WorkingTime.UserPreselect", null), 0.1);
 		this.add(psd);
@@ -768,8 +768,8 @@ public class WorkingTimePreferencePage extends PreferenceTabDescriptor {
 }
 ----
 
-Wenn die Klasse erstellt ist muss sie noch in der ``Manifest.MF`` Datei eingetragen werden. 
-Unter ``Extensions`` wird ``minova.preferencepage`` ausgewählt und die eben erstellte Klasse wird als page eingetragen. 
+Wenn die Klasse erstellt ist muss sie noch in der ``Manifest.MF`` Datei eingetragen werden.
+Unter ``Extensions`` wird ``minova.preferencepage`` ausgewählt und die eben erstellte Klasse wird als page eingetragen.
 Atomatisch wird ein ``plugin.xml`` file erstellt, das folgenden Inhalt haben sollte (als Klasse natürlich die eben erstellte):
 
 [source,xml]
@@ -787,7 +787,7 @@ Atomatisch wird ein ``plugin.xml`` file erstellt, das folgenden Inhalt haben sol
 [[Wizard]]
 == Erstellen eines Wizards
 
-Masken können um einen Knopf erweitert werden, der einen Wizard öffnet. 
+Masken können um einen Knopf erweitert werden, der einen Wizard öffnet.
 Dafür muss prinzipiell kein Helper erstellt werden.
 Das Erstellen des Plugins funktioniert äquivalent.
 
@@ -797,25 +797,25 @@ Um den Wizard zu öffnen muss er in der Maske vermerkt sein
 
 [source,xml]
 ----
-<detail ...>      		
-  <head>     	
-    <!-------Button der den Wizard öffnen soll----->	
+<detail ...>
+  <head>
+    <!-------Button der den Wizard öffnen soll----->
     <button icon="AutoInvoice.Command" text="@AutoInvoiceWizard.Button" id="AutoInvoice"/>
     ....
-  </head> 
-  ....	
+  </head>
+  ....
 </detail>
-<events>		
-  <onclick refid="AutoInvoice">	
+<events>
+  <onclick refid="AutoInvoice">
     <!-------Name des Wizards----->
-    <wizard wizardname="aero.minova.invoice.wizard.AutoInvoiceWizard"/>	 
-  </onclick>	
+    <wizard wizardname="aero.minova.invoice.wizard.AutoInvoiceWizard"/>
+  </onclick>
 </events>
 ----
 
 === Klassen des Wizards
 
-Jeder Wizard besteht aus mindestens drei Klassen. 
+Jeder Wizard besteht aus mindestens drei Klassen.
 
 1. Der Wizard selbst
 2. Mindestens einer Page
@@ -844,7 +844,7 @@ public class AutoInvoiceWizard extends MinovaWizard implements IMinovaWizard {
 			return;
 		}
 
-		//Titel übersetzen 
+		//Titel übersetzen
 		this.setWindowTitle(translationService.translate("@AutoInvoice.WizardName", null));
 
 		// Pages erstellen
@@ -861,10 +861,10 @@ public class AutoInvoiceWizard extends MinovaWizard implements IMinovaWizard {
 ----
 
 Wie auch bei Helpern **muss** `@Component` an die Klasse geschrieben werden.
-Außerdem wird `implements IMinovaWizard` benötigt, damit der Wizard zur Laufzeit geladen werden kann. 
+Außerdem wird `implements IMinovaWizard` benötigt, damit der Wizard zur Laufzeit geladen werden kann.
 Wie bei dem Helper sollte automatisch im Ordner `OSGI-INF` eine neue .xml Datei für den Wizard angelegt worden sein.
 
-Der `MinovaWizard` wird extended, um die Konfiguration zu erleichter. 
+Der `MinovaWizard` wird extended, um die Konfiguration zu erleichtern.
 Etwa wird die `FinishAction` automatisch aufgerufen und die Pages liegen im Kontext.
 Außerdem sind hier schon einige oft benutzte Klassen wie der `translationService` oder der `dataService` injected, auf diese kann direkt zugegriffen werden.
 
@@ -883,7 +883,7 @@ Außerdem wird die passende `FinishAction` hinzugefügt.
 
 Jeder Wizard benötigt mindestens eine Page.
 Es gibt prinzipiell zwei verschiedene Arten von Pages, mit Feldern oder mit Tabellen.
-Beide Arten von Pages extenden die `MinovaWizardPage`! 
+Beide Arten von Pages extenden die `MinovaWizardPage`!
 In dieser wird dafür gesorgt, dass die Knöpfe entsprechend de-/aktiviert werden, wenn alle Pflichtfelder gefüllt sind.
 Außerdem steuert sie das Enterverhalten und bietet Methoden für das Erstellen von Feldern.
 
@@ -901,7 +901,7 @@ public class AutoInvoicePage1 extends MinovaWizardPage {
 
                 // Composite mit Layout erstellen
 		Composite composite = getComposite(parent);
-    
+
                 // "Normales" Feld
 		MField bookingDate = createMField(DataType.INSTANT, DateTimeType.DATE, "@AutoInvoice.InvoiceDate", true);
 		createUIField(bookingDate, DateTimeType.DATE, composite, 0, 0);
@@ -943,9 +943,9 @@ public class AutoInvoicePage1 extends MinovaWizardPage {
 * Aktualisieren der Knöpfe mit `valueChange(null)`
 * Zuletzt `init()` aufrufen, damit die `onSelect()` Methode zur verfügung steht
 
-Weitere Validierungen können (wie bei Helpern) über die `valueChange()` Methode vorgenommen werden. 
+Weitere Validierungen können (wie bei Helpern) über die `valueChange()` Methode vorgenommen werden.
 Da schon die `MinovaWizardPage` den `ValueChangeListener` implementiert ist dies nicht nochmal nötig.
-Wichtig ist, dass am Ende der Methode `super.valueChange(evt)` aufgerufen wird, damit die Knöpfe richtig geupdatet werden!
+Wichtig ist, dass am Ende der Methode `super.valueChange(evt)` aufgerufen wird, damit die Knöpfe richtig aktualisiert werden!
 
 ===== Pages mit Tabellen
 
@@ -980,13 +980,13 @@ public class AutoInvoicePage2 extends MinovaWizardPage {
 
 `createControl()` Methode:
 
-* Erstellen eines Composites für die Nattable
-* Erstellen der Nattable über Klasse `MinovaWizardIndexUtil`. Diese lädt automatisch (wenn nötig) das angegebene Formular vom CAS und baut die Nattable auf. Dafür muss die Klasse im Kontext liegen. Die Tabelle wird automatisch übersetzt
+* Erstellen eines Composites für die NatTable
+* Erstellen der NatTable über Klasse `MinovaWizardIndexUtil`. Diese lädt automatisch (wenn nötig) das angegebene Formular vom CAS und baut die NatTable auf. Dafür muss die Klasse im Kontext liegen. Die Tabelle wird automatisch übersetzt
 * `setPageComplete(false)` aufrufen, damit der Wizard nicht von vornherein abschließbar ist.
 * Zuletzt `init()` aufrufen, damit die `onSelect()` Methode zur verfügung steht
 
-Die `onSelect()` Methode wird aufgerufen, sobald die Nutzer:in diese Page öffnet. 
-Hier kann dann z.B. die Tabelle über eine Prozedur gefüllt werden. 
+Die `onSelect()` Methode wird aufgerufen, sobald die Nutzer:in diese Page öffnet.
+Hier kann dann z.B. die Tabelle über eine Prozedur gefüllt werden.
 Entsprechend sollte auch `setPageComplete(true)` aufgerufen werden, damit der Wizard dann abgeschlossen werden kann.
 
 ==== Die FinishAction
@@ -1010,7 +1010,7 @@ public class AutoInvoiceFinishAction implements IMinovaWizardFinishAction {
 }
 ----
 
-Jede FinishAction implementiert die `IMinovaFinishAction`. 
+Jede FinishAction implementiert die `IMinovaFinishAction`.
 
 In der Methode `setWizard()` wird der Wizard übergeben.
 

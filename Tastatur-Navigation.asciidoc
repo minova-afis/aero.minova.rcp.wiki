@@ -2,28 +2,28 @@
 
 == Tab- und Enter-Verhalten
 
-Bei der Umsetzung des Tab-Verhaltens verwenden wir das Verhalten, dass Eclipse schon standardmäßig implementiert hat. Das Enter-Verhalten wird in einem Handler mit Key Binding umgesetzt. 
+Bei der Umsetzung des Tab-Verhaltens verwenden wir das Verhalten, dass Eclipse schon standardmäßig implementiert hat. Das Enter-Verhalten wird in einem Handler mit Key Binding umgesetzt.
 Wir haben uns aus folgenden Gründen gegen den TraverseListener entschieden:
 
-- Wir möchten dem Benutzer ein für Ihn gewohntes Verhalten bieten. Er soll sich nicht umgewöhnen und es trägt zu einer einfacheren Bedienung der Anwendung bei.
-- Es ist weniger Code für uns zum pflegen. Der Code wird durch Eclipse aktuell gehalten.
+- Wir möchten dem Benutzer ein für ihn gewohntes Verhalten bieten. Er soll sich nicht umgewöhnen und es trägt zu einer einfacheren Bedienung der Anwendung bei.
+- Es ist weniger Code für uns zum Pflegen. Der Code wird durch Eclipse aktuell gehalten.
 - Die Funktionalität des Verhaltens ist vielseitiger einsetzbar, da sie nicht an eine Klasse gebunden ist. Zum Beispiel, durch die Umsetzung des
 Enter Verhaltens in einem Handler, können wir diesen von verschiedenen Stellen in der Anwendung aufrufen.
 
 === Preferences die das Tab- und Enter-Verhalten beeinflussen
 
-EnterSelectsFirstRequired (ESFR) - Genau Beschreibung hier: xref:application.adoc#Nach dem Betätigen von ENTER wird das erste erforderliche Feld selektiert[EnterSelectsFirstRequired]
+EnterSelectsFirstRequired (ESFR) - Genaue Beschreibung hier: xref:application.adoc#Nach dem Betätigen von ENTER wird das erste erforderliche Feld selektiert[EnterSelectsFirstRequired]
 
-LookupEnterSelectsNextRequired (LESNR) - Genau Beschreibung hier: xref:application.adoc#Das Betätigen von Enter in einer Auswahlbox bewirkt die Übernahme des ausgewählten Wertes. Nach der Übernahme wird das nächste erforderliche Feld selektiert[LookupEnterSelectsNextRequired]
+LookupEnterSelectsNextRequired (LESNR) - Genaue Beschreibung hier: xref:application.adoc#Das Betätigen von Enter in einer Auswahlbox bewirkt die Übernahme des ausgewählten Wertes. Nach der Übernahme wird das nächste erforderliche Feld selektiert[LookupEnterSelectsNextRequired]
 
-SelectAllControls (SAC) - Genau Beschreibung hier: xref:application.adoc#Aktiviert die Selektion aller möglichen Felder inkl. Registerkarte und Schaltflächen[SelectAllControls]
+SelectAllControls (SAC) - Genaue Beschreibung hier: xref:application.adoc#Aktiviert die Selektion aller möglichen Felder inkl. Registerkarte und Schaltflächen[SelectAllControls]
 
 === Tab-Verhalten
 
 Da das Tab-Verhalten durch Eclipse vorgegeben ist, müssen wir nur noch die Tab-Reihenfolge bestimmen. Folgende Bedingungen gelten für die Tab-Reihenfolge:
 
-- Dabei werden in den Sections nur die Felder in die Tab Liste hinzugefügt, die nicht Read Only sind.
-- Wenn die Preference SelectAllControls gesetzt ist werden die Controls des Detail Parts ebenfalls der Tab-Reihenfolge hinzugefügt. Dies ermöglicht die Selektion der Toolbar und der Sections.
+- Dabei werden in den Sections nur die Felder in die Tab-Liste hinzugefügt, die nicht Read Only sind.
+- Wenn die Preference SelectAllControls gesetzt ist, werden die Controls des Detail Parts ebenfalls der Tab-Reihenfolge hinzugefügt. Dies ermöglicht die Selektion der Toolbar und der Sections.
 - Bei einem Grid selektiert Tab nur das erste Feld und springt danach ins nächste Element (Control/Field). Tab selektiert nicht die nächste Zelle aus der Tabelle. Innerhalb der Tabelle muss mit den Pfeiltasten navigiert werden.
 
 Verhalten für die Eingabe von Tab:
@@ -36,7 +36,7 @@ Verhalten für die Eingabe von Tab:
 | Tab + SAC/ Shift + Tab + SAC  = false | Beim Wechseln der Section/Page wird die Registerkarte der Section/Page *nicht* selektiert
 |===
 
-Mit Tab verlässt man nie den ausgewählten Part. Wenn der Benutzer im letzten Feld Tab betätigt und SAC = false ist, wird das erste Feld im Part selektiert. Bei SAC = true wird das Label des Parts selektiert. Umgekehrt gilt das selbe. Wenn sich der Benutzer im erste Feld befindet und Shift + Tab 
+Mit Tab verlässt man nie den ausgewählten Part. Wenn der Benutzer im letzten Feld Tab betätigt und SAC = false ist, wird das erste Feld im Part selektiert. Bei SAC = true wird das Label des Parts selektiert. Umgekehrt gilt dasselbe. Wenn sich der Benutzer im erste Feld befindet und Shift + Tab
 betätigt, wird bei SAC = false das letzte Feld selektiert und bei SAC = true die Toolbar des Parts. Nach der Toolbar folgt das Label und danach wird das letzte Feld selektiert.
 
 === Enter-Verhalten
@@ -45,18 +45,18 @@ Die Eingabe von Enter wird mit einem Key-Binding im DetailPart erkannt und führ
 
 - In der execute Methode des TraverseEnterHandlers holen wir uns zuerst das selektierte Feld. Bei einem LookupField schließen wir, falls offen, das PopupMenu.
 - Danach wird das nächste leere Pflichtfeld, mit leeren WrittenText, ermittelt.
-- Wenn ein Feld gefunden wurde wird es fokussiert. Falls kein gefunden wurde, beleibt der Benutzer im gleichen Feld.
+- Wenn ein Feld gefunden wurde, wird es fokussiert. Falls kein Feld gefunden wurde, beleibt der Benutzer im gleichen Feld.
 - Nach der Ermittlung wird geprüft, ob der SaveDetailHandler enabled ist.
 - Bei True wird dieser direkt ausgeführt. Bei False wird nichts gemacht.
-- Bei einem Grid selektiert Enter das erste leere Pflichtfeld. Für Lookupvalues innerhalb der Tabelle gilt das Standardverhalten bei Lookups. 
+- Bei einem Grid selektiert Enter das erste leere Pflichtfeld. Für Lookupvalues innerhalb der Tabelle gilt das Standardverhalten bei Lookups.
 
 Festgelegtes Verhalten für die Eingabe von Enter:
 
 |===
 | *Eingabe* | *Verhalten*
 | Enter | Benutzer springt ins nächste Pflichtfeld.
-| Enter + ESFR = true | Der benutzer springt ins erste nicht ausgefüllte Pflichtfeld.
-| Enter + ESFR = false | Der benutzer springt ins nächste Pflichtfeld.
+| Enter + ESFR = true | Der Benutzer springt in das Erste nicht ausgefüllte Pflichtfeld.
+| Enter + ESFR = false | Der Benutzer springt ins nächste Pflichtfeld.
 |===
 
 === Spezifisches Verhalten bei Mac
@@ -67,7 +67,7 @@ Für Mac gilt folgendes spezifisches Verhalten:
 
 image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/mac_activate_button_selection.png[Aktivierung der Button Selektion unter Mac,550,400]
 
-- Standardverhalten für die Eingaben von Tab und Enter mit Modifier im Text Feld:
+- Standardverhalten für die Eingaben von Tab und Enter mit Modifier im Textfeld:
 
 *Tab + Modifier:*
 |===
@@ -88,7 +88,7 @@ image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/mac
 
 Für Windows gilt folgendes spezifisches Verhalten:
 
-- Standardverhalten für die Eingaben von Tab und Enter mit Modifier im Text Feld:
+- Standardverhalten für die Eingaben von Tab und Enter mit Modifier im Textfeld:
 
 *Tab + Modifier:*
 |===
@@ -108,7 +108,7 @@ Für Windows gilt folgendes spezifisches Verhalten:
 
 == Key-Bindings
 
-Die KeyBindings sind so gelegt, dass das selbe Verhalten gewährleistet ist, wie bei der Bedienung der Toolbar mit Maus.
+Die KeyBindings sind so gelegt, dass dasselbe Verhalten gewährleistet ist, wie bei der Bedienung der Toolbar mit Maus.
 
 === Key-Bindings Window
 |===
@@ -152,7 +152,7 @@ Die KeyBindings sind so gelegt, dass das selbe Verhalten gewährleistet ist, wie
 | SHIFT + M1 + H | Optimieren (Resize Horizontal)
 |===
 
-Beim Speichern der Suchkriterien im SearchPart wird zwischen "Speichern" und "Speichern unter" unterschieden. Dabei speichert das normale "Speichern" nur 
+Beim Speichern der Suchkriterien im SearchPart wird zwischen "Speichern" und "Speichern unter" unterschieden. Dabei speichert das normale "Speichern" nur
 das Default und überschreibt dieses und "Speichern unter" ermöglicht das Speichern unter einer anderen Bezeichnung.
 
 *Beispiel für KeyBinding M1+S und SHIFT+M1+S:*
@@ -160,11 +160,11 @@ das Default und überschreibt dieses und "Speichern unter" ermöglicht das Speic
 Benutzer gibt Suchkriterien ein, betätigt SHIFT+M1+S und speichert diese unter der Bezeichnung "Wochenstunden".
 
 Später lädt er diese Suchkriterien und bearbeitet sie. Dabei speichert er diesmal mit M1+S. Dabei überschreibt er nicht die Suchkriterien mit der
-Bezeichnung "Wochenstunden", sondern die Default Suchkriterien.
+Bezeichnung "Wochenstunden", sondern die Default-Suchkriterien.
 
 Um die bearbeiteten Suchkriterien wieder unter "Wochenstunden" zu speichern, betätigt der Benutzer SHIFT+M1+S und gibt "Wochenstunden" wieder als Bezeichnung an.
-Über der Eingabe ändert sich der Text zu "Sucheinstellung besteht und wird überschrieben". Dies weist daraufhin, dass es schon ein Suchkriterium mit der Bezichnung 
-exestiert und dieses überschrieben wird.
+Über der Eingabe ändert sich der Text zu "Sucheinstellung besteht und wird überschrieben". Dies weist darauf hin, dass es schon ein Suchkriterium mit der Bezeichnung
+existiert und dieses überschrieben wird.
 
 image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/searchcriteriaexists.png[Aktivierung der Button Selektion unter Mac,400,200]
 
