@@ -75,7 +75,7 @@ Das Resultat der Anfrage ist ein Table-Objekt mit 0-N Rows. Die Row kann grunds√
         null,
         null,
         null,
-		null,
+	null,
         "b-false",
         "b-true"
       ]
