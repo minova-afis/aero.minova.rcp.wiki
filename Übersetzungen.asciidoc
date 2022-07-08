@@ -1,3 +1,6 @@
+Hier wird beschrieben, wie und wo die Übersetzungen in Version 12 gespeichert werden.
+Zum Portieren der Übersetzungen aus alten Versionen wurden https://github.com/minova-afis/aero.minova.translation[Skripte] erstellt.
+
 
 == In welchem Format werden Übersetzungen gespeichert?
 Übersetzungen werden als key-value Paare in `.properties` Dateien eingetragen (also z.B. `Action.New=Neu`)
