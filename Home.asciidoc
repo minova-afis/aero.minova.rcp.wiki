@@ -14,6 +14,6 @@ https://github.com/minova-afis/aero.minova.rcp/wiki/Release-Prozess[Aktueller Re
 
 https://github.com/minova-afis/aero.minova.rcp/wiki/Plugin-(Helper)-erstellen[Plugin (Helper) erstellen]
 
-https://github.com/minova-afis/aero.minova.rcp/wiki/Anwendungs-Preferences[Anwendungs Preferences]
+https://github.com/minova-afis/aero.minova.rcp/wiki/Einstellungen-der-Anwendung-(Preferences)[Einstellungen der Anwendung]
 
 https://github.com/minova-afis/aero.minova.rcp/wiki/Tastatur-Navigation[Tastatur Navigation]
