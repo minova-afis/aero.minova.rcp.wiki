@@ -2,12 +2,13 @@
 
 = Anwendungs Preferences
 
-Dokumentation der standard Preferences für die Anwendung, die nicht spezifisch zu einer der Anwendungen(SIS, DISPO, TTA, AFIS) gehören. Die Werte der Preferences werden im Instance Scope des Workspaces gespeichert.
+Dokumentation der standard Preferences für die Anwendung, die nicht spezifisch zu einer der Anwendungen (SIS, DISPO, TTA, AFIS) gehören. Die Werte der Preferences werden im Instance Scope des Workspaces gespeichert.
 
-==== Anwendungs Tab
+== Anwendungs Tab
 
+=== Allgemeines
 
-===== Standard Workspace
+==== Standard Workspace
 
 Zeigt das eingestellte Standard Workspace an und ermöglicht dieses zurückzusetzen
 
@@ -15,9 +16,24 @@ Das Workspace "test" wurde als standard Workspace eingestellt:
 
 image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/workspace_default_set.png[Das ist die Bildbeschreibung,550,300]
 
-[%hardbreaks]
+==== Aktueller Workspace-Ordner
 
-===== Nach dem Betätigen von ENTER wird das erste erforderliche Feld selektiert
+Zeigt den Pfad zum aktuellen Workspace-Ordner an, in dem alle vom CAS geladenen Dateien (unter anderem Masken, Bilder, Übersetzungen, ...) liegen.
+Außerdem werden in diesem Ordner die Einstellungen und logs gespeichert.
+
+Über den Knopf "Öffnen" wird dieser Ordner im Finder direkt geöffnet.
+
+Mit dem Knopf "Löschen" wird der Ordner gelöscht, die Anwendung wird automatisch neu gestartet. 
+
+
+==== Logs auf Server hochladen
+
+Mit diesem Knopf werden die Logs, die im Workspace-Ordner liegen, auf das CAS hochgeladen.
+Das ist für Supportfälle hilfreich, um Fehlermeldungen zu überprüfen.
+
+=== Tastaturbedienung
+
+==== Nach dem Betätigen von ENTER wird das erste erforderliche Feld selektiert
 
 Fall True (Default):
 Der eingetragene oder ausgewählte Wert wird festgesetzt und der Fokus springt ins erste Pflichtfeld der Maske.
@@ -29,8 +45,6 @@ image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/ent
 Position nach dem Betätigen von ENTER mit EnterSelectsFirstRequired = true:
 
 image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/enter_selects_first_required_true.png[Position nach drücken von ENTER bei der Option true,550,300]
-
-[%hardbreaks]
 
 Fall False:
 Der eingetragene oder ausgewählte Wert wird festgesetzt und der Fokus springt ins nächste Pflichtfeld.
@@ -44,9 +58,7 @@ Position nach dem Betätigen von ENTER mit EnterSelectsFirstRequired = false:
 image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/enter_selects_first_required_false.png[Position nach drücken von ENTER mit der Option false,550,300]
 
 
-[%hardbreaks]
-
-===== Das Betätigen von Enter in einer Auswahlbox bewirkt die Übernahme des ausgewählten Wertes. Nach der Übernahme wird das nächste erforderliche Feld selektiert
+==== Das Betätigen von Enter in einer Auswahlbox selektiert das nächste erforderliche Feld
 
 Fall True (Default):
 Der in der LookupComboBox ausgewählte Wert wird festgesetzt und der Benutzer springt ins nächste Pflichtfeld.
@@ -70,9 +82,8 @@ Position nach dem Betätigen von ENTER im LookupControl mit LookupEnterSelectsNe
 
 image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/lookup_enter_selects_next_required_false.png[False,550,300]
 
-[%hardbreaks]
 
-===== Aktiviert die Selektion aller möglichen Felder inkl. Registerkarte und Schaltflächen
+==== Mit Tab werden alle möglichen Felder selektiert, inkl. Registerkarte und Schaltflächen
 
 Fall True (Default):
 Der Benutzer kann mit TAB in die Controls(Speichern, Neu, ...) navigieren.
@@ -96,32 +107,32 @@ Position nach dem Betätigen von TAB mit SelectAllControls = false:
 
 image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/select_all_controls_false.png[False,550,300]
 
-[%hardbreaks]
+==== Mit Tab in Grids navigieren
 
+Ausgewählt, wird die Navigation mit Tab zwischen den einzelnen Zellen im Grid erlaubt. Nicht ausgewählt, wird mit Tab das Grid verlassen und das nächste Element selektiert.
 
-==== Darstellungs Tab
+== Darstellungs Tab
 
-===== Landessprache
+=== Allgemeines
+
+==== Landessprache
 
 Bestimmt die Sprache der Anwendung.
 
-[%hardbreaks]
-
-===== Land
+==== Land
 
 Bestimmt das Land, das für das Locale genutzt wird.
 
-[%hardbreaks]
 
-===== Zeitzone
+==== Zeitzone
 
 Bestimmt die Zeitzone des Anwenders. Der Server arbeitet immer in der Zeitzone UTC.
 
-[%hardbreaks]
+=== Design-Einstellungen
 
-===== Schriftgröße
+==== Schrift- und Icongröße
 
-Bestimmt die Schriftgröße der Anwendung.
+Bestimmt die Schrift- und Icongröße der Anwendung.
 
 Schriftgröße ist auf M gesetzt:
 
@@ -132,11 +143,10 @@ Schriftgröße ist auf L gesetzt:
 image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/fontsize_L.png[L,550,300]
 
 
-[%hardbreaks]
 
-===== Datums-/Zeitformat
+=== Formatierung
 
-===== Date Pattern
+==== Datumsformat
 
 Das Pattern bestimmt die Formatierung des Datums. Dabei bestimmt dieses nur die Darstellung des Datums, aber nicht die Reihenfolge von Tag, Monat und Jahr.
 
@@ -150,7 +160,7 @@ Das Pattern bestimmt die Formatierung des Datums. Dabei bestimmt dieses nur die 
 
 Die Message im Text-Feld, stellt das Standard Pattern für das ausgewählte Locale da.
 
-===== Time Pattern
+==== Zeitformat
 
 Das Pattern bestimmt die Formatierung der Zeit. Dabei bestimmt die Eingabe nicht nur die Darstellung, sondern auch, ob das 12-Stunden oder das 24-Stunden Format verwendet wird.
 Bei dem Pattern mit kleinem **h** wird das 12-Stunden Format verwendet und bei großen **H** wird das 24-Stunden Format verwendet.
@@ -172,102 +182,72 @@ Das AM/PM wird in die entsprechende Sprache übersetzt.
 
 Die Message im Text Feld, stellt das Standard Pattern für das ausgewählte Locale da.
 
-===== Experten Modus - Zeige versteckte Abschnitte an
+== Erweitert Tab
 
-Manche Abschnitte sind nur sichtbar, wenn diese Option gewählt ist.
-Das ein-/ausblenden wird über die Helper der einzelnen Masken geregelt.
-Ersatz für Teil des SuperUser Modus von Version 11.
+=== Allgemeines
 
-==== Erweitert Tab
-
-===== Index beim Öffnen der Maske automatisch laden
+==== Index beim Öffnen der Maske automatisch laden
 
 Die Daten im Index werden beim Öffnen der Maske automatisch geladen.
 
-[%hardbreaks]
-
-===== Index automatisch nach dem Speichern aktualisieren
+==== Index automatisch nach dem Speichern aktualisieren
 
 Der Index wird nach dem Speichern automatisch aktualisiert.
 
-[%hardbreaks]
-
-===== Meldungsfenster an Menüleiste
-
-Das Meldungsfenster für Fehler wird an die Menüleiste angebunden.
-
-[%hardbreaks]
-
-===== Beschreibung für Schaltflächen einblenden
-
-Blendet den Text von Schaltflächen in den Toolbars ein.
-
-Schaltflächen in den Toolbars mit ShowButtonText = false:
-
-image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/show_button_text_false.png[false,550,300]
-
-Schaltflächen in den Toolbars mit ShowButtonText = true:
-
-image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/show_button_text_true.png[true,550,300]
-
-
-===== TODO: Masken Puffer benutzen
-
-===== Nachricht bei ungespeicherten Änderungen anzeigen
+==== Nachricht bei ungespeicherten Änderungen anzeigen
 
 Zeigt eine Nachricht an, wenn ungespeicherte Änderungen durch das Laden eines Datensatzes im Index verworfen werden.
 
-===== Bestätigungsdialog vor Löschen
+==== Bestätigungsdialog vor Löschen
 
 Zeigt einen Bestätigungsdialog an, bevor ein Datensatz gelöscht wird. Der Default-Wert für diese Einstellung wird aus der XBS ausgelesen (ShowDeleteDialog).
 Die Entscheidung der Nutzer übertrifft aber die XBS-Einstellung.
 
-[%hardbreaks]
+=== Index
 
-===== Anzeige Puffer [ms]
-
-Bestimmt die Zeit, die die Anwendung wartet, bevor sie den Detail-Bereich aktualisiert .
-
-[%hardbreaks]
-
-===== Max . Puffer [ms]
-
-Bestimmt den Puffer, in dem die Anwendung Zwischenänderungen sichtbar macht, während der Anzeige-Puffer noch nicht abgelaufen ist.
-
-[%hardbreaks]
-
-===== Auswahlverzögerung [ms]
+==== Auswahlverzögerung [ms]
 
 Bestimmt die Dauer, die bei einer Auswahl gewartet wird, bevor das Event gesendet wird. Zum Beispiel, wenn man mit den Pfeiltasten
 durch die Tabelle geht, wird nicht bei jeder Auswahl das Event gesendet, sondern nur, wenn in dem angegebenen Zeitraum die Auswahl
 nicht geändert wurde.
 
-[%hardbreaks]
+==== Anzahl Datensätze im Index
 
-===== Zeit vor Timeout [s]
+Wenn mehr als diese Anzahl Datens\u00E4tze angefragt wird erscheint ein Dialog, um die Anzahl zu begrenzen.
+
+=== Timeout
+
+==== Zeit vor Timeout [s]
 
 Bestimmt die Dauer, bevor eine Anfrage an den Server als nicht erfolgreich angesehen wird.
 
-===== Zeit vor "Warten auf Daten" Hinweise [s]
 
-Bestimmt die Dauer, bevor eine Meldung angezeigt wird, dass gerade Daten geladen werden.
+=== Experten Modus
+
+==== Versteckte Abschnitte anzeigen
+
+Manche Abschnitte sind nur sichtbar, wenn diese Option gewählt ist.
+Das ein-/ausblenden wird über die Helper der einzelnen Masken geregelt.
+Ersatz für Teil des SuperUser Modus von Version 11.
+
+==== Dateien nicht lokal zwischenspeichern
+
+Wenn diese Einstellung gesetzt ist reicht es, eine Maske zu schließen und wieder zu öffnen um die entsprechende .xml Datei erneut vom CAS zu laden. Der Hash wird komplett ignoriert.
+
+Für Änderungen an .mdi, .xbs, Übersetzungen und Bildern muss die Anwendung allerdings dennoch neu gestartet werden, da diese Dateien nur beim Start heruntergeladen werden.
+
+Die Einstellung verlangsamt die Anwendung, da öfter Dateien heruntergeladen werden.
 
 
-==== Drucken Tab
+== Drucken Tab
 
-===== XML + XSL erstellen
+=== Drucken
+
+==== XML + XSL erstellen
 
 Erstellt beim Drucken neben einem PDF auch eine eine XML und XSL Datei im gleichen Ordner.
 
-[%hardbreaks]
-
-===== Schriftart Inhaltsverzeichnis
-
-Bestimmt die Schriftart des Inhaltsverzeichnisses beim Drucken.
-
-[%hardbreaks]
-
-===== Breiten optimieren
+==== Breiten optimieren
 
 Optimiert die Breiten der Spalten beim Drucken.
 
@@ -279,9 +259,7 @@ Druckvorschau im Index mit OptimizeWidth = false:
 
 image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/optimize_width_false.png[False,650,200]
 
-[%hardbreaks]
-
-===== Leere Spalten verbergen
+==== Leere Spalten verbergen
 
 Verbirgt beim Drucken die leeren Spalten.
 
@@ -293,9 +271,7 @@ Druckvorschau im Index mit HideEmptyCols = false:
 
 image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/hide_empty_cols_false.png[False,650,200]
 
-[%hardbreaks]
-
-===== Gruppenspalten verbergen
+==== Gruppenspalten verbergen
 
 Verbirgt beim Drucken die Spalten, die die Gruppen bilden.
 
@@ -307,9 +283,7 @@ Druckvorschau im Index mit HideGroupCols = false:
 
 image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/hide_group_cols_false.png[False,650,200]
 
-[%hardbreaks]
-
-===== Suchkriterien verbergen
+==== Suchkriterien verbergen
 
 Verbirgt beim Drucken die Suchkriterien.
 
@@ -321,16 +295,6 @@ Druckvorschau im Index mit HideSearchCriterias = false:
 
 image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/hide_search_criterias_false.png[False,650,200]
 
-[%hardbreaks]
+==== Interne Vorschau verbergen
 
-===== Interne Vorschau verbergen
-
-Deaktiviert die interne Druckvorschau.
-
-[%hardbreaks]
-
-==== Konsole
-
-===== Max . Zeichen
-
-Bestimmt die maximal Anzahl an Zeichen in der Konsole. Die ältesten Einträge werden abgeschnitten.
+Deaktiviert die interne Druckvorschau. Das PDF wird direkt im Standard-PDF Reader geöffnet.
