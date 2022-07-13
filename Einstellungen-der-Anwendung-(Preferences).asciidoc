@@ -1,8 +1,8 @@
 
 
-= Anwendungs Preferences
+= Einstellungen der Anwendung (Preferences)
 
-Dokumentation der standard Preferences für die Anwendung, die nicht spezifisch zu einer der Anwendungen (SIS, DISPO, TTA, AFIS) gehören. Die Werte der Preferences werden im Instance Scope des Workspaces gespeichert.
+Dokumentation der Standard-Einstellungen für die Anwendung, die nicht spezifisch zu einer der Anwendungen (SIS, DISPO, TTA, AFIS) gehören. Die Werte der Preferences werden im Instance Scope des Workspaces gespeichert.
 
 == Anwendungs Tab
 
