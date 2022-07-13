@@ -270,26 +270,43 @@ valueFromAsync.thenAccept(l -> Display.getDefault().asyncExec(() -> {
 
 ==== Dirty-Flag
 
-Damit das Dirty-Flag richtig funktioniert, müssen die vorbelegten Werte ans WFCDetailCASRequestsUtil geliefert werden. Dies funktioniert in Form einer Tabelle:
+Damit das Dirty-Flag richtig funktioniert, müssen die vorbelegten Werte ans WFCDetailCASRequestsUtil geliefert werden.
+Das WFCDetailCASRequestsUtil kann injected werden, allerdings ist die Annotation `@Optional` zusätzlich nötig.
+Die Werte werden in Form einer Tabelle geliefert:
 
 [source,java]
 ----
-// Vorbelegte Werte werden für das DirtyFlag ans WFCDetailCASRequestUtil geliefert
-Table table = new Table();
-table.setName("WorkingTime");
-Row r = new Row();
+@Inject
+@Optional
+WFCDetailCASRequestsUtil casUtil;
 
-employee.setValue(employeeValue, false);
-table.addColumn(new Column(employee.getName(), employee.getDataType()));
-r.addValue(employeeValue);
+public void preallocateValues() {
+  // Vorbelegte Werte werden für das DirtyFlag ans WFCDetailCASRequestUtil geliefert
+  Table table = new Table();
+  table.setName("WorkingTime");
+  Row r = new Row();
 
+  employee.setValue(employeeValue, false);
+  table.addColumn(new Column(employee.getName(), employee.getDataType()));
+  r.addValue(employeeValue);
+
+  bookingDate.setValue(new Value(DateUtil.getDate("0")), false);
+  table.addColumn(new Column(bookingDate.getName(), bookingDate.getDataType()));
+  r.addValue(bookingDateValue);
+
+  t.addRow(r);
+  casUtil.setSelectedTable(t);
+
+  broker.post(Constants.BROKER_CHECKDIRTY, ""); // Check über IEventBroker anstoßen
+}
+----
+
+Wenn durch den Helper eine Änderung vorgenommen wird, nachdem ein Datensatz vom CAS geladen wurde, aber trotzdem kein Dirty-Flag aktiviert werden soll kann die Tabelle auch direkt bearbeitet werden:
+
+[source,java]
+----
 bookingDate.setValue(new Value(DateUtil.getDate("0")), false);
-table.addColumn(new Column(bookingDate.getName(), bookingDate.getDataType()));
-r.addValue(bookingDateValue);
-
-t.addRow(r);
-WFCDetailCASRequestsUtil casUtil = mPerspective.getContext().get(WFCDetailCASRequestsUtil.class);
-casUtil.setSelectedTable(t);
+casUtil.getSelectedTable().setValue("BookingDate", 0, new Value(DateUtil.getDate("0")));
 
 broker.post(Constants.BROKER_CHECKDIRTY, ""); // Check über IEventBroker anstoßen
 ----
@@ -320,8 +337,14 @@ Wie für die Zeilen müssen die Spaltennamen übereinstimmen, Reihenfolge ist ab
 
 [source,java]
 ----
-WFCDetailCASRequestsUtil casUtil = mPerspective.getContext().get(WFCDetailCASRequestsUtil.class);
-casUtil.setGridContent(mDetail.getGrid("InvoicePosition"), newDataTable);
+
+@Inject
+@Optional
+WFCDetailCASRequestsUtil casUtil;
+
+public void setContent() {
+   casUtil.setGridContent(mDetail.getGrid("InvoicePosition"), newDataTable);
+}
 ----
 
 === Grids Validieren
@@ -400,6 +423,9 @@ public class TicketHelper implements ValueChangeListener {
 }
 ----
 
+Mit der Methode `ValueChangeEvent#isUser` kann herausgefunden werden, ob die Änderung durch die Nutzer:in oder das System selbst ausgelöst wurde.
+Außerdem sind der alte sowie der neue Wert im Event gespeichert.
+
 ==== GridChangeEvent
 
 Es gibt vier verschiedene Typen von GridChangeEvents.
@@ -410,6 +436,21 @@ Jedes GridChangeEvent hat einen GridChangeType und entsprechend sind die Attribu
 * DELETE: Eine Zeile des Grids wurde gelöscht. Der Index der gelöschten Zeile wird mitgegeben
 * UPDATE: Ein einzelner Wert im Grid wurde geändert. Zeilen- und Spaltenindex sowie der alte und neue Wert werden mitgegeben
 
+=== Auslesen des Dirty-Flags
+
+Um herauszufinden, ob das Detail "Dirty" ist (also es Änderungen seit dem letzten Speichern/Lesen/Leeren des Details gab) wird das DirtyFlag ausgelesen. 
+Dazu wird die `DirtyFlagUtil` injected (die `@Optional` Annotation muss hinzugefügt werden, um eine Exception beim Starten zu vermeiden).
+
+[source,java]
+----
+@Inject
+@Optional
+DirtyFlagUtil dirtyFlagUtil;
+
+public boolean checkDirty() { 
+  return dirtyFlagUtil.checkDirty(); // True wenn es eine Änderung gab, false ansonsten
+}
+----
 
 === Buttons
 
@@ -631,8 +672,13 @@ Der äquivalente Code kann so aussehen:
 
 [source,java]
 ----
-WFCDetailCASRequestsUtil casUtil = mPerspective.getContext().get(WFCDetailCASRequestsUtil.class);
-casUtil.updateParamStringField((MParamStringField) mDetail.getField("ExecutionParameter"), "SQL2FileParameter.op.xml");
+@Inject
+@Optional // Ohne @Optional tritt ein Fehler auf
+WFCDetailCASRequestsUtil casUtil;
+
+public void updateParamString() {
+  casUtil.updateParamStringField((MParamStringField) mDetail.getField("ExecutionParameter"), "SQL2FileParameter.op.xml");
+}
 ----
 
 === tools.getSQLValue() Methode
@@ -719,6 +765,33 @@ broker.send(Constants.BROKER_SHOWNOTIFICATION, "msg.notification"); // Popup
 broker.send(Constants.BROKER_SHOWERRORMESSAGE, "msg.errormessage"); // Fehlermeldung
 ----
 
+[[Dialog]]
+=== Öffnen von Dialogen
+
+Es können Dialoge geöffnet werden, die Hinweise anzeigen oder Auswahlmöglichkeiten zwischen mehreren vorgefertigten Optionen geben.
+
+
+[source,java]
+----
+MessageDialog dialog = new MessageDialog(
+	Display.getDefault().getActiveShell(), // Aktive Shell auslesen
+	translationService.translate("@msg.QuestionTitle", null), // Titel (übersetzt)
+	null, // Titelbild (meistens leer)
+	translationService.translate("@msg.QuestionMessage", null), // Nachricht (übersetzt)
+	MessageDialog.QUESTION, // Art des Icons im Dialog, andere Möglichkeiten siehe MessageDialog
+	new String[] {	translationService.translate("@Yes", null), // Array mit den Knöpfen, kann auch nur einer sein
+		translationService.translate("@No", null) },
+	0); // Index der vorausgewählten Option (wird bei Enter automatisch ausgewählt)
+
+int result = dialog.open(); // Dialog öffnen und Ergebnis auslesen (Index der gewählten Option)
+
+if (result == 0) { // Überprüfen, was geklickt wurde
+	// TODO: Entsprechende "Yes" Methode ausführen
+} else {
+	// TODO: Entsprechende "No"/ Abbrechen Methode ausführen
+}
+----
+
 
 === XBS Auslesen
 
@@ -790,6 +863,9 @@ Atomatisch wird ein ``plugin.xml`` file erstellt, das folgenden Inhalt haben sol
 Masken können um einen Knopf erweitert werden, der einen Wizard öffnet.
 Dafür muss prinzipiell kein Helper erstellt werden.
 Das Erstellen des Plugins funktioniert äquivalent.
+
+Die Wizards sind dafür gedacht, die Möglichkeit für komplexe Eingaben zu bieten.
+Wenn nur eine Frage mit mehreren vorgefertigten Antwortmöglichkeiten (z.B. "Soll gespeichert werden? Ja/Nein") gestellt wird, sollte besser ein <<Dialog, Dialog>> genutzt werden.
 
 === Eintrag in der Maske
 
