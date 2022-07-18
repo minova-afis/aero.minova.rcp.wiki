@@ -432,9 +432,9 @@ Es gibt vier verschiedene Typen von GridChangeEvents.
 Jedes GridChangeEvent hat einen GridChangeType und entsprechend sind die Attribute (nicht) gesetzt.
 
 * RESET: Die Tabelle wurde komplett geändert (z.B. nach dem Laden eines neuen Datensatzes)
-* INSERT: Eine neue Zeile wurde ins Grid eingefügt. Der Index der neuen Zeile wird mitgegeben
-* DELETE: Eine Zeile des Grids wurde gelöscht. Der Index der gelöschten Zeile wird mitgegeben
-* UPDATE: Ein einzelner Wert im Grid wurde geändert. Zeilen- und Spaltenindex sowie der alte und neue Wert werden mitgegeben
+* INSERT: Eine neue Zeile wurde ins Grid eingefügt. Der Index der neuen Zeile sowie die Zeile selbst wird mitgegeben
+* DELETE: Eine Zeile des Grids wurde gelöscht. Der Index, den die Zeile hatte, sowie die Zeile selbst wird mitgegeben
+* UPDATE: Ein einzelner Wert im Grid wurde geändert. Zeilen- und Spaltenindex sowie der alte und neue Wert und die geänderte Zeile werden mitgegeben
 
 === Auslesen des Dirty-Flags
 
