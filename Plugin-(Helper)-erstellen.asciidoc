@@ -803,6 +803,7 @@ Die ``Preferences`` (also die gesamte .xbs) sind über die ``MApplication`` (kan
 Preferences preferences = (Preferences) mApplication.getTransientData().get(Constants.XBS_FILE_NAME); // Gesamte .xbs
 Node node = XBSUtil.getNodeWithName(preferences, "NodeName"); // ERSTE Node mit gegebenem Namen
 Map<String, String> mapOfNode = XBSUtil.getMapOfNode(node); // Map der Node
+Map<String, String> mapOfNode = XBSUtil.getMapOfNode(preferences, "NodeName"); // Äquivalent zu oberem Aufruf
 ----
 
 
