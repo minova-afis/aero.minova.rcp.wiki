@@ -1,0 +1,50 @@
+= application.xbs
+
+Die Datei application.xbs wird genutzt, um die Anwendung sowie einzelne Masken zu konfigurieren. 
+
+Leider ist es aktuell noch nicht möglich, eine .xbs automatisch aus app-Projekten zu generieren, die Datei muss per Hand geschrieben und unter `src/main/app/files` abgelegt werden, damit das CAS sie an die Anwendung ausliefern kann.
+
+Die Anwendung ist auch ohne .xbs nutzbar.
+
+== Genereller Aufbau
+
+Die .xbs ist eine XML-Datei.
+Ihr Schema ist in [XMLSetup](https://github.com/minova-afis/aero.minova.rcp/blob/master/bundles/aero.minova.rcp.form.setup/src/aero/minova/rcp/form/setup/XMLSetup.xsd) definiert.
+
+Das oberste Element muss `preferences` sein, gefolgt von `root`. 
+`root` enthält eine `map` mit beliebig vielen `entry`, sowie eine Liste von  `node`.
+Jede `node` hat wiederum eine `map`, sowie beliebig viele Kind-`node`.
+
+Beispielhafte xbs:
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<preferences>
+    <root>
+        <map/>
+        <node name="Settings">
+	    <map>
+		<entry key="CustomerID" value="MIN" />
+	        <entry key="ApplicationID" value="SIS" />
+	    </map>
+            <node name="ChildNode">
+                <map />
+            </node>
+        </node>
+    </root>
+</preferences>
+```
+
+
+== Spezielle Nodes
+
+=== Settings
+
+=== OptionPages
+
+=== Forms / Detail-Druck
+
+
+== Auslesen von Werten
+
+Zum Auslesen der XBS (z.B. über einen Helper) siehe https://github.com/minova-afis/aero.minova.rcp/wiki/Plugin-(Helper)-erstellen#xbs-auslesen[XBS Auslesen].
