@@ -9,7 +9,7 @@ Die Anwendung ist auch ohne .xbs nutzbar.
 == Genereller Aufbau
 
 Die .xbs ist eine XML-Datei.
-Ihr Schema ist in [XMLSetup](https://github.com/minova-afis/aero.minova.rcp/blob/master/bundles/aero.minova.rcp.form.setup/src/aero/minova/rcp/form/setup/XMLSetup.xsd) definiert.
+Ihr Schema ist in https://github.com/minova-afis/aero.minova.rcp/blob/master/bundles/aero.minova.rcp.form.setup/src/aero/minova/rcp/form/setup/XMLSetup.xsd[XMLSetup] definiert.
 
 Das oberste Element muss `preferences` sein, gefolgt von `root`. 
 `root` enthält eine `map` mit beliebig vielen `entry`, sowie eine Liste von  `node`.
@@ -35,16 +35,106 @@ Beispielhafte xbs:
 </preferences>
 ```
 
-
 == Spezielle Nodes
+
+Es gibt einige Nodes, die für die Anwendung eine besondere Bedeutung haben.
 
 === Settings
 
+Die Node "Settings" erscheint meist ganz oben in der xbs, als erste Node von `root`.
+In ihrer Map werden werden allgemeine Einstellungen für die Anwendung hinterlegt.
+
+Beispiel:
+```
+<node name="Settings">
+	<map>
+		<entry key="CustomerID" value="MIN" />
+		<entry key="ApplicationID" value="SIS" />
+	</map>
+</node>
+```
+
+Folgende Werte werden aktuell beachtet:
+
+[options="header"]  
+|===
+| key | Bedeutung
+| CustomerID | ID des Kunden, wird für Übersetzungen verwendet
+| ApplicationID | ID der Anwendung (z.B. SIS, TTA, ...), wird für Übersetzungen verwendet
+| ShowDeleteDialog | Bei "true" wird per Default ein Warnungs-Dialog angezeigt, bevor ein Datensatz gelöscht wird. Kann in den Einstellungen überschrieben werden. 
+|===
+
 === OptionPages
+
+Damit OptionPages angezeigt werden müssen sie in der xbs angegeben werden.
+Es muss eine Node mit Namen der Eltern-Maske geben (inklusive .xml).
+Diese Node hat dann eine Kindnode mit Namen `OptionPages`, welche wiederum eine Kindnode mit Namen der zu nutzenden OptionPage hat (wieder inklusive .op.xml).
+
+In der Map dieser Node können dann Felder der OptionPage mit Werten belegt werden. 
+Aktuell ist nur eine Verknüpfung mit Feldern der Hauptmaske möglich (das also immer der gleiche Wert in beiden Feldern steht).
+Es ist auch angedacht, feste Werte eintragen zu können.
+
+Syntax zum Verknüpfen mit Feld aus Hauptmaske:
+```
+<entry key="<Name des Felds in der Optionpage>" value="<Name des Felds in der Hauptmaske>" />
+```
+
+
+Beispiel:
+```
+<node name="ServiceObject.xml">
+	<map />
+	<node name="OptionPages">
+		<map />
+		<node name="LuServiceObjectService.op.xml">
+			<map>
+				<entry key="ServiceObjectKey" value="KeyLong" />
+			</map>
+		</node>
+	</node>
+</node>
+```
 
 === Forms / Detail-Druck
 
+Damit der Button zum Drucken des Details angezeigt wird muss die xbs entsprechend konfiguriert werden.
+Es muss eine Node mit Namen der zu druckenden Maske geben (inklusive .xml).
+Diese Node hat dann eine Kindnode mit Namen `Forms` haben, welche wiederum eine Kindnode mit Namen `DEFAULT` hat.
+Die Map der ERSTEN Kindnode dieser Node (Name egal) wird dann ausgewertet. 
 
-== Auslesen von Werten
+Angedacht aber noch nicht umgesetzt: 
+
+- Mehrere Formulare, siehe Issue https://github.com/minova-afis/aero.minova.rcp/issues/1318[#1318]
+- Nicht nur DEFAULT, sondern auch Formulare je nach Eintrag im Detail, siehe Issue https://github.com/minova-afis/aero.minova.rcp/issues/1319[#1319]
+
+Folgende keys müssen in der Map enthalten sein
+
+- `procedurename`: Name der Prozedur die aufgerufen wird, um den Inhalt der zu Druckenden xml Datei zu erhalten
+- `rootelement`: Root-Element für die xml Datei
+- `reportname`: Name der Stylesheet-Datei mit deren Hilfe die xml-Datei zu einer pdf umgewandelt wird. Muss dem CAS im Ordner `src/main/app/reports` zur Verfügung gestellt worden sein, damit die Anwendung es herunterladen und nutzen kann
+
+Beispiel:
+```
+<node name="ServiceContract.xml">
+	<map />
+	<node name="Forms">
+		<map />
+		<node name="DEFAULT">
+			<map />
+			<node name="Standard">
+				<map>
+					<entry key="procedurename" value="xpcorXMLServiceContractPrintDetail" />
+					<entry key="rootelement" value="ServiceContractDetail" />
+					<entry key="reportname" value="ServiceContractDetail.xsl" />
+				</map>
+			</node>
+		</node>
+	</node>
+</node>
+```
+
+== Eigene Werte definieren / Auslesen von Werten
+
+Prinzipiell können beliebige Nodes in der XBS eingetragen werden. 
 
 Zum Auslesen der XBS (z.B. über einen Helper) siehe https://github.com/minova-afis/aero.minova.rcp/wiki/Plugin-(Helper)-erstellen#xbs-auslesen[XBS Auslesen].
