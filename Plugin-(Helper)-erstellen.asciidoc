@@ -138,7 +138,8 @@ Da die Tests aber nicht zur Laufzeit wichtig sind muss die Checkbox "Activate th
 == Erstellen der Klasse
 
 Damit eine Helperklasse geladen werden kann, muss dies in der zugehörigen Maske vermerkt sein, entweder in der Form am Anfang oder in einem Grid.
-ACHTUNG: Aktuell kann nur ein Helper geladen werden, wenn in der Form und in einem Grid ein Helper vermerkt ist wird der des Grids genutzt.
+Eine Maske kann auch mehrere Helper haben, z.B. einen vom Anfang der Form, einen pro Grid und einen pro Option Page. 
+
 
 [source,xml]
 ----
