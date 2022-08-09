@@ -14,7 +14,7 @@ Folgende Attribute sind möglich/nötig:
 - `icon`: Das Icon des Grids (Wenn eigenstehend in der Maske definiert, ansonsten wird das Icon der Parent-Section genutzt)
 - `button-delete-visible`: false, wenn der Zeile-Löschen Button nicht angezeigt werden soll (true per Default)
 - `button-insert-visible`: false, wenn der Zeile-Hinzufügen Button nicht angezeigt werden soll (true per Default)
-- `helper-class`: Klasse des Helpers **ACHTUNG:** aktuell kann nur ein Helper pro Maske gesetzt werden, wenn auch in der Hauptmaske ein Helper angegeben ist, wird dieser überschrieben (siehe auch [#1271](https://github.com/minova-afis/aero.minova.rcp/issues/1271))
+- `helper-class`: Klasse des Helpers 
 
 Für weitere Attribute siehe [Grid.xsd](https://github.com/minova-afis/aero.minova.xsd/blob/main/optionpage-grid.xsd), wobei noch nicht alles umgesetzt ist.
 
