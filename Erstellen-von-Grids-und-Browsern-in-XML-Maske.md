@@ -1,3 +1,5 @@
+# Grid
+
 Hier wird kurz zusammengefasst, wie ein Grid in der xml-Maske definiert wird.
 
 Für die Steuerung des Grids über einen Helper, Reagieren auf Klick der Buttons, Validierung in den Grids, usw. siehe [Plugin (Helper) erstellen](https://github.com/minova-afis/aero.minova.rcp/wiki/Plugin-(Helper)-erstellen).
@@ -26,3 +28,16 @@ Folgende Besonderheiten sind zu beachten:
 
 Außerdem können Knöpfe definiert werden, ebenfalls genauso wie Knöpfe im Rest der Maske.
 Um diese mit Funktionalität zu versehen ist meistens ein [Helper](https://github.com/minova-afis/aero.minova.rcp/wiki/Plugin-(Helper)-erstellen) nötig.
+
+# Browser
+
+Hier wird kurz zusammengefasst, wie ein Browser in der xml-Maske definiert wird.
+
+Ein Browser ist eine eigenständige Sektion. 
+
+Folgende Attribute sind möglich/nötig:
+- `id`: ID des Browsers (darüber kann z.B. ein Helper den Browser ansteuern)
+- `title`: Der Titel (wird übersetzt) des Browsers
+- `icon`: Das Icon des Browsers
+
+Die Browser Sektion enthält keine Felder oder Grids. Innerhalb der Sektion wird ausschließlich das Browser Widget erstellt. Dies geschieht in der Klasse "BrowserSection". Das Aufrufen der Datei, die dargestellt werden soll, wird in einem Helper ausgeführt (siehe aero.minova.sam.helper AttachmentButtonHelper) 
