@@ -12,7 +12,8 @@ Grob müssen folgende Schritte befolgt werden:
 3. <<Klasse_erstellen,Erstellen der Klasse>>
 4. <<Funktionalitäten,Umsetzen der Funktionalitäten>>
 5. <<Wizard,Erstellen eines Wizards>>
-6. <<Bauen_und_Release,Bauen (und Release) des Plugins>>
+6. <<Maven,Abhängigkeit auf Maven>>
+7. <<Bauen_und_Release,Bauen (und Release) des Plugins>>
 
 Diese Schritte sind im Folgenden genauer beschrieben.
 
@@ -1093,12 +1094,72 @@ Jede FinishAction implementiert die `IMinovaFinishAction`.
 In der Methode `setWizard()` wird der Wizard übergeben.
 
 Die Methode `execute()` wird aufgerufen, sobald die Nutzer:in auf "Abschließen" klickt.
-Hier sollte dann also entsprechend eine Prozedur aufgerufen der Wizard anderweitig abgeschlossen werden.
+Hier sollte dann also entsprechend eine Prozedur aufgerufen oder der Wizard anderweitig abgeschlossen werden.
 Wichtig ist die Rückgabe.
 
 * Bei `true` wird der Wizard automatisch geschlossen
 * Bei `false` bleibt der Wizard geöffnet
 
+[[Maven]]
+== Abhängigkeit auf Maven-Projekte
+
+Hintergrund: In Helpern können erstmal nur Libraries genutzt werden, die auch in der WFC-Anwendung eingebunden sind. 
+Für einige Funktionalitäten werden allerdings weitere Abhängigkeiten benötigt (z.B. für API-Anbindungen).
+Ist dies der Fall müssen diese Abhängigkeiten (als jars) mit dem Helper ausgeliefert werden, damit der Helper von der Anwendung genutzt werden kann.
+Da wir in der Anwendung und in den Helpern pomless arbeiten, reicht es leider nicht, nur eine Dependency hinzuzufügen.
+
+=== pom Anpassen
+
+Zuerst muss die pom (sollte im `client`-Ordner liegen) um die entsprechenden Abhängigkeiten erweitert werden.
+Ziel ist, dass die jars in einen Ordner kopiert werden, von dem aus sie im Helper genutzt werden können.
+Dafür ist folgendes Plugin nötig:
+
+[source,xml]
+----
+<plugin>
+  <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-dependency-plugin</artifactId>
+    <version>2.10</version>
+    <executions>
+      <execution>
+      <id>copy-libraries</id>
+      <phase>validate</phase>
+      <goals>
+        <goal>copy</goal>
+      </goals>
+      <configuration>
+        <artifactItems> <!-- Hier Abhängigkeiten eintragen (können auch mehrere items sein) -->
+          <item> <!-- Beispiel -->
+            <groupId>aero.minova</groupId>
+            <artifactId>cas.openapi.api.client</artifactId>
+            <version>1.0.4</version>
+          </item>
+        </artifactItems>
+        <outputDirectory>lib</outputDirectory> <!-- Name des Output-Ordners -->
+        <stripVersion>true</stripVersion>
+        <overWriteReleases>true</overWriteReleases>
+        <overWriteSnapshots>true</overWriteSnapshots>
+      </configuration>
+    </execution>
+  </executions>
+</plugin>
+----
+
+Wenn die pom angepasst ist muss der Helper einmal gebaut werden, damit der Ordner mit den jars erstellt wird.
+
+Wird eine neue Version benötigt, kann diese einfach in der pom eingetragen werden, der Helper muss erneut gebaut werden.
+
+=== MANIFEST anpassen
+
+Damit die Abhängigkeiten im Code verwendet werden können muss die MANIFEST.MF Datei wie folgt angepasst werden:
+
+`Runtime -> Classpath -> Add... -> Entsprechende jars auswählen`
+
+Außerdem müssen die jars mit dem Helper ausgeliefert werden:
+
+`Build -> Entsprechende jars auswählen (es kann auch gleich der gesamte Ordner gewählt werden)`
+
+Nun kann ganz normal mit der Abhängigkeit gearbeitet werden, eventuell ist noch ein Eintrag in `Dependencies -> Required Plug-ins` nötig.
 
 [[Bauen_und_Release]]
 == Bauen (und Release) des Plugins
