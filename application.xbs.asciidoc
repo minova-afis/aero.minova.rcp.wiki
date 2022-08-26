@@ -125,6 +125,11 @@ Es ist auch möglich, ein Grid in der Hauptmaske über die xbs zu konfigurieren.
 Hierbei kann das Grid NICHT explizit angegeben werden, alle Einstellungen werden auf alle Grids der Hauptmaske angewendet. 
 Wenn es also mehrere Grids geben soll ist es sinnvoll, diese in OPs auszulagern, um eine individuelle Konfiguration zu ermöglichen.
 
+In der xbs muss wieder der Name der entsprechenden Maske angegeben sein, gefolgt von einer Map mit dem Namen `OptionPageGrid`.
+In dieser können die Felder dann wie in https://github.com/minova-afis/aero.minova.rcp/wiki/application.xbs#optionpages[OptionPages] beschrieben konfiguriert werden.
+
+Ist für ein Grid KEINE Konfiguration in der xbs gegeben wird automatisch der erste primary-Key der Hauptmaske mit dem ersten primary-Key des Grids verbunden.
+
 Beispiel:
 ```
 <node name="JobResult.xml">
