@@ -71,14 +71,27 @@ Es muss eine Node mit Namen der Eltern-Maske geben (inklusive .xml).
 Diese Node hat dann eine Kindnode mit Namen `OptionPages`, welche wiederum eine Kindnode mit Namen der zu nutzenden OptionPage hat (wieder inklusive .op.xml).
 
 In der Map dieser Node können dann Felder der OptionPage mit Werten belegt werden. 
-Aktuell ist nur eine Verknüpfung mit Feldern der Hauptmaske möglich (das also immer der gleiche Wert in beiden Feldern steht).
-Es ist auch angedacht, feste Werte eintragen zu können.
+Aktuell ist eine Verknüpfung mit Feldern der Hauptmaske möglich oder das Eintragen fester/statischer Werte.
+Beides funktioniert sowohl für Grids als auch für OptionPages mit "normalen" Feldern.
 
-Syntax zum Verknüpfen mit Feld aus Hauptmaske:
+
+==== Verknüpfen mit Feld aus Hauptmaske
+
+Ein Feld einer OptionPage/ eine Zeile eines Grids kann mit einem Feld der Hauptmaske verbunden werden, sodass in beiden immer der gleiche Wert steht.
+
+Für OptionPages muss immer mindestens einer dieser Einträge enthalten sein, damit der KeyLong der Hauptmaske übertragen wird.
+
+Syntax:
 ```
 <entry key="<Name des Felds in der Optionpage>" value="<Name des Felds in der Hauptmaske>" />
 ```
 
+==== Statische Werte
+
+Syntax:
+```
+<entry key="<Name des Felds in der Optionpage>" value="#<Wert>" />
+```
 
 Beispiel:
 ```
@@ -88,7 +101,9 @@ Beispiel:
 		<map />
 		<node name="LuServiceObjectService.op.xml">
 			<map>
-				<entry key="ServiceObjectKey" value="KeyLong" />
+				<entry key="ServiceObjectKey" value="KeyLong" />   <!-- Verknüpfung mit KeyLong der Hauptmaske -->
+				<entry key="Position" value="#0" />                <!-- Statischer Wert 0, heute für Datumsfeld -->
+				<entry key="Description" value="#@Description" />  <!-- Statischer Wert, Übersetzung von Description -->
 			</map>
 		</node>
 	</node>
