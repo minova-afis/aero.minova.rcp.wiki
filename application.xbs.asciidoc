@@ -88,6 +88,15 @@ Syntax:
 
 ==== Statische Werte
 
+Wenn ein statischer Wert eingetragen werden soll muss das value mit # beginnen, um einer Unterscheidung von der Verknüpfen mit Feld aus Hauptmaske zu ermöglichen.
+Außerdem muss es möglich sein, den String (ohne #) in den Datentyp des Feldes zu parsen.
+
+- String: ein belieber String. Wird übersetzt, wenn er mit `@` beginnt
+- Boolean: true oder false
+- Integer: ein beliebiger Integer
+- Double/Bigdecimal: ein beliebiger Double, Trennzeichen `.` (z.B. `1.23`)
+- Instant/ShortDate/ShortTime/DateTime: entweder der Instant komplett ausgeschrieben (z.B. `2022-08-16T00:00:00Z`) oder eine der bekannten https://github.com/minova-afis/aero.minova.rcp/wiki/Felder-(inkl.-Datums--&-Zeitfelder)[Abkürzungen] (z.B. `0` in Datumsfeld für heute, `1212` in Datumsfeld für den 12.12. des aktuellen Jahres)
+
 Syntax:
 ```
 <entry key="<Name des Felds in der Optionpage>" value="#<Wert>" />
@@ -106,6 +115,25 @@ Beispiel:
 				<entry key="Description" value="#@Description" />  <!-- Statischer Wert, Übersetzung von Description -->
 			</map>
 		</node>
+	</node>
+</node>
+```
+
+=== Konfigurieren von Grid in Hauptmaske
+
+Es ist auch möglich, ein Grid in der Hauptmaske über die xbs zu konfigurieren.
+Hierbei kann das Grid NICHT explizit angegeben werden, alle Einstellungen werden auf alle Grids der Hauptmaske angewendet. 
+Wenn es also mehrere Grids geben soll ist es sinnvoll, diese in OPs auszulagern, um eine individuelle Konfiguration zu ermöglichen.
+
+Beispiel:
+```
+<node name="JobResult.xml">
+	<map />
+	<node name="OptionPageGrid">
+		<map>
+			<entry key="JobResultKey" value="KeyLong" />
+			<entry key="GridJobDestinationKey" value="JobDestinationKey" />
+		</map>
 	</node>
 </node>
 ```
