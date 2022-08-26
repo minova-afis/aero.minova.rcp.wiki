@@ -274,7 +274,7 @@ valueFromAsync.thenAccept(l -> Display.getDefault().asyncExec(() -> {
 
 Damit das Dirty-Flag richtig funktioniert, müssen die vorbelegten Werte ans WFCDetailCASRequestsUtil geliefert werden.
 Das WFCDetailCASRequestsUtil kann injected werden, allerdings ist die Annotation `@Optional` zusätzlich nötig.
-Die Werte werden in Form einer Tabelle geliefert:
+Die Methode heißt `setValueAsCleanForDirtyFlag` und benötigt den neuen Value, den Namen des Feldes (OHNE den Prefix bei OptionPage-Feldern) und den Namen der OptionPage (oder null, wenn das Feld in der Hauptmaske liegt).
 
 [source,java]
 ----
@@ -283,34 +283,12 @@ Die Werte werden in Form einer Tabelle geliefert:
 WFCDetailCASRequestsUtil casUtil;
 
 public void preallocateValues() {
-  // Vorbelegte Werte werden für das DirtyFlag ans WFCDetailCASRequestUtil geliefert
-  Table table = new Table();
-  table.setName("WorkingTime");
-  Row r = new Row();
-
   employee.setValue(employeeValue, false);
-  table.addColumn(new Column(employee.getName(), employee.getDataType()));
-  r.addValue(employeeValue);
+  casUtil.setValueAsCleanForDirtyFlag(employeeValue, employee.getName(), null);
 
   bookingDate.setValue(new Value(DateUtil.getDate("0")), false);
-  table.addColumn(new Column(bookingDate.getName(), bookingDate.getDataType()));
-  r.addValue(bookingDateValue);
-
-  t.addRow(r);
-  casUtil.setSelectedTable(t);
-
-  broker.post(Constants.BROKER_CHECKDIRTY, ""); // Check über IEventBroker anstoßen
+  casUtil.setValueAsCleanForDirtyFlag(bookingDate.getValue(), bookingDate.getName(), null);
 }
-----
-
-Wenn durch den Helper eine Änderung vorgenommen wird, nachdem ein Datensatz vom CAS geladen wurde, aber trotzdem kein Dirty-Flag aktiviert werden soll kann die Tabelle auch direkt bearbeitet werden:
-
-[source,java]
-----
-bookingDate.setValue(new Value(DateUtil.getDate("0")), false);
-casUtil.getSelectedTable().setValue("BookingDate", 0, new Value(DateUtil.getDate("0")));
-
-broker.post(Constants.BROKER_CHECKDIRTY, ""); // Check über IEventBroker anstoßen
 ----
 
 === Belegen von Werten in Grids
