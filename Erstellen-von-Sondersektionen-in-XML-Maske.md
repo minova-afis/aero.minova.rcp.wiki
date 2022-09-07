@@ -40,4 +40,4 @@ Folgende Attribute sind möglich/nötig:
 - `title`: Der Titel (wird übersetzt) des Browsers
 - `icon`: Das Icon des Browsers
 
-Die Browser Sektion enthält keine Felder oder Grids. Innerhalb der Sektion wird ausschließlich das Browser Widget erstellt. Dies geschieht in der Klasse "BrowserSection". Das Aufrufen der Datei, die dargestellt werden soll, wird in einem Helper ausgeführt (siehe aero.minova.sam.helper AttachmentButtonHelper) 
+Die Browser Sektion enthält keine Felder oder Grids. Innerhalb der Sektion wird ausschließlich das Browser Widget erstellt. Dies geschieht in der Klasse "BrowserSection". Das Aufrufen der Datei, die dargestellt werden soll, wird in einem Helper ausgeführt (siehe aero.minova.cas.plugin.attachments.helper AttachmentButtonHelper) 
