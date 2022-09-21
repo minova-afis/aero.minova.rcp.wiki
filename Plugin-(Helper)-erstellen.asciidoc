@@ -7,8 +7,8 @@ Prinzipiell wird für jede Maske ein eigenes Repository und Plugin erstellt.
 
 Grob müssen folgende Schritte befolgt werden:
 
-1. <<Projekt_erstellen,Erstellen des Projekts>>
-2. <<Plugin_erstellen,Erstellen des Plugins>>
+1. <<Projekt_erstellen,Anlegen des Projekts>>
+2. <<Helper_importieren,Importieren eines Helpers>> (wenn der Helper schon im Github liegt und nur weiterentwickelt werden soll)
 3. <<Klasse_erstellen,Erstellen der Klasse>>
 4. <<Funktionalitäten,Umsetzen der Funktionalitäten>>
 5. <<Wizard,Erstellen eines Wizards>>
@@ -18,7 +18,9 @@ Grob müssen folgende Schritte befolgt werden:
 Diese Schritte sind im Folgenden genauer beschrieben.
 
 [[Projekt_erstellen]]
-== Erstellen des Projekts
+== Anlegen des Projekts
+
+=== 1. `client` Ordner anlegen und füllen
 
 In dem Repository für die Erweiterung muss es einen Ordner `client` geben. In diesem werden die Resourcen für die WFC-Anwendung abgelegt.
 Neben den eigentlichen Plugins müssen noch folgende Dateien erstellt werden:
@@ -42,97 +44,80 @@ Die `.mvn/extensions.xml` Dateil sollte folgenden Inhalt haben:
 
 Damit braucht nicht jeder Unterordner eine eigene `pom.xml` um mit Maven gebaut werden zu können.
 
-`minova.target` ist die Targetplatform für das Plugin. Um auf Klassen der Core-WFC-Anwendung zugreifen zu können ist folgender Eintrag wichtig:
+`minova.target` ist die Targetplatform für das Plugin. 
+Sie kann aus einem bestehenden Projekt kopiert werden, es sind KEINE Anpassungen nötig.
+Die Target-Platform des Workingtime-Plugins findet sich link:https://github.com/minova-afis/aero.minova.workingtime/blob/main/client/minova.target[hier].
 
-[source,xml]
-----
-<location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-	<repository location="https://minova-afis.github.io/aero.minova.rcp.updatesite/"/>
-	<unit id="aero.minova.libs.feature.feature.group" version="0.0.0"/>
-	<unit id="aero.minova.rcp.feature.feature.group" version="0.0.0"/>
-</location>
-----
+Auch die pom kann kopiert werden, es sind allerdings Anpassungen nötig.
+Komplette Datei für Workingtime link:https://github.com/minova-afis/aero.minova.workingtime/blob/main/client/pom.xml[hier].
 
-Die komplette Target-Platform des Workingtime-Plugins findet sich link:https://github.com/minova-afis/aero.minova.workingtime/blob/main/client/minova.target[hier].
+Angepasst werden müssen:
 
-In der `pom.xml` müssen alle Module vermerkt sein, die gebaut werden sollen. Komplette Datei für Workingtime link:https://github.com/minova-afis/aero.minova.workingtime/blob/main/client/pom.xml[hier].
+- artifactId
+- version
+- modules
+- connection und developerConnection 
 
-[source,xml]
-----
-<modules>
-	<module>aero.minova.workingtime.helper</module>
-	<module>aero.minova.workingtime.helper.tests</module>
-</modules>
-----
-
-Beispiel für ein baubares Plugin-Repository:
-
-image:https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/projectExample.png[]
-
-Prinzipiell soll es ein eigenes Repository für jede Erweiterungen geben (siehe auch link:https://github.com/minova-afis/aero.minova.rcp/issues/749[#749]).
-In diesem sind dann neben den Plugins für die WFC-Anwendung auch die Masken, OPs, Übersetzungen, Prozeduren, ... enthalten. Als Beispiel kann man link:https://github.com/minova-afis/aero.minova.workingtime[aero.minova.workingtime] anschauen.
-
-Wenn das gesamte Repository in Eclipse geladen werden soll muss auch der Rootordner selbst eine `.project` Datei enthalten. Diese kann etwa so aussehen:
-
-[source,xml]
-----
-<?xml version="1.0" encoding="UTF-8"?>
-<projectDescription>
-	<name>aero.minova.workingtime.root</name>
-	<comment></comment>
-	<projects>
-	</projects>
-	<buildSpec>
-		<buildCommand>
-			<name>org.eclipse.jdt.core.javabuilder</name>
-			<arguments>
-			</arguments>
-		</buildCommand>
-		<buildCommand>
-			<name>org.eclipse.m2e.core.maven2Builder</name>
-			<arguments>
-			</arguments>
-		</buildCommand>
-	</buildSpec>
-	<natures>
-		<nature>org.eclipse.jdt.core.javanature</nature>
-		<nature>org.eclipse.m2e.core.maven2Nature</nature>
-	</natures>
-</projectDescription>
-----
-
-[[Plugin_erstellen]]
-== Erstellen des Plugins
+=== 2. Plugin Erstellen
 
 In dem client-Ordner des Repositories wird ein neues Plug-In Project erstellt.
 
-image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/pluginErstellen.png[,300,]
+image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/newPluginProject.png[,700,]
 
-Das Namesschema ist `aero.minova.<Klassenname>.helper`.
+Erste Seite des Dialogs:
 
-image:https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/pluginDialog1.png[,300,]
-image:https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/pluginDialog2.png[,300,]
+- Name eingetragen, das Namesschema ist `aero.minova.<Projektname>.helper`.
+- Location anpassen, es wird der eben erstelle `../client/aero.minova.<Projektname>.helper` Ordner ausgewählt
 
-=== MANIFEST.MF anpassen
+image:https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/pluginProjectDialog1.png[,700,]
 
-Das Manifest des Plugins muss angepasst werden und sollte dann etwa so aussehen:
+Zweite Seite des Dialogs:
 
-image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/pluginManifest.png[,500,]
+- ID eintragen
+- Version (entsprechend der Version des `app`-Teils wenn vorhanden)
+- Name ausfüllen/anpassen
+- Java 11 auswählen (außer wir haben inzwischen auf 17 umgestellt, siehe link:https://github.com/minova-afis/aero.minova.rcp/issues/847[#847])
 
-* Die Version wird zu Beginn auf 12.0.0 gesetzt. Bei neuen Releases wir die Versionsnummer dann nach üblichem Schema erhöht.
-* Der Name wird sinnvoll gefüllt
-* Die Checkbox "Activate this plug-in when one of its classes is loaded" wird gesetzt. Dies ist nötig, damit der Helper zur Laufzeit geladen werden kann
-* Java-11 wird als Execution Environment eingetragen. *Außerdem muss auch "Update the classpath settings" geklickt werden!* Wir wollen auf Java-17 upgraden sobald verfügbar, wenn das geschehen ist sollte natürlich auch in den Plug-Ins Java-17 verwendet werden.
+image:https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/pluginProjectDialog2.png[,700,]
+
+Das Manifest des Plugins sollte dann etwa so aussehen.
+Die Checkbox "Activate this plug-in when one of its classes is loaded" wird gesetzt. Dies ist nötig, damit der Helper zur Laufzeit geladen werden kann.
+
+image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/pluginManifest.png[,700,]
+
+=== 3. Package erstellen
+
+Zuletzt wird ein neues Package erstellt. 
+Dieses hat ebenfalls Namesschema `aero.minova.<Projektname>.helper`.
+In diesem wird die Helper-Klasse angelegt.
+
+image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/newPackage.png[,700,]
 
 
-=== Plugin für Tests
 
-Auch für die Plugins können Tests erstellt werden.
-Dafür wird ein neues Plugin benötigt, das Namensschema ist `aero.minova.<maskenname>.helper.tests`.
-Dieses wird dann als Modul in die `pom.xml` eingetragen, damit die Tests beim Bauen automatisch ausgeführt werden.
+[[Helper_importieren]]
+== Importieren eines Helpers
 
-Bei den Test-Plugins sollte das Manifest ebenfalls entsprechend angepasst werden, vor allem auf die korrekte Java-Version muss geachtet werden.
-Da die Tests aber nicht zur Laufzeit wichtig sind muss die Checkbox "Activate this plug-in when one of its classes is loaded" *nicht* gesetzt werden.
+Ist der Helper schon implementiert und soll nur in Eclipse importiert werden sind diese Schritte zu befolgen.
+Vorraussetzung: Das Projekt wurde von git geclont.
+
+* Rechtsklick auf Package Explorer in Eclipse -> Import.. -> Projects from Git -> Existing local repository -> Entsprechendes Repository auswählen (muss evtl. erst über Add.. hinzugefügt werden)
+
+* `Import using the New Project wizard` auswählen, in dem Baum zu dem Helper navigieren
+
+image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/importWithWizard.png[,700,]
+
+* `Plug-in Project` wählen
+
+* Projektnamen eintragen, `../client/aero.minova.<Projektname>.helper` Ordner als Location wählen. 
+
+image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/importNewProject.png[,700,]
+
+* Seite 2 des Dialogs bei Default belassen, diese wird eh gleich verworfen (Schritt 6)
+
+* MANIFEST.MF Datei mit der HEAD Revision ersetzten (also dem, was schon im git liegt)
+
+Der Helper ist nun als Plugin-Projekt im Eclipse importiert und kann weiterentwickelt werden.
 
 
 [[Klasse_erstellen]]
