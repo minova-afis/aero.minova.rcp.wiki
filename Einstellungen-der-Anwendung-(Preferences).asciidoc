@@ -86,7 +86,7 @@ image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/loo
 ==== Mit Tab werden alle möglichen Felder selektiert, inkl. Registerkarte und Schaltflächen
 
 Fall True (Default):
-Der Benutzer kann mit TAB in die Controls(Speichern, Neu, ...) navigieren.
+Der Benutzer kann mit TAB in die Controls (Speichern, Neu, ...) navigieren.
 
 Position vor dem Betätigen von TAB:
 
@@ -97,7 +97,7 @@ Position nach dem Betätigen von TAB mit SelectAllControls = true:
 image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/select_all_controls_true.png[True,550,300]
 
 Fall False:
-Der Benutzer kann mit TAB nicht in die Controls(Speichern, Neu, ...) navigieren.
+Der Benutzer kann mit TAB nicht in die Controls (Speichern, Neu, ...) navigieren.
 
 Position vor dem Betätigen von TAB:
 
@@ -213,7 +213,7 @@ nicht geändert wurde.
 
 ==== Anzahl Datensätze im Index
 
-Wenn mehr als diese Anzahl Datens\u00E4tze angefragt wird erscheint ein Dialog, um die Anzahl zu begrenzen.
+Wenn mehr als diese Anzahl Datensätze angefragt wird erscheint ein Dialog, um die Anzahl zu begrenzen.
 
 === Timeout
 
@@ -227,7 +227,7 @@ Bestimmt die Dauer, bevor eine Anfrage an den Server als nicht erfolgreich anges
 ==== Versteckte Abschnitte anzeigen
 
 Manche Abschnitte sind nur sichtbar, wenn diese Option gewählt ist.
-Das ein-/ausblenden wird über die Helper der einzelnen Masken geregelt.
+Das Ein-/Ausblenden wird über die Helper der einzelnen Masken geregelt.
 Ersatz für Teil des SuperUser Modus von Version 11.
 
 ==== Dateien nicht lokal zwischenspeichern
