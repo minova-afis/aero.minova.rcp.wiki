@@ -25,11 +25,33 @@ Die Logs der Anwendung liegen in `<Nutzer Ornder>/.minwfc/<Workspace-Ordner>/.me
 Ordner mit `.` am Anfang sind unter Mac unsichtbar und müssen erst mit `SHIFT + CMD + .` sichtbar gemacht werden.
 Der Workspace-Ordner kann schnell geöffnet werden, indem man in den Einstellungen der WFC-Anwendung unter "Aktueller Workspace-Ordner" (erster Tab) auf "Öffnen" klickt.
 
-Tritt ein Fehler schon im Login-Screen auf, liegen die Logs hierfür direkt in der Anwendung. Die Logs haben eine Zahlenfolge als Namen. 
+Tritt ein Fehler schon VOR dem Login auf, liegen die Logs hierfür direkt in der Anwendung. Die Logs haben eine Zahlenfolge als Namen. 
 
 * Unter Windows: `<Ordner der exe>/configuration/`
 * Unter Mac: `Rechtsklick auf das Programm -> Paketinhalt zeigen -> Contents/Eclipse/configuration/` 
 
+
+## Anwendung startet überhaupt nicht
+
+Fehler tritt schon beim Öffnen der Anwendung auf (also das Login-Fenster erscheint NICHT, stattdessen ein Fenster mit `An error has occurred. See the log file`).
+Öffnen des Logs siehe oben.
+
+Inhalt im Log-File beispielhaft:
+```
+java.io.FileNotFoundException: H:\Shared Data\SIS\OTD\Program Files\WFC\configuration\org.eclipse.osgi\.manager\.fileTableLock (Access is denied)
+   at java.base/java.io.RandomAccessFile.open@(Native Method)
+   at java.base/java.io.RandomAccessFile.open(RandomAccessFile. java: 345)
+   at java.base/java.io.RandomAccessFile.<init>(RandomAccessFile. java: 259)
+   at java.base/java.io.RandomAccessFile.<init>(RandomAccessFile. java: 214)
+   ...
+```
+-> Berechtigung fehlt
+
+Lösung unter Windows:
+
+1. Rechtsklick auf WFC-Ordner -> Properties -> "Security" Tab
+2. "Users" auswählen
+3. "Permissions for Users" anpassen, alle Berechtigungen geben 
 
 ## Fehler in der UI
 
