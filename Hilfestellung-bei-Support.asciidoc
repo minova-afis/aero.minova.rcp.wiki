@@ -47,11 +47,16 @@ java.io.FileNotFoundException: H:\Shared Data\SIS\OTD\Program Files\WFC\configur
 ```
 -> Berechtigung fehlt
 
-Lösung unter Windows:
+*Lösung unter Windows:*
 
 1. Rechtsklick auf WFC-Ordner -> Properties -> "Security" Tab
 2. "Users" auswählen
 3. "Permissions for Users" anpassen, alle Berechtigungen geben 
+
+*Lösung unter Mac:*
+Wahrscheinlich wurde die Anwendung aus dem Internet geladen. Dann unterbindet Mac das Starten komplett.
+Für Minova: Im Mac-Finder `CMD+K` drücken, `smb://minnas.minova.com/acode` eingeben und unter `Stundenerfassung/WFC App/` eine passende Version direkt auf den Mac laden.
+Der Weg über VDesktop funktioniert NICHT.
 
 ## Fehler in der UI
 
