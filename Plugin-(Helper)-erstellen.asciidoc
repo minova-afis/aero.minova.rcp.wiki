@@ -113,7 +113,7 @@ image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/imp
 
 image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/importNewProject.png[,700,]
 
-* Seite 2 des Dialogs bei Default belassen, diese wird eh gleich verworfen (Schritt 6)
+* Seite 2 des Dialogs bei Default belassen, diese wird eh gleich verworfen (nächster Schritt)
 
 * MANIFEST.MF Datei mit der HEAD Revision ersetzten (also dem, was schon im git liegt)
 
