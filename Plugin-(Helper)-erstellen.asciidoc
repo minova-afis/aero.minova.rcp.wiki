@@ -67,7 +67,7 @@ image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/new
 Erste Seite des Dialogs:
 
 - Name eingetragen, das Namesschema ist `aero.minova.<Projektname>.helper`.
-- Location anpassen, es wird der eben erstelle `../client/aero.minova.<Projektname>.helper` Ordner ausgewählt
+- Location anpassen, es wird der eben erstellte `../client/aero.minova.<Projektname>.helper` Ordner ausgewählt
 
 image:https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/pluginProjectDialog1.png[,700,]
 
@@ -76,7 +76,7 @@ Zweite Seite des Dialogs:
 - ID eintragen
 - Version (entsprechend der Version des `app`-Teils wenn vorhanden)
 - Name ausfüllen/anpassen
-- Java 11 auswählen (außer wir haben inzwischen auf 17 umgestellt, siehe link:https://github.com/minova-afis/aero.minova.rcp/issues/847[#847])
+- Java 17 auswählen
 
 image:https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/pluginProjectDialog2.png[,700,]
 
