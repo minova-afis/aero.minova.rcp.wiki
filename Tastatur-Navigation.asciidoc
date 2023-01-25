@@ -65,11 +65,11 @@ Festgelegtes Verhalten bei der Selektion von Button im oberen Bericht oberhalb d
 
 Wird durch die Selektion mittels Tab einer der Button selektiert, kann man mit Hilfe der Pfeiltasten (links, rechts) innerhalb der verfügbaren Schaltflächen navigieren: 
 
-![Bildschirm­foto 2023-01-25 um 10 20 37](https://user-images.githubusercontent.com/20420898/214528434-dc847cc9-4e41-44c0-8ccb-6ff839a33535.png)
+image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/NA1_Button_1.png[Fokus der Buttonleiste,550,400]
 
 Zum Beispiel 2 x nach rechts: 
 
-![Bildschirm­foto 2023-01-25 um 10 20 50](https://user-images.githubusercontent.com/20420898/214528486-d3c375b5-4167-46a5-bd4f-b6597d073de6.png)
+image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/NA1_Button_2.png[Navigieren in der Buttonleiste,550,400]
 
 Diese Verhalten ist für alle Betriebsysteme gleich.
 
