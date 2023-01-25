@@ -59,6 +59,8 @@ Festgelegtes Verhalten für die Eingabe von Enter:
 | Enter + ESFR = false | Der Benutzer springt ins nächste Pflichtfeld.
 |===
 
+=== Navigation in den Schaltflächen oberhalb des Details
+
 Festgelegtes Verhalten bei der Selektion von Button im oberen Bericht oberhalb der Maske: 
 
 Wird durch die Selektion mittels Tab einer der Schaltflächen selektiert, kann man mit Hilfe der Pfeiltasten (links, rechts) innerhalb der verfügbaren Schaltflächen navigiert werden: 
