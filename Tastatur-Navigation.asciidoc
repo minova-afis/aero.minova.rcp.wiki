@@ -60,6 +60,7 @@ Festgelegtes Verhalten für die Eingabe von Enter:
 |===
 
 Festgelegtes Verhalten bei der Selektion von Button im oberen Bericht oberhalb der Maske: 
+
 ![Bildschirm­foto 2023-01-25 um 10 33 18](https://user-images.githubusercontent.com/20420898/214528170-70bcd215-e990-460d-815f-46fc6fe5a80e.png)
 
 Wird durch die Selektion mittels Tab einer der Button selektiert, kann man mit Hilfe der Pfeiltasten (links, rechts) innerhalb der verfügbaren Schaltflächen navigieren: 
