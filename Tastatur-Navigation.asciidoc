@@ -59,6 +59,22 @@ Festgelegtes Verhalten für die Eingabe von Enter:
 | Enter + ESFR = false | Der Benutzer springt ins nächste Pflichtfeld.
 |===
 
+Festgelegtes Verhalten bei der Selektion von Button im oberen Bericht oberhalb der Maske: 
+![Bildschirm­foto 2023-01-25 um 10 33 18](https://user-images.githubusercontent.com/20420898/214528170-70bcd215-e990-460d-815f-46fc6fe5a80e.png)
+
+Wird durch die Selektion mittels Tab einer der Button selektiert, kann man mit Hilfe der Pfeiltasten (links, rechts) innerhalb der verfügbaren Schaltflächen navigieren: 
+
+![Bildschirm­foto 2023-01-25 um 10 20 37](https://user-images.githubusercontent.com/20420898/214528434-dc847cc9-4e41-44c0-8ccb-6ff839a33535.png)
+
+Zum Beispiel 2 x nach rechts: 
+
+![Bildschirm­foto 2023-01-25 um 10 20 50](https://user-images.githubusercontent.com/20420898/214528486-d3c375b5-4167-46a5-bd4f-b6597d073de6.png)
+
+Diese Verhalten ist für alle Betriebsysteme gleich.
+
+
+
+
 === Spezifisches Verhalten bei Mac
 
 Für Mac gilt folgendes spezifisches Verhalten:
