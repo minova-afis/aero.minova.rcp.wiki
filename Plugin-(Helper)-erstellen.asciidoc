@@ -835,7 +835,7 @@ Wenn nur eine Frage mit mehreren vorgefertigten Antwortmöglichkeiten (z.B. "Sol
 
 === Eintrag in der Maske
 
-Um den Wizard zu öffnen muss er in der Maske vermerkt sein
+Um den Wizard zu öffnen muss er in der Maske vermerkt sein. Zudem sit wichtig, dass ein Helper angegeben ist, damit das Plugin geladen wird.
 
 [source,xml]
 ----
