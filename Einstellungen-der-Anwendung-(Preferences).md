@@ -73,7 +73,7 @@ Die Einstellung ["Nach dem Betätigen von ENTER wird das erste erforderliche Fel
 
 #### Mit Tab werden alle möglichen Felder selektiert, inkl. Registerkarte und Schaltflächen
 
-Ist diese Einstellung gesetzt, sind mit Tab alle Bereiche im Detailbereich erreichbar. Hierzu zählen zum Beispiel Schaltfläche und Registerkarten von Sektionen. 
+Ist diese Einstellung gesetzt, sind mit Tab alle Bereiche im Detailbereich erreichbar. Hierzu zählen zum Beispiel Schaltfläche und Registerkarten von Sektionen. Diese können dann mit der Leertaste auch ein- und ausgeklappt werden.
 
 Position vor dem Betätigen von TAB:
 
