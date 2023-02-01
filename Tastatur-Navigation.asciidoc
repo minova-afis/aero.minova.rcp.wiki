@@ -131,7 +131,7 @@ Die KeyBindings sind so gelegt, dass dasselbe Verhalten gewährleistet ist, wie 
 |===
 | *Eingabe* | *Verhalten*
 | F1 | Help
-| F3 | Load Data with MatchCode
+| F3 | Datensatz mit dem Matchcode laden
 | F4 | Die erste Zelle im SearchPart wird selektiert
 | F5 | Der IndexPart wird aktualisiert
 | F6 | Das erste Feld im DetailPart wird selektiert
