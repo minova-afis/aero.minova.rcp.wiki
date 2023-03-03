@@ -180,5 +180,4 @@ Dieses Attribut wird aktuell nicht ausgewertet.
 
 ===== use-resolve-params
 
-Dieses Attribut wird aktuell nicht ausgewertet.
-Es dient in Verbindung mit link:#procedure-prefix[procedure-prefix] dazu, dass beim Auflösen von interne Schlüssel (`KeyLong`) in Benutzerschlüssel (`KeyText`) alle Parameter mit übergeben werden.
+Dieses Attribut dient in Verbindung mit link:#procedure-prefix[procedure-prefix] dazu, dass beim Auflösen von interne Schlüssel (`KeyLong`) in Benutzerschlüssel (`KeyText`) alle Parameter mit übergeben werden.
