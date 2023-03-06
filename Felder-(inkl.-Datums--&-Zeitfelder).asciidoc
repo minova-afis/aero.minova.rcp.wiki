@@ -189,3 +189,34 @@ Wie auch bei anderen Feldern, kann dieses Feld die Eigenschaften
 * number-rows-spanned
 
 bekommen und somit entweder über die halbe oder den ganzen Bereich der Maske/OptionPage angezeigt werden. Der angezeigte Text ist dabei immer linksbündig! Er stammt aus der Eigenschaft Text und ist ebenfalls übersetzbar.
+
+=== Standardwerte
+Im Field Element können über das Attribut default="" Standardwerte festgelegt werden. Das Eintragen eines Standardwertes bewirkt folgendes:
+
+* Beim Öffnen der Maske wird der Wert direkt in das Feld eingetragen
+* Das Dirty-Flag reagiert nicht auf Standardwerte
+* An Prozeduren wird der Standardwert übergeben, falls dieser nicht in der Maske überschrieben wird
+
+**Wofür ist es gut?**
+
+Diese Funktion ermöglicht es feste Werte ohne Option-Page in der Maske zu setzen. Dies wird vor allem für die Portierung von den alten Modulen benötigt. Zum Beispiel kann an den JobExecutor statt dem KeyText ein Klassenname mit Attributen übergeben werden. Dies würde über unsichtbare Felder mit Standardwerten funktionieren.
+
+**Beispielcode**
+
+```
+<field name="ByClass" visible="false" sql-index="-1" default="true" read-only="true" offline="true">
+	<boolean />
+</field>
+<field name="Target" visible="false" sql-index="-1" default="ch.minova.job.closing.ClosingJob" read-only="true" offline="true">
+	<text length="150" />
+</field>
+<field name="epClosingUntil" number-columns-spanned="4" sql-index="-1" default="0" offline="true" read-only="true" visible="false">
+	<short-date />
+</field>
+<field name="AfisDailyClosing" visible="false" sql-index="-1" default="AfisDailyClosing" read-only="true" offline="true">
+	<text length="150" />
+</field>
+<field name="Daily" visible="false" sql-index="-1" default="Daily" read-only="true" offline="true">
+	<text length="150" />
+</field> 
+```
