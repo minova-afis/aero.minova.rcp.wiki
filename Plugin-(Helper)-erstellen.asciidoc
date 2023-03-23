@@ -46,7 +46,7 @@ Damit braucht nicht jeder Unterordner eine eigene `pom.xml` um mit Maven gebaut 
 
 `minova.target` ist die Targetplatform für das Plugin. 
 Sie kann aus einem bestehenden Projekt kopiert werden, es sind KEINE Anpassungen nötig.
-Die Target-Platform des Workingtime-Plugins findet sich link:https://github.com/minova-afis/aero.minova.workingtime/blob/main/client/minova.target[hier].
+Die Target-Platform des Shipment-Plugins findet sich link:https://github.com/minova-afis/aero.minova.afis.shipment/blob/main/client/minova.target[hier].
 
 Auch die pom kann kopiert werden, es sind allerdings Anpassungen nötig.
 Komplette Datei für Workingtime link:https://github.com/minova-afis/aero.minova.workingtime/blob/main/client/pom.xml[hier].
