@@ -221,13 +221,12 @@ Wenn für die Aktion eine Prozedur aufgerufen wird erfolgt das AFTER-Event nur n
 
 === Logging
 
-Für das Logging wird die Klasse ``org.eclipse.e4.core.services.log.Logger`` verwendet.
-Der Logger kann injected werden.
+Für das Logging wird die Klasse ``org.eclipse.core.runtime.ILog`` verwendet.
+Der Logger wird über die ``org.eclipse.core.runtime.Platform`` erreicht:
 
 [source,java]
 ----
-@Inject
-Logger logger;
+ILog logger = Platform.getLog(this.getClass());
 
 logger.info("Logging Info");
 logger.error("Logging Error");
