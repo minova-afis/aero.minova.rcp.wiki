@@ -11,7 +11,7 @@ Es gibt folgende Knöpfe in der Buchungs-Toolbar:
 
 ![](https://github.com/minova-afis/aero.minova.rcp/blob/main/doc/images/booking_toolbar.png)
 
-- Buchen/Korrigieren (Icon ändert sich entsprechend): Bucht den Datensatz (entspricht dem Speichern im Standard), bzw. erstellt eine Korrektur (Für den bestehenden Datensatz wird ein Storno-Satz erstellt. Außerdem wird ein neuer Datensatz mit den Änderungen angelegt). Beim Korrigieren wird der neue Datensatz ins Detail geladen.
+- Buchen/Korrigieren (Icon und Tooltipp ändert sich entsprechend): Bucht den Datensatz (entspricht dem Speichern im Standard), bzw. erstellt eine Korrektur (Für den bestehenden Datensatz wird ein Storno-Satz erstellt. Außerdem wird ein neuer Datensatz mit den Änderungen angelegt). Beim Korrigieren wird der neue Datensatz ins Detail geladen.
 - Neu: Leert das Detail, damit ein neuer Datensatz erfasst werden kann (wie im Standard)
 - Stornieren: Storniert den Datensatz, es wird also ein neuer Datensatz angelegt, mit den gleichen Mengen nur „negativ“. Dieser Storno-Satz wird ins Detail geladen.
 - Verwerfen: Verwirft Änderungen am Datensatz (wie im Standard)
@@ -33,9 +33,9 @@ Beispiel:
 Außerdem sind die folgenden Felder notwendig:
 - IsBooked (boolean): `true`, wenn der Datensatz verbucht wurde
 - IsCanceled (boolean): `true`, wenn der Datensatz storniert wurde
-- OriginalKey (int): der Matchcode des Original-Datensatzes
-- CorrectedKey (int): der Matchcode des Korrektur-Datensatzes
-- CanceledKey (int): der Matchcode des Storno-Datensatzes
+- OriginalKey (int): der Key des Original-Datensatzes
+- CorrectedKey (int): der Key des Korrektur-Datensatzes
+- CanceledKey (int): der Key des Storno-Datensatzes
 
 Diese Felder sollten read-only sein, da sie nur über die Prozeduren angepasst werden können.
 
@@ -79,7 +79,7 @@ Im Normalfall sollte ein Datensatz verbucht werden, sobald der Datensatz zum ers
 Damit muss bei jedem Aufruf der `Cancel` und `Correct` Prozedur ein Storno- (und Korrektur-)Satz angelegt werden.
 
 Teilweise ist dies aber nicht erwünscht.
-In der AFIS Shipment/Lieferschein Maske etwa gilt ein Datensatz erst als verbucht, wenn er in einem Tagesabschluss enthalten ist.
+In AFIS und DISPO gilt ein Datensatz erst als verbucht, wenn er in einem Tagesabschluss enthalten ist.
 Damit muss die `Correct` Prozedur überprüfen, ob dies schon geschehen ist.
 Wenn ja, wird wie gewohnt ein Storno- und Korrektur-Satz angelegt.
 Wenn nein, wird stattdessen der bestehende Datensatz wie bei einem Aufruf der „normalen“ `Update` Prozedur bearbeitet.
