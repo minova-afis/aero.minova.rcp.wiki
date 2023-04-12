@@ -214,6 +214,7 @@ Die eingegeben Werte werden dann in Reihenfolge der Nummern in die Prozedur gege
  nullable (optional) | Bei Wert `1` handelt sich um **kein** Pflichtfeld. Bei allen anderen Werten (oder wenn der key gar nicht genutzt wird) wird das Feld zum Pflichtfeld
  tablename (optional) | Nur für Lookup-Felder benötig. Der Name der Tabelle/View, die die Werte liefert
 
+Beispiel:
 ```
 <node name="Statistic">
 	<map/>
