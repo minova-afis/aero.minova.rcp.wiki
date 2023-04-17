@@ -64,6 +64,9 @@ Wenn Fehler in der UI auftauchen (z.B. keine Suche oder Index vorhanden ist, ode
 Auch hierfür gibt es in den Einstellungen unter "Aktueller Workspace-Ordner" (erster Tab) einen Knopf.
 **Achtung:** Das löscht auch alle Einstellungen!
 
+Unter Windows funktioniert das Löschen leider nicht immer korrekt.
+Manchmal muss die Anwendung erst geschlossen und der Workspace-Ordner dann per Hand über den Explorer gelöscht werden.
+
 
 ## Wie finde ich die Version meiner Anwendung?
 
