@@ -69,7 +69,7 @@ Statt der normalen Prozeduren `Read`, `Insert`, `Update`, `Delete` sind für Buc
 - `Read`: Liest alle Detailfelder aus, wie bei normalen Masken.
 - `Insert`: Speichert den Datensatz initial, wie bei normalen Masken.
 - `Correct`: Ersetzt die `Update` Prozedur. Ist der Datensatz bereits verbucht, darf er nicht mehr verändert werden. Entsprechend muss ein Storno- und ein Korrektur-Satz erstellt werden.
-- `Cancel`: Ersetzt die `Delete` Prozedur. Ist der Datensatz bereits verbucht, darf er nicht mehr gelöscht werden. Entsprechend muss ein Storno-Satz erstellt werden, der die Mengen in „negativ“ enthält.
+- `Cancel`: Ersetzt die `Delete` Prozedur. Ist der Datensatz bereits verbucht, darf er nicht mehr gelöscht werden. Entsprechend muss ein Storno-Satz erstellt werden, der die Mengen in „negativ“ enthält. Anders als bei der `Delete` Prozedur werden hier ALLE Argumente übergeben, nicht nur die KeyLongs. 
 
 Bei den Prozeduren `Correct` und `Cancel` muss darauf geachtet werden, dass die Felder `OriginalKey`, `CorrectedKey` und `CanceledKey` in allen betroffenen Datensätzen (Original, Korrektur, Storno) korrekt gesetzt werden, damit das Springen zwischen den Datensätzen funktioniert.
 
