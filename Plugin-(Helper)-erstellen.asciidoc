@@ -673,6 +673,26 @@ Die Methode getSQLValue() nimmt folgende Parameter:
 * String resultColumn: der Name der Spalte, für die der Wert zurückgegeben werden soll
 * DataType resultType: der Typ des angefragten Werts
 
+=== Sortieren von Optionen für Lookup Felder
+
+Manchmal kann es gewünscht sein, dass die Lookup-Werte nicht alphabetisch sortiert werden.
+Dafür kann Lookup Feldern ein ``Comparator<LookupValue>`` gegeben werden.
+In dem Beispiel werden die Optionen numerisch aufsteigend sortiert (es wird davon ausgegangen, dass alle KeyText zahlenwerte sind).
+
+[source,java]
+----
+MLookupField issue = (MLookupField) mDetail.getField(WORKINGTIME_GITHUB_ISSUE);
+issue.setComparatorForLookupContentProvider(new SortByNumber()); 
+
+private class SortByNumber implements Comparator<LookupValue> {
+	@Override
+	public int compare(LookupValue o1, LookupValue o2) {
+		return Integer.parseInt(o1.keyText) - Integer.parseInt(o2.keyText);
+	}
+}
+----
+
+
 === Filtern von Optionen für Lookup Felder
 
 Manchmal kann es gewünscht sein, dass für Lookup-Felder nicht alle Optionen, die von der Datenbank geliefert werden, auch angezeigt werden.
