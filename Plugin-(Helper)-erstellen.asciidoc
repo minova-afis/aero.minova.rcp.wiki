@@ -743,10 +743,16 @@ Die andere Möglichkeit ist als Fehlermeldung, die aktiv weggeklickt werden muss
 Beide Methoden werden über den ``IEventBroker`` aufgerufen.
 Der Nachrichtstring wird automatisch übersetzt, ob mit oder ohne "@" am Anfang.
 
+Außerdem wird der übersetzte String formattiert, wobei die einzusetzenden Parameter mit `%` getrennt werden.
+Beispiel: 
+Aus dem String `@msg.TextTooLong %110>100` und der zugehörigen Übersetzung in den .messagesProperties: `Maximale L\u00E4nge \u00FCberschritten ({0})!` ergibt sich die Übersetzung `Maximale Länge überschritten (110>100)!`.
+
 [source,java]
 ----
 broker.send(Constants.BROKER_SHOWNOTIFICATION, "msg.notification"); // Popup
 broker.send(Constants.BROKER_SHOWERRORMESSAGE, "msg.errormessage"); // Fehlermeldung
+broker.send(Constants.BROKER_SHOWERRORMESSAGE, "msg.TextTooLong %110>100"); // Fehlermeldung mit Parametern
+
 ----
 
 [[Dialog]]
