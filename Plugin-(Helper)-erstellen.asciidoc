@@ -62,7 +62,7 @@ Angepasst werden müssen:
 
 In dem client-Ordner des Repositories wird ein neues Plug-In Project erstellt.
 
-image::https://github.com/minova-afis/aero.minova.rcp/blob/main/doc/images/newPluginProject.png
+image::https://github.com/minova-afis/aero.minova.rcp/blob/main/doc/images/newPluginProject.png[,700,]
 
 Erste Seite des Dialogs:
 
