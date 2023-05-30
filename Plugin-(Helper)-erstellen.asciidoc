@@ -69,7 +69,7 @@ Erste Seite des Dialogs:
 - Name eingetragen, das Namesschema ist `aero.minova.<Projektname>.helper`.
 - Location anpassen, es wird der eben erstellte `../client/aero.minova.<Projektname>.helper` Ordner ausgewählt
 
-image:https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/pluginProjectDialog1.png[,700,]
+image:https://github.com/minova-afis/aero.minova.rcp/blob/main/doc/images/pluginProjectDialog1.png[,700,]
 
 Zweite Seite des Dialogs:
 
@@ -78,12 +78,12 @@ Zweite Seite des Dialogs:
 - Name ausfüllen/anpassen
 - Java 17 auswählen
 
-image:https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/pluginProjectDialog2.png[,700,]
+image:https://github.com/minova-afis/aero.minova.rcp/blob/main/doc/images/pluginProjectDialog2.png[,700,]
 
 Das Manifest des Plugins sollte dann etwa so aussehen.
 Die Checkbox "Activate this plug-in when one of its classes is loaded" wird gesetzt. Dies ist nötig, damit der Helper zur Laufzeit geladen werden kann.
 
-image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/pluginManifest.png[,700,]
+image::https://github.com/minova-afis/aero.minova.rcp/blob/main/doc/images/pluginManifest.png[,700,]
 
 === 3. Package erstellen
 
@@ -91,7 +91,7 @@ Zuletzt wird ein neues Package erstellt.
 Dieses hat ebenfalls Namesschema `aero.minova.<Projektname>.helper`.
 In diesem wird die Helper-Klasse angelegt.
 
-image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/newPackage.png[,700,]
+image::https://github.com/minova-afis/aero.minova.rcp/blob/main/doc/images/newPackage.png[,700,]
 
 
 
@@ -105,13 +105,13 @@ Vorraussetzung: Das Projekt wurde von git geclont.
 
 * `Import using the New Project wizard` auswählen, in dem Baum zu dem Helper navigieren
 
-image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/importWithWizard.png[,700,]
+image::https://github.com/minova-afis/aero.minova.rcp/blob/main/doc/images/importWithWizard.png[,700,]
 
 * `Plug-in Project` wählen
 
 * Projektnamen eintragen, `../client/aero.minova.<Projektname>.helper` Ordner als Location wählen. 
 
-image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/importNewProject.png[,700,]
+image::https://github.com/minova-afis/aero.minova.rcp/blob/main/doc/images/importNewProject.png[,700,]
 
 * Seite 2 des Dialogs bei Default belassen, diese wird eh gleich verworfen (nächster Schritt)
 
@@ -181,7 +181,7 @@ Dies wird benötigt, damit der Helper zur Laufzeit geladen werden kann.
 Sobald mit diesem `@Component` gespeichert wird, sollte automatisch ein Ordner `OSGI-INF` erstellt werden, der eine XML Datei enthält.
 Sollte dies nicht geschehen, kann es über die Einstellungen aktiviert werden:
 
-image::https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/pluginAnnotations.png[,300,]
+image::https://github.com/minova-afis/aero.minova.rcp/blob/main/doc/images/pluginAnnotations.png[,300,]
 
 Das Manifest sollte automatisch um einen `Service-Component`-Eintrag erweitert worden sein (zu finden in der Sourcecode-Darstellung, MANIFEST.MF).
 Der Ordner `OSGI-INF` sollte jetzt noch zu dem Build hinzugefügt werden (`Manifest -> Tab "Build"`).
@@ -1154,7 +1154,7 @@ Nun kann ganz normal mit der Abhängigkeit gearbeitet werden, eventuell ist noch
 
 Das Plugin kann gebaut werden, indem der `mvn clean verify` Befehl in dem `client` Ordner des entsprechenden Repositories ausgeführt wird. Das gebaute .jar File liegt dann im `target`-Ordner des jeweiligen Plugins.
 
-image:https://github.com/minova-afis/aero.minova.rcp/blob/master/doc/images/jarExample.png[]
+image:https://github.com/minova-afis/aero.minova.rcp/blob/main/doc/images/jarExample.png[]
 
 Alternativ kann auch ein Github-Workflow angelegt werden, der zusätzlich zum App Teil auch den Helper baut. Beispiel für Workingtime link:https://github.com/minova-afis/aero.minova.workingtime/blob/main/.github/workflows/releaseAppAndHelper.yml[hier].
 
