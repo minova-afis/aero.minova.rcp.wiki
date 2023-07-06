@@ -48,6 +48,7 @@ Besondere Projekte:
 * https://github.com/minova-afis/aero.minova.app.i18n[i18n-Projekt]
   ** Übersetzungen, die von der WFC-Anwendung oder vom CAS genutzt werden (z.B. `Form.Search`, `Action.Print`, `msg.PrivilegeError`, …)
   ** Allgemeine Werte, die von verschiedenen Projekten benötigt werden (z.B. `Period`, `Until`, `Day`, `Amount`, `KeyText`, …)
+  ** WICHTIG: Hier nur Verweise eintragen, die sich auf andere Einträge in i18n beziehen. Auf keinen Fall sollten Verweise auf z.B. Übersetzungen in data.schema eingetragen werden. Ansonsten können sie in Projekten, die von i18n, aber nicht von data.schema abhängig sind nicht aufgelöst werden
 * https://github.com/minova-afis/aero.minova.data.schema.app[data.schema-Projekt]
   ** Übersetzungen aller Tabellen- und Spaltennamen, die im `data.schema` definiert sind. Also prinzipiell alles, was mit `t` anfängt (z.B. `tCompany`, `tInvoice.Payment`, `tUnit.KeyText.5`, …)
 
