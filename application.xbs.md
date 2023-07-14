@@ -95,6 +95,7 @@ Außerdem muss es möglich sein, den String (ohne #) in den Datentyp des Feldes 
 - Integer: ein beliebiger Integer
 - Double/Bigdecimal: ein beliebiger Double, Trennzeichen `.` (z.B. `1.23`)
 - Instant/ShortDate/ShortTime/DateTime: entweder der Instant komplett ausgeschrieben (z.B. `2022-08-16T00:00:00Z`) oder eine der bekannten [Abkürzungen](https://github.com/minova-afis/aero.minova.rcp/wiki/Felder-(inkl.-Datums--&-Zeitfelder)) (z.B. `0` in Datumsfeld für heute, `1212` in Datumsfeld für den 12.12. des aktuellen Jahres)
+- Quantity: genau wie in der Anwendung, eine beliebiger Double, mit Trannzeichen `.` (z.B. `1.23`), oder Integer und durch ein Leerzeichen getrennt die Einheit. Dabei sind nur Einheiten zulässig, die auch [hier](https://github.com/minova-afis/aero.minova.rcp/blob/main/bundles/aero.minova.rcp.model/src/aero/minova/rcp/model/form/MQuantityField.java#L44) definiert sind.
 
 Syntax:
 ```
