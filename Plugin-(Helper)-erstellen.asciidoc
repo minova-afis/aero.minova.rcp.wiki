@@ -734,6 +734,17 @@ ParameterizedCommand cmd = commandService.createCommand(commandID, null);
 handlerService.executeHandler(cmd);
 ----
 
+=== Detail neu laden
+
+Um das Detail neu zu laden kann folgender Befehl über den ``IEventBroker`` gesendet werden.
+Wird statt `null` eine Tabelle übergeben werden die Keys aus dieser genutzt.
+Mit `null` werde die aktuellen Keys verwendet.
+
+[source,java]
+----
+broker.post(Constants.BROKER_RELOADFIELDS, null);
+----
+
 === Benachrichtigungen an Nutzer:in
 
 Es gibt prinzipiell zwei Möglichkeiten, Nachrichten anzeigen zu lassen.
