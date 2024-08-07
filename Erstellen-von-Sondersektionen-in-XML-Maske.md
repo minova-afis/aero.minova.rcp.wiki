@@ -22,9 +22,8 @@ Für weitere Attribute siehe [Grid.xsd](https://github.com/minova-afis/aero.mino
 Die Spalten werden als `field`s definiert, genau wie die normalen Felder der Maske.
 Einige Attribute haben allerdings keine Auswirkung, da sie für Spalten eines Grids keinen Sinn ergeben (z.B. `number-columns-spanned`, `number-rows-spanned`, `fill`, ...)
 
-Folgende Besonderheiten sind zu beachten:
+Folgende Besonderheit ist zu beachten:
 - Das Grid benutzt eigene Prozeduren -> Eigene Zahlenfolge für den SQL-Index vergeben, unabhängig von der Hauptmaske und anderen Grids
-- In Lookups kann nur `table` verwendet werden, NICHT `procedure-prefix`
 
 Außerdem können Knöpfe definiert werden, ebenfalls genauso wie Knöpfe im Rest der Maske.
 Um diese mit Funktionalität zu versehen ist meistens ein [Helper](https://github.com/minova-afis/aero.minova.rcp/wiki/Plugin-(Helper)-erstellen) nötig.
