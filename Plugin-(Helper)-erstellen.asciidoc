@@ -1170,3 +1170,34 @@ image:https://github.com/minova-afis/aero.minova.rcp/blob/main/doc/images/jarExa
 Alternativ kann auch ein Github-Workflow angelegt werden, der zusätzlich zum App Teil auch den Helper baut. Beispiel für Workingtime link:https://github.com/minova-afis/aero.minova.workingtime/blob/main/.github/workflows/releaseAppAndHelper.yml[hier].
 
 Dieser kann über `Actions -> Release App and Helper` genutzt werden. Der Helper wird dann mit gebaut und in den `src/main/app/plugins` Ordner abgelegt, von wo er automatisch vom CAS ausgeliefert werden kann (Wenn das Projekt als Abhängigkeit eingetragen ist).
+
+
+=== Fehler `The type 'Component' is not API`
+
+Beim Bauen kann folgender Fehler auftreten:
+
+```
+[ERROR] Failed to execute goal org.eclipse.tycho:tycho-compiler-plugin:3.0.1:compile (default-compile) on project aero.minova.journal.tabsimport.helper: Compilation failure: Compilation failure: 
+[ERROR] /Users/janiak/git/aero.minova.journal.tabsimport/client/aero.minova.journal.tabsimport.helper/src/aero/minova/journal/tabsimport/helper/TabsImportHelper.java:[25] 
+[ERROR] 	import org.osgi.service.component.annotations.Component;
+[ERROR] 	       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ERROR] Access restriction: The type 'Component' is not API (restriction on classpath entry '/Users/janiak/.m2/repository/p2/osgi/bundle/org.eclipse.osgi.services/3.10.200.v20210723-0643/org.eclipse.osgi.services-3.10.200.v20210723-0643.jar')
+[ERROR] /Users/janiak/git/aero.minova.journal.tabsimport/client/aero.minova.journal.tabsimport.helper/src/aero/minova/journal/tabsimport/helper/TabsImportHelper.java:[43] 
+[ERROR] 	@Component
+[ERROR] 	 ^^^^^^^^^
+[ERROR] Access restriction: The type 'Component' is not API (restriction on classpath entry '/Users/janiak/.m2/repository/p2/osgi/bundle/org.eclipse.osgi.services/3.10.200.v20210723-0643/org.eclipse.osgi.services-3.10.200.v20210723-0643.jar')
+[ERROR] 2 problems (2 errors)
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+[ERROR] 
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :aero.minova.journal.tabsimport.helper
+```
+
+Um diesen zu Lösen muss in der MANIFEST.MF Datei noch die Abhängigkeit `org.eclipse.osgi.services` eingetragen werden (über den rcp Abhängigkeiten).
+
