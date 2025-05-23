@@ -31,34 +31,22 @@ Das Deployen wird mit folgendem Code angestoßen:
 ----
 - name: Deploy 🚀
       env:
-        GITHUB_TOKEN: ${{ secrets.GITHUBACTION_TOKEN_SECRET }}
+        GITHUB_TOKEN: ${{ secrets.MAIN_GITHUB_RELEASE_TOKEN }}
       run: |
-        git config --global user.email "erlanger@minova.com"
-        git config --global user.name "CE7"
-        echo $GITHUB_TOKEN
-        git clone https://CE7:$GITHUB_TOKEN@github.com/minova-afis/aero.minova.rcp.updatesite
+        git config --global user.email "service@minova.com"
+        git config --global user.name "minova-worker"
+        git clone https://minova-worker:$GITHUB_TOKEN@github.com/minova-afis/aero.minova.rcp.updatesite
         cd aero.minova.rcp.updatesite
-        rm -fr *
+        rm -fr * 
         pwd
         cp -r ../releng/aero.minova.rcp.update/target/repository/* .
         git add .
         git commit -m "${{ github.event.inputs.description }}"
-        git push -f https://CE7:$GITHUB_TOKEN@github.com/minova-afis/aero.minova.rcp.updatesite HEAD:main
+        git push -f https://minova-worker:$GITHUB_TOKEN@github.com/minova-afis/aero.minova.rcp.updatesite HEAD:main
 ----
 
 Das Updatesite-Repository wird gecloned, der neue Stand wird in den entsprechenden Ordner kopiert und das Ganze wird wieder auf die Updatesite gepushed.
 *Wichtig ist, dass das Updatesite-Repository öffentlich ist.*
-
-Außerdem muss ein Personal Access Token erstellt und dem RCP-Repository hinzugefügt werden.
-Das Token wird unter dem eigenen `Profil -> Settings -> Developer Settings -> Personal Access Tokens` erstellt.
-Das Token muss Repository-Berechtigungen haben und sollte kein Ablaufdatum haben.
-Der erstellte Wert muss gespeichert werden, da er über Github nach Verlassen der Website nicht mehr einsehbar ist.
-
-Dieses Token wird jetzt im RCP-Repository eingetragen.
-Dafür im Repository unter `Settings -> Secrets` (man benötigt Admin-Rechte im Repository um die Einstellungen zu sehen) den Knopf `New repository secret` klicken, dem Secret einen Namen geben (dieser wird dann im Workflow genutzt) und den geheimen Wert als Value speichern.
-
-image:https://github.com/minova-afis/aero.minova.rcp/blob/main/doc/images/updatesitePAT.png[,450,]
-image:https://github.com/minova-afis/aero.minova.rcp/blob/main/doc/images/updatesiteSecret.png[,450,]
 
 
 == Konfiguration des Core-Projekts
