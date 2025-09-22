@@ -749,7 +749,7 @@ broker.post(Constants.BROKER_RELOADFIELDS, null);
 
 Es gibt prinzipiell zwei Möglichkeiten, Nachrichten anzeigen zu lassen.
 Zum einen kann ein kleines Popup erstellt werden, das auch ohne Interaktion wieder verschwindet.
-Die andere Möglichkeit ist als Fehlermeldung, die aktiv weggeklickt werden muss.
+Die andere Möglichkeit ist als Dialog, die aktiv weggeklickt werden muss (möglich ist Fehler mit einem roten Icon, oder Info mit einem blauen I).
 
 Beide Methoden werden über den ``IEventBroker`` aufgerufen.
 Der Nachrichtstring wird automatisch übersetzt, ob mit oder ohne "@" am Anfang.
@@ -762,8 +762,9 @@ Weitere Argumente können einfach mit ` %<Text> angegeben werden.
 [source,java]
 ----
 broker.send(Constants.BROKER_SHOWNOTIFICATION, "msg.notification"); // Popup
-broker.send(Constants.BROKER_SHOWERRORMESSAGE, "msg.errormessage"); // Fehlermeldung
-broker.send(Constants.BROKER_SHOWERRORMESSAGE, "msg.TextTooLong %110>100"); // Fehlermeldung mit Parametern
+broker.send(Constants.BROKER_SHOWERRORMESSAGE, "msg.errormessage"); // Fehler-Dialog
+broker.send(Constants.BROKER_SHOWINFORMATIONMESSAGE, "msg.infomessage"); // Informations-Dialog
+broker.send(Constants.BROKER_SHOWERRORMESSAGE, "msg.TextTooLong %110>100"); // Fehler-Dialog mit Parametern
 
 ----
 
