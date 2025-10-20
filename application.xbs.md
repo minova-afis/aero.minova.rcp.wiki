@@ -24,7 +24,7 @@ Beispielhafte xbs:
         <map/>
         <node name="Settings">
 	    <map>
-		<entry key="CustomerID" value="MIN" />
+	        <entry key="CustomerID" value="MIN" />
 	        <entry key="ApplicationID" value="SIS" />
 	    </map>
             <node name="ChildNode">
@@ -50,17 +50,25 @@ Beispiel:
 	<map>
 		<entry key="CustomerID" value="MIN" />
 		<entry key="ApplicationID" value="SIS" />
+		<entry key="siteaddress1" value="Anschrift" />
+		<entry key="siteaddress2" value="Straße 123" />
+		<entry key="siteaddress3" value="98765 Stadt" />
+		<entry key="sitephone" value="0156 124134" />
+		<entry key="sitefax" value="914 6134" />
+		<entry key="siteemail" value="mail@test.de" />
 	</map>
 </node>
 ```
 
 Folgende Werte werden aktuell beachtet:
 
- key | Bedeutung
+ Key | Bedeutung
  -------- | --------
  CustomerID | ID des Kunden, wird für Übersetzungen verwendet
  ApplicationID | ID der Anwendung (z.B. SIS, TTA, ...), wird für Übersetzungen verwendet
  ShowDeleteDialog | Bei "true" wird per Default ein Warnungs-Dialog angezeigt, bevor ein Datensatz gelöscht wird. Kann in den Einstellungen überschrieben werden. 
+siteaddress1; siteaddress2; siteaddress3; sitephone; sitefax; siteemail | Wird für die Adresse im Druck verwendet, Details siehe [#1547](https://github.com/minova-afis/aero.minova.rcp/issues/1547#issuecomment-2523182962)
+
 
 
 ### OptionPages
